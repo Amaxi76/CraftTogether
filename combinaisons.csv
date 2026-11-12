@@ -1,0 +1,3456 @@
+a,b,result
+ice,heat,water
+snow,heat,water
+fire,alcohol,fire
+fire,coal,fire
+fire,mist,air
+water,heat,steam
+water,fire,steam
+water,lava,steam
+water,gas,steam
+fire,earth,lava
+earth,heat,lava
+earth,liquid,lava
+air,air,pressure
+atmosphere,atmosphere,pressure
+air,atmosphere,pressure
+geyser,science,pressure
+ocean,ocean,pressure
+lava,mountain,volcano
+fire,mountain,volcano
+pressure,mountain,volcano
+earth,lava,volcano
+lava,hill,volcano
+fire,hill,volcano
+pressure,hill,volcano
+lava,container,volcano
+water,lake,sea
+lake,big,sea
+ocean,small,sea
+lake,lake,sea
+water,sea,ocean
+sea,big,ocean
+tide,container,ocean
+sea,sea,ocean
+fire,atmosphere,energy
+fire,science,energy
+heat,science,energy
+fire,fire,energy
+water,earth,mud
+water,soil,mud
+cloud,heat,rain
+pressure,cloud,rain
+water,cloud,rain
+earth,air,dust
+air,soil,dust
+air,land,dust
+atmosphere,mist,cloud
+water,atmosphere,cloud
+sky,mist,cloud
+water,sky,cloud
+cloud,electricity,storm
+electricity,atmosphere,storm
+cloud,cloud,storm
+rain,wind,storm
+earth,steam,geyser
+steam,hill,geyser
+steam,mountain,geyser
+steam,pressure,geyser
+volcano,ocean,island
+volcano,sea,island
+earth,motion,earthquake
+motion,continent,earthquake
+earth,energy,earthquake
+air,motion,wind
+atmosphere,motion,wind
+air,pressure,wind
+pressure,volcano,eruption
+lava,pressure,eruption
+volcano,time,eruption
+air,cloud,sky
+sun,atmosphere,sky
+moon,sun,sky
+cloud,atmosphere,sky
+storm,storm,tornado
+storm,wind,tornado
+storm,motion,tornado
+wind,big,tornado
+wind,wind,tornado
+wind,motion,tornado
+tree,small,plant
+water,seed,plant
+soil,seed,plant
+land,seed,plant
+earth,seed,plant
+grass,big,plant
+algae,land,plant
+earth,algae,plant
+life,soil,plant
+rain,soil,plant
+charcoal,mineral,gunpowder
+fire,dust,gunpowder
+energy,mineral,gunpowder
+energy,charcoal,gunpowder
+energy,dust,gunpowder
+fire,gunpowder,explosion
+gunpowder,electricity,explosion
+gunpowder,lightning,explosion
+pressure,volcano,explosion
+fire,petroleum,explosion
+explosion,petroleum,explosion
+pressure,petroleum,explosion
+heat,petroleum,explosion
+lava,petroleum,explosion
+volcano,petroleum,explosion
+earth,solid,stone
+earth,pressure,stone
+air,lava,stone
+air,stone,sand
+wind,stone,sand
+air,rock,sand
+wind,rock,sand
+air,pebble,sand
+wind,pebble,sand
+small,pebble,sand
+fire,mineral,ash
+fire,plant,ash
+fire,tree,ash
+water,campfire,ash
+time,campfire,ash
+rain,campfire,ash
+fire,grass,ash
+campfire,paper,ash
+fire,paper,ash
+sun,vampire,ash
+vampire,dawn,ash
+pressure,organic matter,coal
+earth,peat,coal
+stone,peat,coal
+rock,peat,coal
+time,peat,coal
+pressure,peat,coal
+pressure,coal,diamond
+fire,sand,glass
+sand,heat,glass
+sand,electricity,glass
+sand,lightning,glass
+sand,glass,hourglass
+sand,time,hourglass
+glass,time,hourglass
+sand,container,hourglass
+time,container,hourglass
+water,glass,aquarium
+glass,fish,aquarium
+glass,puddle,aquarium
+glass,pond,aquarium
+fish,container,aquarium
+small,swimming pool,aquarium
+plant,glass,greenhouse
+glass,grass,greenhouse
+glass,tree,greenhouse
+plant,aquarium,greenhouse
+aquarium,grass,greenhouse
+aquarium,tree,greenhouse
+plant,container,greenhouse
+glass,garden,greenhouse
+fire,ore,metal
+heat,ore,metal
+tool,ore,metal
+fire,stone,metal
+stone,heat,metal
+air,metal,rust
+air,steel,rust
+metal,oxygen,rust
+steel,oxygen,rust
+pressure,metal,boiler
+pressure,tool,boiler
+steam,metal,boiler
+steam,tool,boiler
+pressure,container,boiler
+gunpowder,metal,bullet
+gunpowder,steel,bullet
+gunpowder,tool,bullet
+gunpowder,container,bullet
+metal,charcoal,steel
+coal,metal,steel
+metal,mineral,steel
+ash,metal,steel
+plant,big,tree
+plant,wood,tree
+nest,container,tree
+plant,time,tree
+mud,grass,swamp
+mud,tree,swamp
+algae,lake,swamp
+algae,pond,swamp
+lake,reed,swamp
+pond,reed,swamp
+tree,lake,swamp
+mud,reed,swamp
+electricity,primordial soup,life
+time,primordial soup,life
+storm,primordial soup,life
+volcano,primordial soup,life
+ocean,electricity,life
+sea,electricity,life
+electricity,lake,life
+ocean,lightning,life
+sea,lightning,life
+lake,lightning,life
+primordial soup,lightning,life
+energy,primordial soup,life
+water,life,plankton
+ocean,life,plankton
+sea,life,plankton
+water,bacteria,plankton
+ocean,bacteria,plankton
+sea,bacteria,plankton
+sky,animal,bird
+air,animal,bird
+animal,airplane,bird
+sky,egg,bird
+air,egg,bird
+egg,airplane,bird
+time,dinosaur,bird
+time,pterodactyl,bird
+fire,bird,phoenix
+fire,death,phoenix
+fire,life,phoenix
+fire,egg,phoenix
+time,animal,human
+life,clay,human
+time,monkey,human
+tool,animal,human
+tool,monkey,human
+bird,bird,egg
+turtle,turtle,egg
+lizard,lizard,egg
+vulture,vulture,egg
+phoenix,phoenix,egg
+chicken,chicken,egg
+dragon,dragon,egg
+penguin,penguin,egg
+owl,owl,egg
+dinosaur,dinosaur,egg
+duck,duck,egg
+seagull,seagull,egg
+eagle,eagle,egg
+scorpion,scorpion,egg
+spider,spider,egg
+pigeon,pigeon,egg
+fish,fish,egg
+piranha,piranha,egg
+parrot,parrot,egg
+peacock,peacock,egg
+hummingbird,hummingbird,egg
+chameleon,chameleon,egg
+ostrich,ostrich,egg
+woodpecker,woodpecker,egg
+bee,bee,egg
+crow,crow,egg
+frog,frog,egg
+pterodactyl,pterodactyl,egg
+ant,ant,egg
+tyrannosaurus rex,tyrannosaurus rex,egg
+moth,moth,egg
+life,container,egg
+butterfly,butterfly,egg
+snake,snake,egg
+flying fish,flying fish,egg
+mud,sand,clay
+stone,liquid,clay
+sand,mineral,clay
+liquid,rock,clay
+stone,mineral,clay
+rock,mineral,clay
+mud,stone,clay
+clay,story,golem
+clay,legend,golem
+life,statue,golem
+story,statue,golem
+statue,legend,golem
+clay,wheel,pottery
+clay,tool,pottery
+metal,human,tool
+steel,human,tool
+human,wood,tool
+stone,human,tool
+human,rock,tool
+metal,wood,tool
+steel,wood,tool
+stone,wood,tool
+wood,rock,tool
+steam,machine,steam engine
+steam,wheel,steam engine
+boiler,wheel,steam engine
+stone,metal,blade
+stone,steel,blade
+metal,rock,blade
+steel,rock,blade
+tree,tool,wood
+tree,axe,wood
+tree,chainsaw,wood
+tree,sword,wood
+tree,lumberjack,wood
+tool,forest,wood
+axe,forest,wood
+forest,chainsaw,wood
+forest,lumberjack,wood
+blade,wood,axe
+tool,wood,axe
+stone,wood,axe
+tool,lumberjack,axe
+tree,tree,forest
+plant,tree,forest
+tree,land,forest
+tree,container,forest
+human,human,love
+human,axe,lumberjack
+human,chainsaw,lumberjack
+human,wood,lumberjack
+tree,human,lumberjack
+steel,steam engine,train
+metal,steam engine,train
+steam engine,wheel,train
+steam engine,wagon,train
+steam engine,boat,steamboat
+steam engine,sailboat,steamboat
+steam engine,pirate ship,steamboat
+ocean,steam engine,steamboat
+sea,steam engine,steamboat
+fire,wood,campfire
+egg,fish,roe
+water,egg,roe
+ocean,egg,roe
+sea,egg,roe
+egg,lake,roe
+egg,flying fish,roe
+fire,egg,omelette
+egg,heat,omelette
+egg,tool,omelette
+roe,salt,caviar
+roe,cook,caviar
+sand,egg,turtle
+beach,animal,turtle
+egg,beach,turtle
+water,animal,fish
+animal,lake,fish
+sea,animal,fish
+ocean,animal,fish
+water,egg,fish
+egg,lake,fish
+sea,egg,fish
+ocean,egg,fish
+stone,animal,lizard
+animal,rock,lizard
+stone,egg,lizard
+egg,rock,lizard
+dinosaur,small,lizard
+swamp,animal,lizard
+swamp,egg,lizard
+blood,cold,lizard
+animal,heat,lizard
+earth,farmer,field
+farmer,land,field
+earth,tool,field
+tool,land,field
+earth,plow,field
+land,plow,field
+farmer,soil,field
+tool,soil,field
+soil,plow,field
+plant,human,farmer
+human,grass,farmer
+human,pitchfork,farmer
+human,field,farmer
+human,barn,farmer
+human,plow,farmer
+human,orchard,farmer
+wall,wall,house
+human,wall,house
+tool,wall,house
+fireplace,container,house
+family,container,house
+field,animal,livestock
+farmer,animal,livestock
+animal,domestication,livestock
+animal,barn,livestock
+bird,domestication,chicken
+bird,livestock,chicken
+bird,farmer,chicken
+egg,domestication,chicken
+egg,livestock,chicken
+egg,farmer,chicken
+bird,barn,chicken
+egg,barn,chicken
+bird,farm,chicken
+egg,farm,chicken
+earth,plant,grass
+plant,land,grass
+livestock,barn,cow
+field,livestock,cow
+livestock,grass,cow
+farmer,livestock,cow
+farmer,cow,milk
+tool,cow,milk
+water,cow,milk
+farmer,goat,milk
+tool,goat,milk
+water,goat,milk
+cow,liquid,milk
+goat,liquid,milk
+tool,milk,cheese
+time,milk,cheese
+milk,cook,cheese
+milk,bacteria,cheese
+sky,cheese,moon
+sky,planet,moon
+sky,stone,moon
+night,planet,moon
+stone,night,moon
+earth,night,moon
+cheese,night,moon
+sky,time,moon
+stone,planet,moon
+plant,smoke,tobacco
+grass,smoke,tobacco
+fire,plant,tobacco
+wood,tobacco,pipe
+tool,tobacco,pipe
+tool,motion,wheel
+stone,motion,wheel
+metal,motion,wheel
+steel,motion,wheel
+water,tool,wheel
+tool,stream,wheel
+tool,river,wheel
+wheel,wheel,bicycle
+wheel,chain,bicycle
+wheel,machine,bicycle
+grass,domestication,wheat
+farmer,grass,wheat
+field,grass,wheat
+wheat,wheat,flour
+stone,wheat,flour
+wheat,windmill,flour
+wheel,wheat,flour
+wheat,rock,flour
+water,flour,dough
+flour,puddle,dough
+rain,flour,dough
+fire,dough,bread
+energy,dough,bread
+time,flower,fruit
+water,flower,fruit
+rain,flower,fruit
+tree,flower,fruit
+tree,farmer,fruit
+farmer,orchard,fruit
+dough,fruit,pie
+fruit,cookie dough,pie
+dough,meat,pie
+fruit,baker,pie
+fruit,bakery,pie
+tool,livestock,meat
+tool,chicken,meat
+tool,pig,meat
+tool,cow,meat
+tool,animal,meat
+tool,fish,meat
+tool,swordfish,meat
+tool,flying fish,meat
+tool,shark,meat
+tool,frog,meat
+axe,livestock,meat
+axe,chicken,meat
+axe,pig,meat
+axe,cow,meat
+axe,animal,meat
+axe,fish,meat
+axe,swordfish,meat
+axe,flying fish,meat
+axe,shark,meat
+axe,frog,meat
+livestock,sword,meat
+chicken,sword,meat
+sword,pig,meat
+cow,sword,meat
+animal,sword,meat
+sword,shark,meat
+livestock,butcher,meat
+chicken,butcher,meat
+pig,butcher,meat
+cow,butcher,meat
+animal,butcher,meat
+fish,butcher,meat
+butcher,swordfish,meat
+butcher,flying fish,meat
+butcher,shark,meat
+butcher,frog,meat
+fish,net,meat
+swordfish,net,meat
+shark,net,meat
+piranha,net,meat
+flying fish,net,meat
+bread,meat,sandwich
+bread,bacon,sandwich
+cheese,bread,sandwich
+bread,vegetable,sandwich
+bread,ham,sandwich
+earth,gas,smoke
+water,campfire,smoke
+time,campfire,smoke
+storm,campfire,smoke
+fire,plant,smoke
+fire,grass,smoke
+fire,tree,smoke
+fire,wood,smoke
+fire,air,smoke
+meat,smoke,ham
+smoke,pig,ham
+metal,bullet,gun
+bullet,steel,gun
+metal,bow,gun
+steel,bow,gun
+bullet,bow,gun
+gunpowder,bow,gun
+bullet,container,gun
+bullet,human,corpse
+human,blade,corpse
+human,death,corpse
+human,grim reaper,corpse
+time,human,corpse
+explosion,human,corpse
+human,arrow,corpse
+life,corpse,zombie
+corpse,story,zombie
+corpse,bacteria,zombie
+human,zombie,zombie
+human,zombie,zombie
+wood,corpse,coffin
+corpse,container,coffin
+vampire,container,coffin
+earth,coffin,grave
+field,coffin,grave
+earth,corpse,grave
+field,corpse,grave
+forest,corpse,grave
+forest,coffin,grave
+grave,gravestone,grave
+coffin,gravestone,grave
+coffin,container,grave
+grave,grave,graveyard
+field,grave,graveyard
+grave,land,graveyard
+gravestone,gravestone,graveyard
+field,gravestone,graveyard
+gravestone,land,graveyard
+gravestone,container,graveyard
+water,wood,boat
+ocean,wood,boat
+sea,wood,boat
+wood,lake,boat
+wood,river,boat
+sand,sand,desert
+sand,land,desert
+sand,cactus,desert
+sand,lizard,desert
+sand,vulture,desert
+plant,sand,cactus
+sand,tree,cactus
+plant,desert,cactus
+tree,desert,cactus
+ocean,plant,seaweed
+sea,plant,seaweed
+plant,lake,seaweed
+ocean,grass,seaweed
+sea,grass,seaweed
+fire,lizard,dragon
+air,lizard,dragon
+sky,lizard,dragon
+lizard,airplane,dragon
+lizard,legend,dragon
+lizard,story,dragon
+human,bicycle,cyclist
+human,wheel,cyclist
+fire,human,firefighter
+human,firetruck,firefighter
+human,fire extinguisher,firefighter
+ocean,sand,beach
+sea,sand,beach
+sand,lake,beach
+water,sand,beach
+sand,wave,beach
+sky,light,sun
+fire,sky,sun
+day,space,sun
+sky,day,sun
+fire,planet,sun
+light,planet,sun
+light,day,sun
+tree,beach,palm
+island,tree,palm
+sand,tree,palm
+rain,sun,rainbow
+rain,light,rainbow
+water,light,rainbow
+cloud,light,rainbow
+water,sun,rainbow
+sun,prism,rainbow
+light,prism,rainbow
+ocean,earthquake,tsunami
+sea,earthquake,tsunami
+ocean,explosion,tsunami
+sea,explosion,tsunami
+ocean,meteor,tsunami
+sea,meteor,tsunami
+human,blade,blood
+sword,warrior,blood
+wind,boat,sailboat
+boat,fabric,sailboat
+wind,steamboat,sailboat
+steamboat,fabric,sailboat
+wind,wind turbine,electricity
+wind turbine,motion,electricity
+storm,wind turbine,electricity
+sandstorm,wind turbine,electricity
+sun,solar cell,electricity
+light,solar cell,electricity
+solar cell,star,electricity
+metal,lightning,electricity
+steel,lightning,electricity
+storm,science,electricity
+glass,electricity,light bulb
+glass,light,light bulb
+light,container,light bulb
+tree,light bulb,christmas tree
+tree,star,christmas tree
+tree,candle,christmas tree
+tree,light,christmas tree
+tree,gift,christmas tree
+time,electricity,clock
+time,wheel,clock
+time,tool,clock
+time,machine,clock
+sundial,machine,clock
+tool,sundial,clock
+wheel,sundial,clock
+electricity,sundial,clock
+cuckoo,container,clock
+watch,big,clock
+corpse,legend,frankenstein's monster
+corpse,lightning,frankenstein's monster
+corpse,electricity,frankenstein's monster
+corpse,story,frankenstein's monster
+zombie,electricity,frankenstein's monster
+zombie,lightning,frankenstein's monster
+metal,electricity,wire
+steel,electricity,wire
+electricity,rope,wire
+metal,rope,wire
+steel,rope,wire
+axe,machine,chainsaw
+axe,electricity,chainsaw
+lumberjack,machine,chainsaw
+lumberjack,electricity,chainsaw
+axe,motion,chainsaw
+human,electricity,electrician
+human,wire,electrician
+electricity,light bulb,light
+electricity,flashlight,light
+fish,electricity,electric eel
+plant,sun,sunflower
+sun,flower,sunflower
+pressure,sunflower,oil
+stone,sunflower,oil
+wheel,sunflower,oil
+sunflower,windmill,oil
+sky,sun,day
+sun,night,day
+time,sun,day
+time,dawn,day
+sky,moon,night
+time,day,night
+time,moon,night
+time,twilight,night
+tool,sun,solar cell
+tool,light,solar cell
+sun,machine,solar cell
+sun,electricity,solar cell
+energy,sun,solar cell
+moon,sun,eclipse
+ocean,wind,wave
+ocean,storm,wave
+sea,wind,wave
+sea,storm,wave
+wind,lake,wave
+storm,lake,wave
+ocean,hurricane,wave
+sea,hurricane,wave
+lake,hurricane,wave
+ocean,moon,tide
+sea,moon,tide
+ocean,time,tide
+sea,time,tide
+campfire,house,fireplace
+campfire,brick,fireplace
+campfire,wall,fireplace
+wood,container,fireplace
+campfire,container,fireplace
+wheel,sun,sundial
+wheel,day,sundial
+wheel,light,sundial
+tool,sun,sundial
+tool,day,sundial
+tool,light,sundial
+sun,watch,sundial
+sun,clock,sundial
+light,watch,sundial
+clock,light,sundial
+rainbow,rainbow,double rainbow!
+blade,grass,scythe
+blade,wheat,scythe
+grass,sword,scythe
+wheat,sword,scythe
+axe,grass,scythe
+axe,wheat,scythe
+stone,grave,gravestone
+grave,rock,gravestone
+stone,death,gravestone
+rock,death,gravestone
+stone,graveyard,gravestone
+graveyard,rock,gravestone
+day,night,twilight
+time,day,twilight
+wind,wood,flute
+air,wood,flute
+water,pipe,water pipe
+life,land,animal
+life,forest,animal
+life,mountain,animal
+life,mountain range,animal
+life,beach,animal
+life,desert,animal
+animal,rope,snake
+wire,animal,snake
+electric eel,land,snake
+human,bacteria,sickness
+swamp,human,sickness
+human,sickness,sickness
+rain,human,cold
+human,mountain range,cold
+human,mountain,cold
+human,snow,cold
+wind,human,cold
+storm,human,cold
+space,thermometer,cold
+rain,cold,snow
+steam,cold,snow
+rain,mountain,snow
+rain,mountain range,snow
+boat,sickness,seasickness
+steamboat,sickness,seasickness
+sailboat,sickness,seasickness
+ocean,sickness,seasickness
+sea,sickness,seasickness
+sickness,lake,seasickness
+human,snow,snowman
+snow,carrot,snowman
+snowball,carrot,snowman
+coal,snow,snowman
+coal,snowball,snowman
+snowball,snowball,snowman
+fire,bread,toast
+fire,sandwich,toast
+water,cold,ice
+water,solid,ice
+cold,puddle,ice
+puddle,solid,ice
+blade,wood,sword
+metal,blade,sword
+steel,blade,sword
+bird,antarctica,penguin
+bird,cold,penguin
+bird,ice,penguin
+bird,snow,penguin
+animal,antarctica,penguin
+wind,house,windmill
+wind,wheel,windmill
+wind,wheat,windmill
+wind,flour,windmill
+wheel,wall,windmill
+rain,smoke,acid rain
+rain,smog,acid rain
+rain,sickness,acid rain
+cloud,smoke,acid rain
+cloud,smog,acid rain
+cloud,sickness,acid rain
+rain,city,acid rain
+metal,bird,airplane
+steel,bird,airplane
+bird,machine,airplane
+bird,steam engine,airplane
+bird,train,airplane
+bird,car,airplane
+bird,boat,airplane
+bird,steamboat,airplane
+bird,sailboat,airplane
+metal,owl,airplane
+steel,owl,airplane
+steam engine,owl,airplane
+metal,vulture,airplane
+steel,vulture,airplane
+metal,duck,airplane
+steel,duck,airplane
+metal,seagull,airplane
+steel,seagull,airplane
+metal,bat,airplane
+steel,bat,airplane
+metal,eagle,airplane
+steel,eagle,airplane
+steel,pigeon,airplane
+metal,pigeon,airplane
+metal,hummingbird,airplane
+steel,hummingbird,airplane
+metal,crow,airplane
+steel,crow,airplane
+owl,machine,airplane
+vulture,machine,airplane
+duck,machine,airplane
+seagull,machine,airplane
+bat,machine,airplane
+eagle,machine,airplane
+pigeon,machine,airplane
+hummingbird,machine,airplane
+crow,machine,airplane
+pilot,container,airplane
+water,plant,algae
+grass,pond,algae
+grass,lake,algae
+water,grass,algae
+dust,human,allergy
+human,pollen,allergy
+lizard,river,alligator
+swamp,lizard,alligator
+lizard,lake,alligator
+human,sword,warrior
+human,bow,warrior
+bird,human,angel
+human,light,angel
+desert,snow,antarctica
+desert,ice,antarctica
+snow,continent,antarctica
+ice,continent,antarctica
+island,island,archipelago
+sea,island,archipelago
+ocean,island,archipelago
+metal,fabric,armor
+steel,fabric,armor
+human,space,astronaut
+human,spaceship,astronaut
+human,space station,astronaut
+human,rocket,astronaut
+human,moon,astronaut
+human,mars,astronaut
+human,solar system,astronaut
+human,mercury,astronaut
+human,jupiter,astronaut
+human,saturn,astronaut
+human,venus,astronaut
+human,moon rover,astronaut
+air,planet,atmosphere
+air,sky,atmosphere
+energy,explosion,atomic bomb
+explosion,big,atomic bomb
+explosion,explosion,atomic bomb
+mud,livestock,pig
+mud,animal,pig
+mud,cow,pig
+life,primordial soup,bacteria
+life,small,bacteria
+mud,life,bacteria
+house,cow,barn
+house,livestock,barn
+house,hay,barn
+house,farm,barn
+field,house,barn
+livestock,container,barn
+cow,container,barn
+horse,container,barn
+pig,container,barn
+hay,container,barn
+house,sheep,barn
+sheep,container,barn
+hay bale,container,barn
+house,goat,barn
+goat,container,barn
+blade,gun,bayonet
+gun,sword,bayonet
+axe,gun,bayonet
+wood,animal,beaver
+animal,dam,beaver
+animal,river,beaver
+animal,stream,beaver
+bird,house,birdhouse
+bird,wall,birdhouse
+egg,container,birdhouse
+storm,snow,blizzard
+snow,hurricane,blizzard
+tornado,snow,blizzard
+wind,snow,blizzard
+snow,snow,blizzard
+snow,big,blizzard
+fire,mud,brick
+mud,sun,brick
+fire,clay,brick
+clay,sun,brick
+stone,clay,brick
+bird,night,owl
+bird,wizard,owl
+bird,twilight,owl
+bird,moon,owl
+human,meat,butcher
+human,ham,butcher
+metal,wheel,car
+steel,wheel,car
+bicycle,bicycle,car
+wheel,bicycle,car
+motorcycle,motorcycle,car
+wheel,motorcycle,car
+motorcycle,machine,car
+wagon,combustion engine,car
+cart,combustion engine,car
+fire,wood,charcoal
+fire,tree,charcoal
+fire,corpse,charcoal
+fire,organic matter,charcoal
+sky,night,star
+night,telescope,star
+space,telescope,star
+sky,space,star
+night,space,star
+sun,space,star
+human,armor,knight
+warrior,armor,knight
+warrior,hero,knight
+warrior,horse,knight
+bird,clock,cuckoo
+clock,owl,cuckoo
+clock,hummingbird,cuckoo
+bird,alarm clock,cuckoo
+owl,alarm clock,cuckoo
+alarm clock,hummingbird,cuckoo
+time,lizard,dinosaur
+lizard,big,dinosaur
+wolf,domestication,dog
+farmer,wolf,dog
+wolf,farm,dog
+barn,wolf,dog
+field,wolf,dog
+wolf,bone,dog
+campfire,wolf,dog
+water,bird,duck
+bird,pond,duck
+bird,lake,duck
+time,duckling,duck
+duckling,big,duck
+water,owl,duck
+owl,pond,duck
+owl,lake,duck
+water,pigeon,duck
+pond,pigeon,duck
+pigeon,lake,duck
+water,chicken,duck
+chicken,pond,duck
+chicken,lake,duck
+wind,desert,dune
+wind,sand,dune
+wind,beach,dune
+sand,desert,dune
+desert,sandstorm,dune
+human,machine,engineer
+human,steam engine,engineer
+glass,metal,glasses
+glass,steel,glasses
+glass,glass,glasses
+glass,human,glasses
+human,lens,glasses
+lens,lens,glasses
+human,human,family
+human,house,family
+love,container,family
+tree,fruit,fruit tree
+wood,fruit,fruit tree
+plant,fruit,fruit tree
+fruit tree,fruit tree,orchard
+field,fruit tree,orchard
+tree,fruit tree,orchard
+farmer,fruit tree,orchard
+fruit tree,farm,orchard
+forest,fruit tree,orchard
+fruit tree,container,orchard
+sky,explosion,fireworks
+explosion,atmosphere,fireworks
+rain,rain,flood
+rain,river,flood
+rain,lake,flood
+rain,big,flood
+rain,time,flood
+house,river,flood
+river,city,flood
+tsunami,city,flood
+house,tsunami,flood
+earth,cloud,fog
+cloud,hill,fog
+cloud,mountain,fog
+cloud,city,fog
+cloud,field,fog
+cloud,forest,fog
+plant,grass,garden
+plant,house,garden
+flower,flower,garden
+grass,flower,garden
+plant,flower,garden
+house,flower,garden
+flower,lawn,garden
+plant,lawn,garden
+flower,container,garden
+explosion,metal,grenade
+explosion,steel,grenade
+explosion,warrior,grenade
+cloud,ice,hail
+rain,ice,hail
+storm,ice,hail
+wind,ice,hail
+steam,ice,hail
+sky,ice,hail
+grass,scythe,hay
+farmer,grass,hay
+grass,sun,hay
+grass,grass,hay
+grass,barn,hay
+grass,farm,hay
+grass,pitchfork,hay
+barn,pitchfork,hay
+pitchfork,farm,hay
+farmer,pitchfork,hay
+human,legend,hero
+dragon,knight,hero
+human,story,hero
+human,lightning,hero
+earth,sky,horizon
+sky,continent,horizon
+sky,land,horizon
+ocean,sky,horizon
+sea,sky,horizon
+sky,lake,horizon
+field,animal,horse
+livestock,hay,horse
+animal,land,horse
+livestock,barn,horse
+livestock,horseshoe,horse
+animal,horseshoe,horse
+animal,saddle,horse
+livestock,saddle,horse
+house,sickness,hospital
+house,ambulance,hospital
+house,doctor,hospital
+sickness,wall,hospital
+wall,ambulance,hospital
+doctor,wall,hospital
+doctor,container,hospital
+milk,cold,ice cream
+milk,ice,ice cream
+milk,snow,ice cream
+big,hill,mountain
+earth,earthquake,mountain
+earth,hill,mountain
+hill,hill,mountain
+earthquake,hill,mountain
+earth,big,mountain
+ice,mountain,glacier
+snow,mountain,glacier
+ice,mountain range,glacier
+snow,mountain range,glacier
+time,ice,glacier
+time,juice,alcohol
+wheat,fruit,alcohol
+wheat,juice,alcohol
+fruit,sun,alcohol
+human,computer,hacker
+human,computer mouse,hacker
+human,glasses,hacker
+human,internet,hacker
+wood,wheel,cart
+horse,cart,wagon
+cart,fabric,wagon
+house,cart,wagon
+cart,wall,wagon
+cow,cart,wagon
+human,hospital,doctor
+human,stethoscope,doctor
+pressure,wood,paper
+water,wood,paper
+wood,machine,paper
+wood,blender,paper
+paper,paper,newspaper
+paper,story,newspaper
+letter,letter,newspaper
+ocean,sun,salt
+sea,sun,salt
+fire,ocean,salt
+fire,sea,salt
+ocean,mineral,salt
+sea,mineral,salt
+human,blood,vampire
+human,vampire,vampire
+human,bat,vampire
+sun,glasses,sunglasses
+beach,glasses,sunglasses
+day,glasses,sunglasses
+sky,glasses,sunglasses
+light,glasses,sunglasses
+house,ice,igloo
+house,snow,igloo
+house,cold,igloo
+house,snowman,igloo
+storm,sand,sandstorm
+tornado,sand,sandstorm
+sand,motion,sandstorm
+storm,desert,sandstorm
+tornado,desert,sandstorm
+wind,desert,sandstorm
+desert,motion,sandstorm
+water,desert,oasis
+desert,puddle,oasis
+desert,pond,oasis
+desert,lake,oasis
+desert,river,oasis
+desert,stream,oasis
+tree,desert,oasis
+desert,palm,oasis
+life,armor,robot
+metal,life,robot
+steel,life,robot
+metal,golem,robot
+steel,golem,robot
+golem,armor,robot
+fish,seaweed,sushi
+caviar,seaweed,sushi
+tree,house,treehouse
+tree,wood,treehouse
+horse,legend,unicorn
+rainbow,horse,unicorn
+double rainbow!,horse,unicorn
+horse,story,unicorn
+horse,magic,unicorn
+fire,pig,bacon
+campfire,pig,bacon
+fire,ham,bacon
+campfire,ham,bacon
+tobacco,paper,cigarette
+human,airplane,pilot
+human,seaplane,pilot
+ocean,horse,seahorse
+sea,horse,seahorse
+water,horse,seahorse
+fish,horse,seahorse
+horse,lake,seahorse
+earth,dinosaur,fossil
+stone,dinosaur,fossil
+dinosaur,rock,fossil
+time,dinosaur,fossil
+time,bone,fossil
+earth,bone,fossil
+stone,bone,fossil
+stone,corpse,fossil
+time,grave,fossil
+bone,rock,fossil
+corpse,rock,fossil
+earth,skeleton,fossil
+stone,skeleton,fossil
+skeleton,rock,fossil
+time,skeleton,fossil
+diamond,metal,ring
+diamond,gold,ring
+diamond,steel,ring
+love,gold,ring
+diamond,love,ring
+metal,love,ring
+steel,love,ring
+love,gold,ring
+bird,horse,pegasus
+sky,horse,pegasus
+bird,unicorn,pegasus
+sky,unicorn,pegasus
+ocean,blood,shark
+sea,blood,shark
+ocean,wolf,shark
+sea,wolf,shark
+fish,blood,shark
+fish,wolf,shark
+sky,star,space
+sun,star,space
+moon,star,space
+night,solar system,space
+sky,solar system,space
+milk,bacteria,yogurt
+bacteria,ice cream,yogurt
+tool,hacker,computer
+electricity,hacker,computer
+wire,hacker,computer
+hacker,machine,computer
+email,container,computer
+cheese,animal,mouse
+cheese,barn,mouse
+house,cheese,mouse
+cheese,farm,mouse
+cheese,wall,mouse
+human,bakery,baker
+human,bread,baker
+human,banana bread,baker
+human,pizza,baker
+human,toast,baker
+human,batter,baker
+human,pie,baker
+human,donut,baker
+human,cookie,baker
+human,cookie dough,baker
+human,dough,baker
+wood,charcoal,pencil
+coal,wood,pencil
+fish,star,starfish
+sea,star,starfish
+ocean,star,starfish
+fruit,alcohol,wine
+alcohol,juice,wine
+sky,glass,telescope
+glass,star,telescope
+glass,space,telescope
+glass,moon,telescope
+glass,planet,telescope
+glass,mercury,telescope
+glass,mars,telescope
+glass,jupiter,telescope
+glass,saturn,telescope
+glass,galaxy,telescope
+glass,galaxy cluster,telescope
+glass,universe,telescope
+glass,supernova,telescope
+glass,venus,telescope
+cheese,dough,pizza
+cheese,bread,pizza
+cheese,wheel,pizza
+milk,animal,cat
+animal,coconut milk,cat
+night,animal,cat
+air,wave,sound
+human,wave,sound
+wave,wolf,sound
+wave,animal,sound
+light,sword,light sword
+energy,sword,light sword
+electricity,sword,light sword
+sword,space,light sword
+sword,force knight,light sword
+human,light sword,force knight
+warrior,light sword,force knight
+knight,light sword,force knight
+moon,animal,wolf
+animal,dog,wolf
+forest,dog,wolf
+blood,dog,wolf
+human,wolf,werewolf
+human,werewolf,werewolf
+human,scythe,grim reaper
+corpse,scythe,grim reaper
+zombie,scythe,grim reaper
+scythe,death,grim reaper
+boat,scythe,grim reaper
+scythe,river,grim reaper
+human,boat,sailor
+human,sailboat,sailor
+human,steamboat,sailor
+ocean,human,sailor
+sea,human,sailor
+human,lake,sailor
+desert,horse,camel
+desert,animal,camel
+livestock,desert,camel
+cow,desert,camel
+desert,saddle,camel
+desert,horseshoe,camel
+sand,horse,camel
+sand,livestock,camel
+sand,cow,camel
+dune,horse,camel
+livestock,dune,camel
+cow,dune,camel
+animal,dune,camel
+brick,brick,wall
+wood,wood,wall
+stone,stone,wall
+continent,continent,planet
+ocean,continent,planet
+earth,space,planet
+earth,solar system,planet
+earth,sky,planet
+airplane,atmosphere,rocket
+metal,atmosphere,rocket
+steel,atmosphere,rocket
+train,atmosphere,rocket
+atmosphere,machine,rocket
+boat,atmosphere,rocket
+steamboat,atmosphere,rocket
+atmosphere,car,rocket
+atmosphere,pirate ship,rocket
+fish,sword,swordfish
+blade,fish,swordfish
+sword,shark,swordfish
+blade,shark,swordfish
+human,alcohol,drunk
+human,wine,drunk
+human,beer,drunk
+flute,musician,music
+sheet music,musician,music
+drum,musician,music
+musician,pan flute,music
+smoke,fog,smog
+fog,city,smog
+smoke,city,smog
+atmosphere,city,smog
+air,city,smog
+wheat,alcohol,beer
+sea,bird,seagull
+ocean,bird,seagull
+bird,beach,seagull
+sea,pigeon,seagull
+ocean,pigeon,seagull
+beach,pigeon,seagull
+sea,rat,seagull
+ocean,rat,seagull
+beach,rat,seagull
+pressure,fruit,juice
+earth,fruit,juice
+stone,fruit,juice
+fruit,rock,juice
+explosion,fruit,juice
+water,fruit,juice
+pressure,vegetable,juice
+stone,vegetable,juice
+vegetable,rock,juice
+explosion,vegetable,juice
+water,vegetable,juice
+house,house,village
+family,family,village
+house,container,village
+bakery,container,village
+house,bakery,village
+blade,blade,scissors
+sword,sword,scissors
+blade,sword,scissors
+blade,paper,scissors
+sword,paper,scissors
+human,campfire,story
+human,hero,story
+paper,pencil,letter
+fruit,palm,coconut
+palm,nuts,coconut
+palm,vegetable,coconut
+meat,palm,coconut
+fruit,beach,coconut
+beach,vegetable,coconut
+milk,coconut,coconut milk
+tool,coconut,coconut milk
+coconut,hammer,coconut milk
+sword,coconut,coconut milk
+blade,coconut,coconut milk
+axe,coconut,coconut milk
+fire,juice,sugar
+energy,juice,sugar
+energy,fruit,sugar
+fire,fruit,sugar
+fire,alcohol,sugar
+energy,alcohol,sugar
+fire,beer,sugar
+energy,beer,sugar
+fire,wine,sugar
+energy,wine,sugar
+sky,mouse,bat
+air,mouse,bat
+atmosphere,mouse,bat
+bird,mouse,bat
+mouse,hummingbird,bat
+tree,mouse,squirrel
+plant,mouse,squirrel
+mouse,nuts,squirrel
+animal,nuts,squirrel
+lake,motion,river
+big,stream,river
+water,mountain,river
+rain,mountain,river
+rain,hill,river
+cookie dough,heat,cookie
+fire,cookie dough,cookie
+baker,cookie dough,cookie
+cookie dough,cookie cutter,cookie
+dough,cookie cutter,cookie
+sea,ice,iceberg
+ocean,ice,iceberg
+sea,antarctica,iceberg
+ocean,antarctica,iceberg
+sea,arctic,iceberg
+ocean,arctic,iceberg
+bird,corpse,vulture
+corpse,eagle,vulture
+corpse,hummingbird,vulture
+corpse,owl,vulture
+corpse,pigeon,vulture
+corpse,penguin,vulture
+chicken,corpse,vulture
+corpse,duck,vulture
+bird,desert,vulture
+desert,eagle,vulture
+desert,hummingbird,vulture
+desert,owl,vulture
+desert,pigeon,vulture
+desert,penguin,vulture
+desert,duck,vulture
+time,corpse,bone
+corpse,vulture,bone
+corpse,wolf,bone
+meat,wolf,bone
+meat,vulture,bone
+stone,knight,castle
+knight,wall,castle
+house,knight,castle
+stone,warrior,castle
+warrior,wall,castle
+house,warrior,castle
+knight,container,castle
+house,vampire,castle
+vampire,wall,castle
+monarch,container,castle
+house,monarch,castle
+wall,monarch,castle
+human,horse,centaur
+horse,story,centaur
+tree,bird,nest
+bird,hay,nest
+egg,hay,nest
+tree,egg,nest
+bird,grass,nest
+egg,grass,nest
+bird,house,nest
+egg,container,nest
+animal,cat,lion
+blood,cat,lion
+cat,big,lion
+cat,monarch,lion
+house,dog,doghouse
+dog,wall,doghouse
+dog,container,doghouse
+house,husky,doghouse
+wall,husky,doghouse
+husky,container,doghouse
+sky,house,skyscraper
+sky,village,skyscraper
+house,big,skyscraper
+cloud,house,skyscraper
+gunpowder,wire,dynamite
+gunpowder,pipe,dynamite
+gunpowder,container,dynamite
+livestock,mountain,goat
+livestock,hill,goat
+livestock,mountain range,goat
+cow,mountain,goat
+cow,hill,goat
+cow,mountain range,goat
+milk,wheat,cereal
+wheat,chocolate milk,cereal
+wheat,coconut milk,cereal
+pressure,star,black hole
+pressure,sun,black hole
+star,darkness,black hole
+sun,darkness,black hole
+ocean,light,lighthouse
+sea,light,lighthouse
+house,light,lighthouse
+beach,light,lighthouse
+ocean,spotlight,lighthouse
+sea,spotlight,lighthouse
+house,spotlight,lighthouse
+beach,spotlight,lighthouse
+human,wave,surfer
+human,beach,surfer
+tree,animal,monkey
+human,light bulb,idea
+light bulb,engineer,idea
+light bulb,science,idea
+science,science,idea
+engineer,engineer,idea
+hacker,hacker,idea
+lumberjack,lumberjack,idea
+farmer,farmer,idea
+firefighter,firefighter,idea
+electrician,electrician,idea
+astronaut,astronaut,idea
+warrior,warrior,idea
+butcher,butcher,idea
+doctor,doctor,idea
+pilot,pilot,idea
+baker,baker,idea
+sailor,sailor,idea
+surfer,surfer,idea
+swimmer,swimmer,idea
+cyclist,cyclist,idea
+knight,knight,idea
+monarch,monarch,idea
+angler,angler,idea
+mailman,mailman,idea
+gardener,gardener,idea
+philosophy,philosophy,idea
+science,philosophy,idea
+skier,skier,idea
+diver,diver,idea
+librarian,librarian,idea
+alchemist,alchemist,idea
+solar system,solar system,galaxy
+star,star,galaxy
+star,solar system,galaxy
+space,space,galaxy
+space,solar system,galaxy
+star,space,galaxy
+solar system,container,galaxy
+supernova,container,galaxy
+star,container,galaxy
+metal,light bulb,lamp
+steel,light bulb,lamp
+glass,metal,mirror
+glass,steel,mirror
+glass,wood,mirror
+stone,space,meteoroid
+space,rock,meteoroid
+space,boulder,meteoroid
+stone,solar system,meteoroid
+solar system,rock,meteoroid
+solar system,boulder,meteoroid
+sun,rock,meteoroid
+stone,sun,meteoroid
+sun,boulder,meteoroid
+atmosphere,meteoroid,meteor
+sky,meteoroid,meteor
+air,meteoroid,meteor
+night,meteoroid,meteor
+day,meteoroid,meteor
+beaver,duck,platypus
+bird,beaver,platypus
+beaver,seagull,platypus
+sword,sailor,pirate
+sailor,pirate ship,pirate
+gun,sailor,pirate
+bayonet,sailor,pirate
+lava,lamp,lava lamp
+fire,lamp,lava lamp
+volcano,lamp,lava lamp
+bread,meat,hamburger
+cheese,meat,hamburger
+computer,letter,email
+letter,internet,email
+letter,computer mouse,email
+electricity,letter,email
+glass,rainbow,prism
+glass,double rainbow!,prism
+rainbow,crystal ball,prism
+double rainbow!,crystal ball,prism
+sand,paper,sandpaper
+sand,fabric,sandpaper
+wind,paper,kite
+sky,paper,kite
+air,paper,kite
+bird,paper,origami
+animal,paper,origami
+paper,eagle,origami
+paper,seagull,origami
+owl,paper,origami
+paper,pigeon,origami
+cow,paper,origami
+horse,paper,origami
+dog,paper,origami
+paper,cat,origami
+paper,lion,origami
+paper,hummingbird,origami
+chicken,paper,origami
+penguin,paper,origami
+duck,paper,origami
+paper,vulture,origami
+stone,hammer,statue
+hammer,boulder,statue
+human,medusa,statue
+hacker,medusa,statue
+engineer,medusa,statue
+lumberjack,medusa,statue
+pilot,medusa,statue
+sailor,medusa,statue
+firefighter,medusa,statue
+farmer,medusa,statue
+surfer,medusa,statue
+astronaut,medusa,statue
+butcher,medusa,statue
+doctor,medusa,statue
+baker,medusa,statue
+drunk,medusa,statue
+mirror,medusa,statue
+milk,sugar,chocolate
+oil,sugar,chocolate
+sugar,seed,chocolate
+coconut milk,sugar,chocolate
+milk,chocolate,chocolate milk
+coconut milk,chocolate,chocolate milk
+dough,sugar,cookie dough
+dough,chocolate,cookie dough
+dough,cookie,cookie dough
+village,village,city
+skyscraper,skyscraper,city
+village,skyscraper,city
+skyscraper,container,city
+bank,container,city
+skyscraper,bank,city
+bank,post office,city
+skyscraper,post office,city
+village,big,city
+bird,mountain,eagle
+bird,mountain range,eagle
+human,clock,watch
+clock,small,watch
+car,hospital,ambulance
+car,doctor,ambulance
+sea,cow,manatee
+ocean,cow,manatee
+fish,cow,manatee
+cow,lake,manatee
+cow,river,manatee
+snow,glasses,ski goggles
+snow,sunglasses,ski goggles
+cold,glasses,ski goggles
+cold,sunglasses,ski goggles
+glasses,glacier,ski goggles
+glacier,sunglasses,ski goggles
+glasses,skier,ski goggles
+sunglasses,skier,ski goggles
+water,glasses,swim goggles
+water,sunglasses,swim goggles
+glasses,lake,swim goggles
+sunglasses,lake,swim goggles
+sea,glasses,swim goggles
+sea,sunglasses,swim goggles
+ocean,glasses,swim goggles
+ocean,sunglasses,swim goggles
+glasses,river,swim goggles
+sunglasses,river,swim goggles
+human,robot,cyborg
+engineer,robot,cyborg
+lumberjack,robot,cyborg
+robot,sailor,cyborg
+robot,baker,cyborg
+robot,cook,cyborg
+doctor,robot,cyborg
+farmer,robot,cyborg
+firefighter,robot,cyborg
+robot,pilot,cyborg
+astronaut,robot,cyborg
+electrician,robot,cyborg
+human,fish,mermaid
+fish,legend,mermaid
+fish,magic,mermaid
+swimmer,magic,mermaid
+fish,swimmer,mermaid
+livestock,wool,sheep
+livestock,hill,sheep
+livestock,land,sheep
+cloud,livestock,sheep
+goat,domestication,sheep
+mountain goat,domestication,sheep
+life,space,alien
+life,galaxy,alien
+life,galaxy cluster,alien
+life,solar system,alien
+life,mars,alien
+life,venus,alien
+life,mercury,alien
+life,jupiter,alien
+life,saturn,alien
+paper,legend,book
+wood,paper,book
+newspaper,newspaper,book
+story,container,book
+fairy tale,container,book
+legend,container,book
+idea,container,book
+beaver,river,dam
+wall,river,dam
+tree,beaver,dam
+beaver,stream,dam
+wall,stream,dam
+house,beaver,dam
+beaver,lake,dam
+water,beaver,dam
+water,wall,dam
+computer,computer,internet
+wire,computer,internet
+computer,web,internet
+computer,net,internet
+bicycle,machine,motorcycle
+steel,bicycle,motorcycle
+metal,bicycle,motorcycle
+steam engine,bicycle,motorcycle
+bicycle,combustion engine,motorcycle
+earthquake,snow,avalanche
+wave,glacier,avalanche
+earthquake,glacier,avalanche
+earthquake,mountain,avalanche
+wave,mountain,avalanche
+earthquake,mountain range,avalanche
+wave,mountain range,avalanche
+glacier,sound,avalanche
+mountain,sound,avalanche
+mountain,sound,avalanche
+gun,glacier,avalanche
+gun,mountain,avalanche
+gun,mountain range,avalanche
+blade,cow,leather
+blade,pig,leather
+blade,sheep,leather
+cow,sword,leather
+sword,pig,leather
+sword,sheep,leather
+tool,cow,leather
+tool,sheep,leather
+tool,pig,leather
+human,magic,wizard
+human,rainbow,wizard
+human,double rainbow!,wizard
+human,unicorn,wizard
+human,goat,faun
+human,mountain goat,faun
+goat,legend,faun
+mountain goat,legend,faun
+goat,wizard,faun
+wizard,mountain goat,faun
+goat,magic,faun
+mountain goat,magic,faun
+metal,sun,gold
+steel,sun,gold
+metal,rainbow,gold
+steel,rainbow,gold
+metal,butter,gold
+steel,butter,gold
+sand,metal,gold
+sand,steel,gold
+metal,light,gold
+steel,light,gold
+metal,alchemist,gold
+steel,alchemist,gold
+plant,stone,moss
+stone,grass,moss
+stone,algae,moss
+plant,rock,moss
+grass,rock,moss
+algae,rock,moss
+plant,boulder,moss
+grass,boulder,moss
+algae,boulder,moss
+egg,clock,egg timer
+egg,alarm clock,egg timer
+egg,watch,egg timer
+pressure,milk,butter
+energy,milk,butter
+milk,motion,butter
+tool,milk,butter
+plant,sun,oxygen
+tree,sun,oxygen
+grass,sun,oxygen
+sun,algae,oxygen
+plant,carbon dioxide,oxygen
+tree,carbon dioxide,oxygen
+grass,carbon dioxide,oxygen
+algae,carbon dioxide,oxygen
+stone,desert,pyramid
+grave,desert,pyramid
+graveyard,desert,pyramid
+desert,mountain,pyramid
+desert,hill,pyramid
+desert,gravestone,pyramid
+mummy,container,pyramid
+sand,castle,sand castle
+beach,castle,sand castle
+desert,castle,sand castle
+dune,castle,sand castle
+rain,tool,umbrella
+rain,fabric,umbrella
+storm,fabric,umbrella
+storm,tool,umbrella
+water,puddle,pond
+puddle,big,pond
+lake,small,pond
+puddle,puddle,pond
+tool,sheep,wool
+scissors,sheep,wool
+blade,sheep,wool
+human,hay,scarecrow
+hay,statue,scarecrow
+golem,hay,scarecrow
+statue,farm,scarecrow
+barn,statue,scarecrow
+pumpkin,sack,scarecrow
+jack-o-lantern,sack,scarecrow
+hay,sack,scarecrow
+human,oxygen,carbon dioxide
+plant,night,carbon dioxide
+tree,night,carbon dioxide
+grass,night,carbon dioxide
+animal,oxygen,carbon dioxide
+fish,oxygen,carbon dioxide
+bird,oxygen,carbon dioxide
+human,castle,monarch
+human,excalibur,monarch
+wood,river,bridge
+metal,river,bridge
+steel,river,bridge
+wood,stream,bridge
+metal,stream,bridge
+steel,stream,bridge
+wood,hay,broom
+wind,tree,leaf
+wind,flower,leaf
+wind,orchard,leaf
+wind,forest,leaf
+metal,cold,fridge
+steel,cold,fridge
+cold,machine,fridge
+metal,ice,fridge
+steel,ice,fridge
+electricity,cold,fridge
+cold,container,fridge
+ice,container,fridge
+ice cream,container,fridge
+paper,computer,printer
+newspaper,computer,printer
+animal,dune,scorpion
+sand,animal,scorpion
+dune,spider,scorpion
+sand,spider,scorpion
+desert,spider,scorpion
+human,christmas tree,santa
+human,christmas stocking,santa
+christmas tree,legend,santa
+christmas stocking,legend,santa
+christmas tree,story,santa
+story,christmas stocking,santa
+animal,santa,reindeer
+livestock,santa,reindeer
+christmas tree,animal,reindeer
+livestock,christmas tree,reindeer
+animal,christmas stocking,reindeer
+snow,cart,sleigh
+snow,wagon,sleigh
+ice,cart,sleigh
+ice,wagon,sleigh
+cart,arctic,sleigh
+wagon,arctic,sleigh
+antarctica,cart,sleigh
+antarctica,wagon,sleigh
+christmas tree,sugar,candy cane
+sugar,christmas stocking,candy cane
+sugar,santa,candy cane
+sugar,reindeer,candy cane
+fireplace,wool,christmas stocking
+christmas tree,wool,christmas stocking
+wool,reindeer,christmas stocking
+wool,santa,christmas stocking
+house,fireplace,chimney
+smoke,brick,chimney
+fireplace,brick,chimney
+smoke,fireplace,chimney
+house,smoke,chimney
+stone,smoke,chimney
+stone,fireplace,chimney
+tool,wool,sweater
+human,wool,sweater
+christmas tree,santa,gift
+santa,christmas stocking,gift
+santa,chimney,gift
+fireplace,santa,gift
+cookie,santa,gift
+milk,santa,gift
+santa,wrapping paper,gift
+christmas tree,wrapping paper,gift
+christmas stocking,wrapping paper,gift
+fireplace,wrapping paper,gift
+stone,snow,snowball
+snow,rock,snowball
+earth,snow,snowball
+human,snow,snowball
+wood,snow,snowboard
+snow,surfer,snowboard
+wood,ice,snowboard
+ice,surfer,snowboard
+mountain,surfer,snowboard
+surfer,mountain range,snowboard
+animal,armor,armadillo
+armor,dog,armadillo
+armor,cat,armadillo
+bird,letter,pigeon
+bird,city,pigeon
+bird,statue,pigeon
+bird,skyscraper,pigeon
+bird,village,pigeon
+sea,airplane,seaplane
+ocean,airplane,seaplane
+airplane,lake,seaplane
+water,airplane,seaplane
+fish,unicorn,narwhal
+ocean,unicorn,narwhal
+sea,unicorn,narwhal
+water,unicorn,narwhal
+unicorn,shark,narwhal
+unicorn,swordfish,narwhal
+unicorn,flying fish,narwhal
+fish,blood,piranha
+fish,wolf,piranha
+steamboat,iceberg,titanic
+boat,iceberg,titanic
+iceberg,legend,titanic
+steamboat,legend,titanic
+water,lava,obsidian
+lava,cold,obsidian
+lava,glass,obsidian
+corpse,pyramid,mummy
+pyramid,fabric,mummy
+corpse,fabric,mummy
+human,pyramid,mummy
+paper,gold,money
+diamond,paper,money
+paper,bank,money
+bird,fish,flying fish
+sky,fish,flying fish
+air,fish,flying fish
+armor,car,tank
+gun,car,tank
+metal,car,tank
+steel,car,tank
+planet,planet,solar system
+sun,planet,solar system
+sun,container,solar system
+planet,container,solar system
+mars,container,solar system
+mercury,container,solar system
+venus,container,solar system
+jupiter,container,solar system
+saturn,container,solar system
+airplane,paper,paper airplane
+fruit,monkey,banana
+stone,sand,sandstone
+sand,rock,sandstone
+earth,sand,sandstone
+bird,pirate,parrot
+bird,pirate ship,parrot
+pirate,pigeon,parrot
+pigeon,pirate ship,parrot
+cold,carbon dioxide,dry ice
+ice,carbon dioxide,dry ice
+tool,light,flashlight
+tool,light bulb,flashlight
+human,lamp,flashlight
+tool,lamp,flashlight
+grass,fog,dew
+water,grass,dew
+plant,fog,dew
+tree,fog,dew
+grass,dawn,dew
+plant,dawn,dew
+tree,dawn,dew
+water,dawn,dew
+fog,dawn,dew
+wood,horse,trojan horse
+horse,machine,trojan horse
+horse,statue,trojan horse
+plant,cat,catnip
+grass,cat,catnip
+cat,flower,catnip
+blade,doctor,scalpel
+blade,hospital,scalpel
+blade,ambulance,scalpel
+sword,doctor,scalpel
+sword,hospital,scalpel
+sword,ambulance,scalpel
+wheel,snowboard,skateboard
+wheel,skier,skateboard
+wheel,ski goggles,skateboard
+clock,sound,alarm clock
+clock,dawn,alarm clock
+clock,bell,alarm clock
+sound,watch,alarm clock
+watch,dawn,alarm clock
+watch,bell,alarm clock
+water,gun,water gun
+gun,stream,water gun
+gun,puddle,water gun
+electricity,windmill,wind turbine
+windmill,machine,wind turbine
+electrician,windmill,wind turbine
+wind,electricity,wind turbine
+pig,money,piggy bank
+pottery,pig,piggy bank
+pig,gold,piggy bank
+time,animal,sloth
+tree,manatee,sloth
+campfire,sugar,marshmallows
+sea,dog,seal
+ocean,dog,seal
+dog,arctic,seal
+dog,lake,seal
+water,dog,seal
+blade,airplane,helicopter
+windmill,airplane,helicopter
+airplane,wind turbine,helicopter
+blade,seaplane,helicopter
+windmill,seaplane,helicopter
+seaplane,wind turbine,helicopter
+water,leaf,tea
+human,leaf,tea
+leaf,heat,tea
+grass,sandwich,picnic
+sandwich,beach,picnic
+sandwich,fabric,picnic
+sandwich,lawn,picnic
+sandwich,garden,picnic
+bird,leaf,peacock
+bird,double rainbow!,peacock
+bird,rainbow,peacock
+plant,love,rose
+love,flower,rose
+blade,flower,rose
+plant,blade,rose
+plant,garden,flower
+grass,garden,flower
+grass,seed,flower
+garden,seed,flower
+plant,rainbow,flower
+plant,double rainbow!,flower
+grass,rainbow,flower
+grass,double rainbow!,flower
+bird,flower,hummingbird
+owl,flower,hummingbird
+pigeon,flower,hummingbird
+seagull,flower,hummingbird
+bird,garden,hummingbird
+owl,garden,hummingbird
+garden,pigeon,hummingbird
+garden,seagull,hummingbird
+bird,small,hummingbird
+bird,bee,hummingbird
+bird,butterfly,hummingbird
+lizard,rainbow,chameleon
+lizard,double rainbow!,chameleon
+rainbow,snake,chameleon
+double rainbow!,snake,chameleon
+turtle,rainbow,chameleon
+turtle,double rainbow!,chameleon
+chicken,animal,fox
+chicken,wolf,fox
+chicken,dog,fox
+wolf,chicken coop,fox
+animal,chicken coop,fox
+dog,chicken coop,fox
+animal,pig,wild boar
+forest,pig,wild boar
+pig,hill,wild boar
+firefighter,car,firetruck
+firefighter,wagon,firetruck
+fire,car,firetruck
+fire,wagon,firetruck
+car,fire extinguisher,firetruck
+wagon,fire extinguisher,firetruck
+human,snake,medusa
+snake,legend,medusa
+snake,story,medusa
+snake,hero,medusa
+bird,squirrel,flying squirrel
+squirrel,hummingbird,flying squirrel
+squirrel,pigeon,flying squirrel
+seagull,squirrel,flying squirrel
+air,squirrel,flying squirrel
+airplane,squirrel,flying squirrel
+squirrel,seaplane,flying squirrel
+squirrel,helicopter,flying squirrel
+wood,wall,fence
+wood,field,fence
+field,wall,fence
+grass,wall,fence
+garden,wall,fence
+wood,garden,fence
+electricity,car,electric car
+electricity,wagon,electric car
+car,wind turbine,electric car
+wagon,wind turbine,electric car
+solar cell,car,electric car
+solar cell,wagon,electric car
+earth,bird,ostrich
+sand,bird,ostrich
+bird,big,ostrich
+milk,ice cream,milk shake
+ice cream,yogurt,milk shake
+water,ice cream,milk shake
+paper,land,map
+paper,hill,map
+mountain,paper,map
+paper,mountain range,map
+paper,continent,map
+ocean,paper,map
+sea,paper,map
+paper,lake,map
+paper,river,map
+paper,city,map
+paper,village,map
+tool,grass,lawn mower
+electricity,scythe,lawn mower
+scythe,helicopter,lawn mower
+scythe,windmill,lawn mower
+field,helicopter,lawn mower
+tool,scythe,lawn mower
+scythe,machine,lawn mower
+grass,machine,lawn mower
+scythe,motion,lawn mower
+wood,cheese,mousetrap
+metal,cheese,mousetrap
+steel,cheese,mousetrap
+blade,mouse,mousetrap
+cloud,plant,cotton
+plant,fabric,cotton
+plant,thread,cotton
+plant,wool,cotton
+plant,sheep,cotton
+tool,cotton,thread
+cotton,cotton,thread
+wheel,cotton,thread
+cotton,machine,thread
+thread,machine,fabric
+tool,thread,fabric
+wheel,thread,fabric
+house,gold,bank
+skyscraper,gold,bank
+house,safe,bank
+skyscraper,safe,bank
+house,money,bank
+skyscraper,money,bank
+city,gold,bank
+city,safe,bank
+city,money,bank
+money,container,bank
+house,vault,bank
+stone,sword,excalibur
+sword,legend,excalibur
+sword,story,excalibur
+sword,monarch,excalibur
+sword,lake,excalibur
+sword,fairy tale,excalibur
+ice,juice,popsicle
+cold,juice,popsicle
+wood,juice,popsicle
+snow,juice,popsicle
+bird,wood,woodpecker
+tree,bird,woodpecker
+bird,forest,woodpecker
+wood,wizard,wand
+sword,wizard,wand
+tool,wizard,wand
+pencil,wizard,wand
+sailboat,pirate,pirate ship
+boat,pirate,pirate ship
+steam engine,pirate,pirate ship
+pirate,container,pirate ship
+house,pirate,pirate ship
+star,star,constellation
+computer,mouse,computer mouse
+animal,computer,computer mouse
+egg,flour,pasta
+blade,star,shuriken
+sword,star,shuriken
+metal,star,shuriken
+steel,star,shuriken
+blade,ninja,shuriken
+human,shuriken,ninja
+horse,leather,saddle
+tool,horse,saddle
+horse,fabric,saddle
+paper,music,sheet music
+music,book,sheet music
+dough,oil,donut
+oil,cookie dough,donut
+wheel,dough,donut
+wheel,cookie dough,donut
+tool,fish,fishing rod
+wood,fish,fishing rod
+fish,wire,fishing rod
+tool,swordfish,fishing rod
+wood,swordfish,fishing rod
+wire,swordfish,fishing rod
+tool,piranha,fishing rod
+wood,piranha,fishing rod
+wire,piranha,fishing rod
+fish,thread,fishing rod
+swordfish,thread,fishing rod
+piranha,thread,fishing rod
+egg,oil,mayonnaise
+paper,scissors,confetti
+blade,paper,confetti
+wizard,broom,witch
+human,broom,witch
+broom,legend,witch
+story,broom,witch
+broom,magic,witch
+broom,cauldron,witch
+cauldron,legend,witch
+story,cauldron,witch
+time,corpse,skeleton
+bone,bone,skeleton
+corpse,bone,skeleton
+animal,thread,spider
+animal,web,spider
+animal,net,spider
+thread,spider,web
+cotton,spider,web
+fabric,spider,web
+spider,net,web
+graveyard,night,ghost
+grave,night,ghost
+night,gravestone,ghost
+night,castle,ghost
+graveyard,story,ghost
+graveyard,legend,ghost
+grave,legend,ghost
+grave,story,ghost
+gravestone,legend,ghost
+gravestone,story,ghost
+night,story,ghost
+night,legend,ghost
+field,farmer,vegetable
+forest,farmer,vegetable
+plant,farmer,vegetable
+plant,field,vegetable
+plant,domestication,vegetable
+field,vegetable,pumpkin
+farmer,vegetable,pumpkin
+vegetable,jack-o-lantern,pumpkin
+plant,jack-o-lantern,pumpkin
+glass,witch,crystal ball
+glass,wizard,crystal ball
+glass,magic,crystal ball
+witch,snow globe,crystal ball
+wizard,snow globe,crystal ball
+snow globe,magic,crystal ball
+fire,pumpkin,jack-o-lantern
+pumpkin,candle,jack-o-lantern
+light,pumpkin,jack-o-lantern
+night,pumpkin,jack-o-lantern
+ghost,pumpkin,jack-o-lantern
+skeleton,pumpkin,jack-o-lantern
+skeleton,vegetable,jack-o-lantern
+ghost,vegetable,jack-o-lantern
+night,vegetable,jack-o-lantern
+animal,flower,bee
+animal,garden,bee
+animal,flower,butterfly
+animal,garden,butterfly
+rainbow,animal,butterfly
+double rainbow!,animal,butterfly
+house,bee,beehive
+tree,bee,beehive
+forest,bee,beehive
+wall,bee,beehive
+wood,bee,beehive
+bee,container,beehive
+flower,bee,honey
+bee,beehive,honey
+time,bee,honey
+bee,bee,honey
+beehive,beekeeper,honey
+bee,beehive,wax
+wall,beehive,wax
+blade,beehive,wax
+sword,beehive,wax
+tool,beehive,wax
+beehive,beekeeper,wax
+thread,wax,candle
+fire,wax,candle
+light,wax,candle
+flashlight,wax,candle
+lamp,wax,candle
+pond,flower,water lily
+flower,puddle,water lily
+flower,lake,water lily
+flower,stream,water lily
+horse,river,hippo
+water,horse,hippo
+cow,river,hippo
+water,cow,hippo
+life,wood,pinocchio
+golem,story,pinocchio
+wood,story,pinocchio
+paper,gift,wrapping paper
+christmas tree,paper,wrapping paper
+paper,christmas stocking,wrapping paper
+paper,santa,wrapping paper
+human,cow,minotaur
+cow,werewolf,minotaur
+cow,story,minotaur
+cow,legend,minotaur
+plant,pottery,vase
+pottery,flower,vase
+rose,container,vase
+flower,container,vase
+pottery,rose,vase
+rose,bottle,vase
+flower,bottle,vase
+plant,bottle,vase
+house,space,space station
+space,wall,space station
+space,village,space station
+house,atmosphere,space station
+atmosphere,wall,space station
+atmosphere,village,space station
+ash,oil,soap
+ash,wax,soap
+oil,wax,soap
+clay,wax,soap
+clay,oil,soap
+water,statue,fountain
+statue,stream,fountain
+metal,thread,needle
+steel,thread,needle
+tool,thread,needle
+wood,leather,drum
+wood,fabric,drum
+wood,music,drum
+milk,flour,batter
+flour,coconut milk,batter
+snow,motorcycle,snowmobile
+snow,car,snowmobile
+glacier,motorcycle,snowmobile
+car,glacier,snowmobile
+ice,motorcycle,snowmobile
+ice,car,snowmobile
+animal,pirate ship,rat
+sailboat,animal,rat
+mouse,pirate ship,rat
+sailboat,mouse,rat
+mouse,city,rat
+mouse,skyscraper,rat
+mouse,village,rat
+mouse,big,rat
+lion,statue,sphinx
+desert,statue,sphinx
+statue,pyramid,sphinx
+stone,lion,sphinx
+juice,sugar,jam
+fruit,machine,jam
+fruit,juice,jam
+juice,machine,jam
+fruit,heat,jam
+cheese,hamburger,cheeseburger
+cheese,sandwich,cheeseburger
+bird,scarecrow,crow
+bird,field,crow
+scarecrow,pigeon,crow
+field,pigeon,crow
+owl,scarecrow,crow
+field,owl,crow
+scarecrow,hummingbird,crow
+field,hummingbird,crow
+gun,electricity,stun gun
+electricity,bow,stun gun
+energy,gun,stun gun
+energy,bow,stun gun
+gun,wire,stun gun
+gunpowder,pirate ship,cannon
+gunpowder,castle,cannon
+gun,castle,cannon
+gun,pirate ship,cannon
+glass,blade,blender
+blade,electricity,blender
+blade,windmill,blender
+blade,wind turbine,blender
+blade,motion,blender
+bullet,armor,bulletproof vest
+gun,armor,bulletproof vest
+tool,hay,pitchfork
+metal,hay,pitchfork
+steel,hay,pitchfork
+rocket,alien,ufo
+airplane,alien,ufo
+alien,spaceship,ufo
+alien,space station,ufo
+sky,alien,ufo
+alien,container,ufo
+dough,candle,cake
+donut,candle,cake
+bread,sugar,cake
+metal,campfire,bbq
+steel,campfire,bbq
+campfire,garden,bbq
+campfire,house,bbq
+campfire,meat,bbq
+water,human,swimmer
+human,swim goggles,swimmer
+human,pond,swimmer
+human,swimming pool,swimmer
+human,fishing rod,angler
+sailor,fishing rod,angler
+farmer,house,farm
+farmer,barn,farm
+house,barn,farm
+farmer,container,farm
+house,tractor,farm
+time,castle,ruins
+time,house,ruins
+time,village,ruins
+time,city,ruins
+time,skyscraper,ruins
+time,farm,ruins
+time,hospital,ruins
+meat,bbq,steak
+fire,cow,steak
+cow,bbq,steak
+fire,meat,steak
+airplane,space,spaceship
+metal,space,spaceship
+steel,space,spaceship
+space,pirate ship,spaceship
+boat,space,spaceship
+steamboat,space,spaceship
+car,space,spaceship
+astronaut,container,spaceship
+dinosaur,city,kaiju
+dinosaur,skyscraper,kaiju
+dinosaur,legend,kaiju
+dinosaur,story,kaiju
+metal,horse,horseshoe
+steel,horse,horseshoe
+water,carbon dioxide,soda
+juice,carbon dioxide,soda
+carbon dioxide,tea,soda
+farmer,car,tractor
+field,car,tractor
+farmer,wagon,tractor
+field,wagon,tractor
+cow,car,tractor
+cow,wagon,tractor
+animal,pond,frog
+egg,pond,frog
+egg,puddle,frog
+animal,puddle,frog
+human,letter,mailman
+human,newspaper,mailman
+letter,mailbox,mailman
+blood,fabric,bandage
+sword,fabric,bandage
+blade,fabric,bandage
+wood,house,log cabin
+car,car,bus
+train,car,bus
+car,city,bus
+car,big,bus
+mountain,sheep,alpaca
+sheep,mountain range,alpaca
+sheep,mountain goat,alpaca
+thread,thread,rope
+wire,thread,rope
+tool,wire,rope
+tool,sailboat,rope
+tool,pirate ship,rope
+tool,boat,rope
+water,water,puddle
+pond,small,puddle
+cheese,toast,grilled cheese
+air,dinosaur,pterodactyl
+sky,dinosaur,pterodactyl
+airplane,dinosaur,pterodactyl
+bird,dinosaur,pterodactyl
+dinosaur,eagle,pterodactyl
+dinosaur,vulture,pterodactyl
+snow,crystal ball,snow globe
+snowman,crystal ball,snow globe
+snowball,crystal ball,snow globe
+crystal ball,snowmobile,snow globe
+santa,crystal ball,snow globe
+christmas tree,crystal ball,snow globe
+christmas stocking,crystal ball,snow globe
+blizzard,crystal ball,snow globe
+ice,crystal ball,snow globe
+cold,crystal ball,snow globe
+glass,snow,snow globe
+glass,snowman,snow globe
+glass,snowball,snow globe
+glass,snowmobile,snow globe
+glass,santa,snow globe
+glass,christmas tree,snow globe
+glass,christmas stocking,snow globe
+glass,blizzard,snow globe
+fire,gun,flamethrower
+volcano,gun,flamethrower
+campfire,gun,flamethrower
+mountain,river,waterfall
+river,mountain range,waterfall
+river,hill,waterfall
+mountain,lake,waterfall
+mountain range,lake,waterfall
+lake,hill,waterfall
+oxygen,oxygen,ozone
+electricity,oxygen,ozone
+electricity,atmosphere,ozone
+air,electricity,ozone
+grass,animal,ant
+grass,spider,ant
+water,rainbow,paint
+water,double rainbow!,paint
+water,pencil,paint
+pottery,rainbow,paint
+tool,rainbow,paint
+pottery,double rainbow!,paint
+tool,double rainbow!,paint
+rainbow,liquid,paint
+double rainbow!,liquid,paint
+pencil,liquid,paint
+pirate,map,treasure map
+map,pirate ship,treasure map
+map,treasure,treasure map
+island,map,treasure map
+pirate,treasure map,treasure
+pirate ship,treasure map,treasure
+island,treasure map,treasure
+sailor,treasure map,treasure
+metal,tool,hammer
+steel,tool,hammer
+stone,tool,hammer
+tool,rock,hammer
+tool,woodpecker,hammer
+mountain,mountain,mountain range
+mountain,continent,mountain range
+tree,family,family tree
+tree,village,family tree
+time,family,family tree
+house,car,rv
+house,bus,rv
+time,bread,mold
+bread,bacteria,mold
+bacteria,vegetable,mold
+fruit,bacteria,mold
+time,vegetable,mold
+time,fruit,mold
+house,bread,bakery
+house,baker,bakery
+house,donut,bakery
+house,cake,bakery
+bread,city,bakery
+baker,city,bakery
+city,donut,bakery
+city,cake,bakery
+bread,village,bakery
+baker,village,bakery
+village,donut,bakery
+village,cake,bakery
+baker,container,bakery
+car,ice cream,ice cream truck
+ice cream,bus,ice cream truck
+ice cream,wagon,ice cream truck
+human,garden,gardener
+farmer,garden,gardener
+explosion,star,supernova
+explosion,sun,supernova
+explosion,galaxy,supernova
+explosion,space,supernova
+dog,internet,doge
+dog,computer,doge
+volcano,ring,the one ring
+ring,magic,the one ring
+turtle,ninja,ninja turtle
+turtle,shuriken,ninja turtle
+turtle,katana,ninja turtle
+life,dough,gingerbread man
+dough,magic,gingerbread man
+life,cookie,gingerbread man
+cookie,magic,gingerbread man
+story,cookie,gingerbread man
+life,cookie dough,gingerbread man
+cookie dough,magic,gingerbread man
+story,cookie dough,gingerbread man
+dough,story,gingerbread man
+house,gingerbread man,gingerbread house
+house,dough,gingerbread house
+house,cookie dough,gingerbread house
+house,cookie,gingerbread house
+house,donut,gingerbread house
+house,cake,gingerbread house
+tool,glasses,safety glasses
+explosion,glasses,safety glasses
+engineer,glasses,safety glasses
+glasses,bulletproof vest,safety glasses
+armor,glasses,safety glasses
+hay,hay,hay bale
+hay,tractor,hay bale
+barn,hay,hay bale
+hay,machine,hay bale
+angel,music,harp
+angel,musician,harp
+wire,angel,harp
+wire,music,harp
+paper,cookie,fortune cookie
+paper,cookie dough,fortune cookie
+paper,gingerbread man,fortune cookie
+chicken,bone,chicken wing
+chicken,bbq,chicken wing
+flour,paper,recipe
+meat,paper,recipe
+paper,baker,recipe
+paper,bakery,recipe
+paper,vegetable,recipe
+fruit,paper,recipe
+flour,newspaper,recipe
+meat,newspaper,recipe
+newspaper,baker,recipe
+newspaper,bakery,recipe
+newspaper,vegetable,recipe
+fruit,newspaper,recipe
+paper,cook,recipe
+oil,vegetable,french fries
+oil,potato,french fries
+fire,potato,french fries
+wood,pencil,ruler
+water,chicken,chicken soup
+water,chicken wing,chicken soup
+chicken,liquid,chicken soup
+chicken wing,liquid,chicken soup
+ice,tea,iced tea
+cold,tea,iced tea
+meat,dinosaur,tyrannosaurus rex
+blood,dinosaur,tyrannosaurus rex
+dinosaur,monarch,tyrannosaurus rex
+water,pond,lake
+pond,big,lake
+sea,small,lake
+pond,pond,lake
+egg,duck,duckling
+bird,rainbow,toucan
+bird,palm,toucan
+palm,seagull,toucan
+palm,pigeon,toucan
+palm,owl,toucan
+bird,double rainbow!,toucan
+wire,light,optical fiber
+light,rope,optical fiber
+light,internet,optical fiber
+tool,doctor,stethoscope
+doctor,drum,stethoscope
+doctor,sound,stethoscope
+tool,sound,stethoscope
+tool,hospital,stethoscope
+cheese,pasta,mac and cheese
+lake,legend,nessie
+story,lake,nessie
+dinosaur,legend,nessie
+dinosaur,story,nessie
+bread,banana,banana bread
+dough,banana,banana bread
+airplane,robot,drone
+robot,helicopter,drone
+robot,paper airplane,drone
+robot,seaplane,drone
+meat,sun,jerky
+sun,steak,jerky
+meat,heat,jerky
+steak,heat,jerky
+story,monarch,fairy tale
+story,castle,fairy tale
+knight,story,fairy tale
+dragon,story,fairy tale
+unicorn,story,fairy tale
+plant,wall,ivy
+grass,wall,ivy
+wheel,mouse,hamster
+mouse,domestication,hamster
+rat,domestication,hamster
+wheel,rat,hamster
+mountain,goat,mountain goat
+goat,mountain range,mountain goat
+snowman,vegetable,carrot
+sun,snowman,carrot
+grass,vegetable,carrot
+garden,vegetable,carrot
+doctor,mold,penicillin
+mold,science,penicillin
+idea,mold,penicillin
+hospital,mold,penicillin
+electricity,broom,vacuum cleaner
+broom,machine,vacuum cleaner
+mountain,story,yeti
+story,mountain range,yeti
+glacier,story,yeti
+antarctica,story,yeti
+mountain,legend,yeti
+mountain range,legend,yeti
+glacier,legend,yeti
+antarctica,legend,yeti
+electricity,atmosphere,aurora
+electricity,antarctica,aurora
+sky,antarctica,aurora
+sky,electricity,aurora
+electricity,arctic,aurora
+sky,arctic,aurora
+sun,atmosphere,aurora
+tree,pottery,bonsai tree
+tree,scissors,bonsai tree
+tree,wire,bonsai tree
+tree,small,bonsai tree
+fire,carbon dioxide,fire extinguisher
+pressure,carbon dioxide,fire extinguisher
+metal,carbon dioxide,fire extinguisher
+steel,carbon dioxide,fire extinguisher
+boiler,carbon dioxide,fire extinguisher
+garden,statue,gnome
+garden,story,gnome
+garden,fairy tale,gnome
+garden,legend,gnome
+lava,pressure,granite
+pressure,stone,granite
+pressure,rock,granite
+plant,fence,hedge
+leaf,fence,hedge
+garden,fence,hedge
+plant,wall,hedge
+wall,leaf,hedge
+garden,wall,hedge
+glass,bacteria,microscope
+bacteria,glasses,microscope
+bacteria,safety glasses,microscope
+tool,lens,microscope
+bacteria,lens,microscope
+rust,planet,mars
+desert,planet,mars
+robot,vacuum cleaner,robot vacuum
+robot,broom,robot vacuum
+computer,vacuum cleaner,robot vacuum
+computer,broom,robot vacuum
+fruit,blender,smoothie
+fruit,ice,smoothie
+fruit,cold,smoothie
+steel,wool,steel wool
+metal,wool,steel wool
+wire,wool,steel wool
+rainbow,pencil,crayon
+double rainbow!,pencil,crayon
+rainbow,wax,crayon
+double rainbow!,wax,crayon
+pencil,paint,crayon
+wax,paint,crayon
+engineer,mountain,tunnel
+engineer,mountain range,tunnel
+engineer,hill,tunnel
+train,mountain,tunnel
+train,mountain range,tunnel
+train,hill,tunnel
+mountain,cave,tunnel
+hill,cave,tunnel
+mountain range,cave,tunnel
+sand,swamp,quicksand
+pilot,fabric,parachute
+pilot,umbrella,parachute
+airplane,fabric,parachute
+airplane,umbrella,parachute
+sky,umbrella,parachute
+atmosphere,umbrella,parachute
+snow,dog,husky
+ice,dog,husky
+antarctica,dog,husky
+dog,arctic,husky
+blizzard,dog,husky
+dog,glacier,husky
+train,park,roller coaster
+car,park,roller coaster
+cart,park,roller coaster
+wagon,park,roller coaster
+blade,pencil,pencil sharpener
+pencil,blender,pencil sharpener
+sword,pencil,pencil sharpener
+needle,machine,sewing machine
+electricity,needle,sewing machine
+robot,needle,sewing machine
+thread,machine,sewing machine
+electricity,thread,sewing machine
+robot,thread,sewing machine
+windmill,knight,don quixote
+windmill,story,don quixote
+windmill,legend,don quixote
+windmill,hero,don quixote
+metal,money,safe
+steel,money,safe
+metal,gold,safe
+steel,gold,safe
+gun,container,safe
+gold,container,safe
+sugar,confetti,sprinkles
+rainbow,sugar,sprinkles
+double rainbow!,sugar,sprinkles
+sugar,paint,sprinkles
+metal,rope,chain
+steel,rope,chain
+metal,wire,chain
+steel,wire,chain
+campfire,fabric,smoke signal
+smoke,fabric,smoke signal
+smoke,letter,smoke signal
+cow,rope,lasso
+horse,rope,lasso
+pig,rope,lasso
+wild boar,rope,lasso
+sheep,rope,lasso
+goat,rope,lasso
+moon,butterfly,moth
+night,butterfly,moth
+butterfly,candle,moth
+light,butterfly,moth
+lamp,butterfly,moth
+flashlight,butterfly,moth
+metal,witch,cauldron
+steel,witch,cauldron
+fireplace,witch,cauldron
+campfire,witch,cauldron
+metal,pottery,cauldron
+steel,pottery,cauldron
+wood,fabric,tent
+house,fabric,tent
+village,fabric,tent
+wall,fabric,tent
+water,flower,perfume
+steam,flower,perfume
+alcohol,flower,perfume
+water,rose,perfume
+steam,rose,perfume
+alcohol,rose,perfume
+water,sunflower,perfume
+steam,sunflower,perfume
+sunflower,alcohol,perfume
+tool,mountain goat,cashmere
+thread,mountain goat,cashmere
+fabric,mountain goat,cashmere
+scissors,mountain goat,cashmere
+wool,mountain goat,cashmere
+water,idea,liquid
+water,science,liquid
+energy,solid,liquid
+fire,idea,heat
+fire,science,heat
+lava,philosophy,heat
+air,energy,heat
+earth,idea,solid
+earth,science,solid
+air,idea,gas
+air,science,gas
+energy,liquid,gas
+universe,philosophy,big
+galaxy,philosophy,big
+galaxy cluster,philosophy,big
+solar system,philosophy,big
+sun,philosophy,big
+planet,philosophy,big
+galaxy cluster,galaxy cluster,universe
+space,container,universe
+galaxy cluster,container,universe
+galaxy,galaxy,galaxy cluster
+galaxy,container,galaxy cluster
+pond,motion,stream
+big,rivulet,stream
+river,small,stream
+puddle,motion,rivulet
+stream,small,rivulet
+wind,science,motion
+wind,idea,motion
+wind,philosophy,motion
+tornado,science,motion
+tornado,philosophy,motion
+stream,science,motion
+stream,philosophy,motion
+river,philosophy,motion
+river,science,motion
+bacteria,philosophy,small
+oxygen,philosophy,small
+carbon dioxide,philosophy,small
+ozone,philosophy,small
+pebble,philosophy,small
+rivulet,philosophy,small
+ant,philosophy,small
+spider,philosophy,small
+bee,philosophy,small
+confetti,philosophy,small
+scorpion,philosophy,small
+seahorse,philosophy,small
+earth,life,soil
+earth,organic matter,soil
+life,land,soil
+land,organic matter,soil
+stone,small,pebble
+earth,small,pebble
+small,rock,pebble
+big,pebble,rock
+small,boulder,rock
+pebble,pebble,rock
+big,rock,boulder
+small,hill,boulder
+rock,rock,boulder
+stone,rock,boulder
+earth,rock,boulder
+stone,big,boulder
+big,boulder,hill
+mountain,small,hill
+earth,boulder,hill
+stone,boulder,hill
+boulder,boulder,hill
+soil,soil,land
+big,soil,land
+earth,earth,land
+earth,stone,land
+small,continent,land
+big,land,continent
+land,land,continent
+mountain range,mountain range,continent
+earth,land,continent
+stone,organic matter,mineral
+rock,organic matter,mineral
+earth,organic matter,mineral
+boulder,organic matter,mineral
+hill,organic matter,mineral
+mountain,organic matter,mineral
+life,death,organic matter
+life,science,organic matter
+bacteria,death,organic matter
+corpse,science,organic matter
+wind,small,gust
+air,small,gust
+air,heat,warmth
+human,heat,warmth
+air,cold,chill
+human,cold,chill
+human,ice,chill
+water,air,mist
+air,steam,mist
+air,rain,mist
+star,science,plasma
+sun,science,plasma
+pressure,heat,plasma
+heat,heat,plasma
+ocean,motion,current
+sea,motion,current
+ocean,heat,current
+sea,heat,current
+ocean,cold,current
+sea,cold,current
+ocean,science,current
+sea,science,current
+ocean,cold,arctic
+sea,cold,arctic
+ocean,tornado,hurricane
+sea,tornado,hurricane
+ocean,storm,hurricane
+sea,storm,hurricane
+plant,pollen,seed
+bee,pollen,seed
+time,flower,seed
+dust,plant,pollen
+wind,plant,pollen
+dust,flower,pollen
+wind,flower,pollen
+lava,ocean,primordial soup
+lava,sea,primordial soup
+ocean,planet,primordial soup
+earth,ocean,primordial soup
+sea,planet,primordial soup
+earth,sea,primordial soup
+cloud,electricity,lightning
+storm,electricity,lightning
+rain,electricity,lightning
+energy,storm,lightning
+energy,cloud,lightning
+energy,rain,lightning
+storm,land,lightning
+time,life,death
+corpse,philosophy,death
+skeleton,philosophy,death
+grave,philosophy,death
+graveyard,philosophy,death
+hammer,boulder,ore
+earth,hammer,ore
+hammer,rock,ore
+stone,hammer,ore
+hammer,hill,ore
+mountain,hammer,ore
+farmer,animal,domestication
+human,animal,domestication
+animal,science,domestication
+farmer,science,domestication
+earth,metal,plow
+metal,field,plow
+earth,steel,plow
+steel,field,plow
+earth,wood,plow
+wood,field,plow
+tool,field,plow
+time,story,legend
+story,big,legend
+story,story,legend
+story,fairy tale,legend
+time,fairy tale,legend
+fairy tale,big,legend
+planet,small,mercury
+planet,heat,mercury
+cloud,planet,jupiter
+storm,planet,jupiter
+planet,big,jupiter
+planet,gas,jupiter
+big,saturn,jupiter
+ring,planet,saturn
+small,jupiter,saturn
+tool,wheel,machine
+tool,tool,machine
+boiler,wheel,machine
+boiler,tool,machine
+boiler,chain,machine
+tool,chain,machine
+tool,engineer,machine
+human,fruit,cook
+human,campfire,cook
+human,vegetable,cook
+human,nuts,cook
+human,pottery,potter
+human,clay,potter
+human,telescope,science
+human,microscope,science
+human,universe,science
+human,idea,philosophy
+human,story,philosophy
+egg,chicken,philosophy
+angler,rope,net
+fish,rope,net
+swordfish,rope,net
+fishing rod,rope,net
+flying fish,rope,net
+tree,farmer,nuts
+tree,domestication,nuts
+tree,field,nuts
+wood,rope,bow
+wood,wire,bow
+bullet,wood,arrow
+wood,bow,arrow
+ocean,tree,coral
+sea,tree,coral
+ocean,fossil,coral
+sea,fossil,coral
+ocean,bone,coral
+sea,bone,coral
+time,night,dawn
+day,night,dawn
+animal,ice,polar bear
+animal,arctic,polar bear
+plant,pond,reed
+plant,puddle,reed
+grass,pond,reed
+grass,puddle,reed
+swamp,grass,reed
+plant,swamp,reed
+plant,river,reed
+grass,river,reed
+house,chicken,chicken coop
+chicken,wall,chicken coop
+chicken,barn,chicken coop
+chicken,container,chicken coop
+life,rainbow,magic
+life,double rainbow!,magic
+energy,wizard,magic
+energy,witch,magic
+human,flute,musician
+human,music,musician
+human,sheet music,musician
+human,drum,musician
+human,pan flute,musician
+sky,night,darkness
+sky,twilight,darkness
+light,machine,spotlight
+metal,light,spotlight
+steel,light,spotlight
+human,ski goggles,skier
+human,mountain,skier
+human,mountain range,skier
+acid rain,planet,venus
+planet,smog,venus
+volcano,planet,venus
+metal,sound,bell
+steel,sound,bell
+wood,sound,bell
+metal,hammer,bell
+steel,hammer,bell
+blade,heat,katana
+blade,shuriken,katana
+sword,shuriken,katana
+blade,ninja,katana
+sword,ninja,katana
+earth,vegetable,potato
+forest,city,park
+forest,village,park
+garden,city,park
+garden,village,park
+grass,city,park
+grass,village,park
+field,city,park
+field,village,park
+lava,science,magma
+volcano,science,magma
+safe,philosophy,container
+pottery,philosophy,container
+house,philosophy,container
+philosophy,box,container
+philosophy,bottle,container
+philosophy,bucket,container
+air,container,scuba tank
+atmosphere,container,scuba tank
+oxygen,container,scuba tank
+human,scuba tank,diver
+swimmer,scuba tank,diver
+ocean,scuba tank,diver
+sea,scuba tank,diver
+lake,scuba tank,diver
+electricity,container,battery
+energy,container,battery
+electricity,mineral,battery
+electricity,ore,battery
+grass,container,lawn
+house,grass,lawn
+field,lawn mower,lawn
+grass,lawn mower,lawn
+machine,petroleum,combustion engine
+steam engine,petroleum,combustion engine
+wheel,petroleum,combustion engine
+explosion,machine,combustion engine
+explosion,steam engine,combustion engine
+pressure,fossil,petroleum
+time,fossil,petroleum
+fossil,liquid,petroleum
+water,fossil,petroleum
+bird,container,birdcage
+bird,wall,birdcage
+bird,safe,birdcage
+bird,cage,birdcage
+tool,container,toolbox
+tool,safe,toolbox
+hammer,container,toolbox
+hammer,box,toolbox
+tool,box,toolbox
+ruler,container,toolbox
+ruler,box,toolbox
+steel wool,container,toolbox
+steel wool,box,toolbox
+chain,box,toolbox
+chain,container,toolbox
+train,container,trainyard
+train,house,trainyard
+train,wall,trainyard
+train,garage,trainyard
+milk,container,bottle
+water,container,bottle
+coconut milk,container,bottle
+juice,container,bottle
+oil,container,bottle
+alcohol,container,bottle
+wine,container,bottle
+beer,container,bottle
+chocolate milk,container,bottle
+soda,container,bottle
+perfume,container,bottle
+liquid,container,bottle
+wheat,container,silo
+house,wheat,silo
+wheat,barn,silo
+wheat,wall,silo
+wheat,farm,silo
+wheat,safe,silo
+wheat,bank,silo
+flour,container,sack
+salt,container,sack
+letter,container,sack
+house,firefighter,firestation
+house,firetruck,firestation
+firefighter,land,firestation
+firefighter,village,firestation
+firefighter,city,firestation
+blood,container,blood bag
+blood,sack,blood bag
+blood,bottle,blood bag
+animal,container,zoo
+animal,cage,zoo
+metal,wolf,cage
+steel,wolf,cage
+wolf,wall,cage
+metal,fox,cage
+steel,fox,cage
+wall,fox,cage
+metal,lion,cage
+steel,lion,cage
+wall,lion,cage
+hamster,container,cage
+house,hamster,cage
+wall,hamster,cage
+house,wolf,cave
+house,lion,cave
+house,fox,cave
+house,bat,cave
+bat,container,cave
+wolf,container,cave
+lion,container,cave
+fox,container,cave
+airplane,container,hangar
+house,airplane,hangar
+airplane,wall,hangar
+airplane,barn,hangar
+seaplane,container,hangar
+house,seaplane,hangar
+wall,seaplane,hangar
+barn,seaplane,hangar
+helicopter,container,hangar
+house,helicopter,hangar
+wall,helicopter,hangar
+barn,helicopter,hangar
+rocket,container,hangar
+house,rocket,hangar
+wall,rocket,hangar
+barn,rocket,hangar
+spaceship,container,hangar
+house,spaceship,hangar
+wall,spaceship,hangar
+barn,spaceship,hangar
+wood,container,bucket
+yogurt,container,bucket
+river,bottle,bucket
+paint,container,bucket
+paint,bottle,bucket
+chicken wing,container,bucket
+chicken wing,box,bucket
+pizza,container,box
+pencil,container,box
+cookie,container,box
+cereal,container,box
+donut,container,box
+cake,container,box
+crayon,container,box
+house,car,garage
+house,ambulance,garage
+house,motorcycle,garage
+house,bus,garage
+car,container,garage
+ambulance,container,garage
+motorcycle,container,garage
+bus,container,garage
+car,wall,garage
+wall,ambulance,garage
+wall,motorcycle,garage
+wall,bus,garage
+barn,car,garage
+barn,ambulance,garage
+barn,motorcycle,garage
+barn,bus,garage
+house,sleigh,garage
+sleigh,container,garage
+wall,sleigh,garage
+barn,sleigh,garage
+house,electric car,garage
+electric car,container,garage
+wall,electric car,garage
+barn,electric car,garage
+house,snowmobile,garage
+snowmobile,container,garage
+wall,snowmobile,garage
+barn,snowmobile,garage
+house,tractor,garage
+tractor,container,garage
+wall,tractor,garage
+barn,tractor,garage
+house,rv,garage
+rv,container,garage
+wall,rv,garage
+barn,rv,garage
+house,ice cream truck,garage
+ice cream truck,container,garage
+wall,ice cream truck,garage
+barn,ice cream truck,garage
+book,container,library
+house,book,library
+human,library,librarian
+broom,container,closet
+container,toolbox,closet
+umbrella,container,closet
+vacuum cleaner,container,closet
+robot vacuum,container,closet
+jam,container,jar
+jam,bottle,jar
+glass,jam,jar
+jam,bucket,jar
+house,mailman,post office
+wall,mailman,post office
+mailman,container,post office
+house,letter,post office
+wall,letter,post office
+letter,mailman,post office
+letter,letter,post office
+letter,box,mailbox
+mailman,box,mailbox
+metal,letter,mailbox
+steel,letter,mailbox
+wood,letter,mailbox
+metal,mailman,mailbox
+steel,mailman,mailbox
+wood,mailman,mailbox
+house,ant,anthill
+ant,container,anthill
+ant,hill,anthill
+earth,ant,anthill
+ant,land,anthill
+ant,soil,anthill
+smoothie,container,cup
+tea,container,cup
+milk shake,container,cup
+smoothie,bottle,cup
+tea,bottle,cup
+milk shake,bottle,cup
+plant,swamp,peat
+pressure,swamp,peat
+time,swamp,peat
+time,grass,peat
+air,sugar,cotton candy
+sugar,thread,cotton candy
+cloud,sugar,cotton candy
+cold,yogurt,frozen yogurt
+ice,yogurt,frozen yogurt
+human,gold,alchemist
+gold,philosophy,alchemist
+small,alchemist,little alchemy
+flute,flute,pan flute
+blade,cook,knife
+sword,cook,knife
+wood,cook,cutting board
+glass,quicksilver,thermometer
+tool,quicksilver,thermometer
+engineer,quicksilver,thermometer
+butterfly,net,butterfly net
+bee,net,butterfly net
+safe,big,vault
+thread,pasta,spaghetti
+wire,pasta,spaghetti
+pasta,rope,spaghetti
+wire,paper cup,string phone
+thread,paper cup,string phone
+wire,cup,string phone
+thread,cup,string phone
+paper,cup,paper cup
+animal,needle,hedgehog
+mouse,needle,hedgehog
+needle,rat,hedgehog
+sugar,heat,caramel
+heat,sap,maple syrup
+sugar,sap,maple syrup
+tree,blade,sap
+metal,liquid,quicksilver
+house,lake,swimming pool
+house,swimmer,swimming pool
+aquarium,big,swimming pool
+canvas,painter,painting
+paint,canvas,painting
+blade,dough,cookie cutter
+blade,cookie dough,cookie cutter
+wind,surfer,windsurfer
+recipe,recipe,cookbook
+book,cook,cookbook
+animal,carrot,rabbit
+rabbit,rabbit,rabbit
+ice,statue,ice sculpture
+fabric,cook,apron
+baker,fabric,apron
+car,mountain,cable car
+wire,mountain,cable car
+car,mountain range,cable car
+wire,mountain range,cable car
+mountain,rope,cable car
+rope,mountain range,cable car
+wine,oxygen,vinegar
+air,wine,vinegar
+time,wine,vinegar
+human,dinosaur,paleontologist
+human,fossil,paleontologist
+dinosaur,science,paleontologist
+fossil,science,paleontologist
+human,ruins,archeologist
+ruins,science,archeologist
+rope,rainforest,vine
+thread,rainforest,vine
+wire,rainforest,vine
+rain,forest,rainforest
+doctor,needle,syringe
+tool,needle,syringe
+moon,car,moon rover
+moon,electric car,moon rover
+glass,tool,lens
+glass,engineer,lens
+tool,gardener,shovel
+chocolate milk,heat,hot chocolate
+chocolate,heat,hot chocolate
+human,beehive,beekeeper
+farmer,beehive,beekeeper
+human,bee,beekeeper
+farmer,bee,beekeeper
+farm,ant,ant farm
+ant,jar,ant farm
+glass,ant,ant farm
+farm,anthill,ant farm
+jar,anthill,ant farm
+fabric,paint,canvas
+human,paint,painter
+human,canvas,painter
+human,painting,painter
+butter,nuts,peanut butter
+pressure,nuts,peanut butter
+human,katana,samurai
+human,snowboard,snowboarder
+car,mailman,mail truck
+car,post office,mail truck
+car,letter,mail truck
+fire,wall,firewall
+telescope,telescope,binoculars
+glasses,glasses,binoculars
+human,telescope,astronomer
+car,shovel,excavator
+big,shovel,excavator
+small,shovel,spoon
+pitchfork,small,fork
+house,cook,restaurant
+human,sewing machine,tailor
+human,needle,tailor
+human,thread,tailor
+wine,container,barrel
+wood,wine,barrel
+kite,big,paraglider
+tent,big,circus
+animal,tent,circus
+computer,small,laptop
+small,laptop,tablet
+small,tablet,smartphone
+house,chimney,factory
+tool,house,factory
+big,birdcage,aviary
+human,book,writer
+human,pencil,writer
