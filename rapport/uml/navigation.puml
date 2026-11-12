@@ -1,0 +1,16 @@
+@startuml
+[*] --> LoginScreen : Lancement de l'app
+
+state "Écran de Connexion" as LoginScreen <<Screen>>
+state "Tableau de Bord" as Dashboard <<Screen>>
+state "Profil Utilisateur" as Profile <<Screen>>
+state "Paramètres" as Settings <<Screen>>
+
+LoginScreen --> Dashboard : Identification réussie
+Dashboard --> Profile : Clic sur "Mon Profil"
+Dashboard --> Settings : Clic sur "Paramètres"
+Profile --> Dashboard : Retour
+Settings --> Dashboard : Retour
+Dashboard --> LoginScreen : Déconnexion
+
+@enduml

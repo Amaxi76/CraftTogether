@@ -1,3 +1,6 @@
 #!/usr/bin/bash
+rm uml/*.pdf
 
-pandoc rapport.md -o rapport.pdf --from markdown --template template-insa --listings --pdf-engine=xelatex --shift-heading-level-by=-1
+java -jar ./resources/plantuml-1.2026.10.jar ./uml/*.puml -f pdf
+
+pandoc rapport.md -o rapport.pdf --from markdown --template ./resources/template-insa --listings --pdf-engine=xelatex --shift-heading-level-by=-1

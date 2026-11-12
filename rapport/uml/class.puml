@@ -1,0 +1,50 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+
+left to right direction
+
+' --- PACKAGES ---
+package "MonApp.Presentation" #LightYellow {
+    class ClientController {
+        - service: ClientService
+        + afficherClient(id: Long): void
+        + soumettreFormulaire(): void
+    }
+}
+
+package "MonApp.Metier" #LightCyan {
+    class ClientService {
+        - repository: ClientRepository
+        + trouverClientParId(id: Long): Client
+        + enregistrerClient(client: Client): void
+    }
+
+    class Client {
+        - id: Long
+        - nom: String
+        - email: String
+        + getNom(): String
+        + setNom(nom: String): void
+    }
+}
+
+package "MonApp.Persistance" #LightGreen {
+    interface ClientRepository {
+        + findById(id: Long): Client
+        + save(client: Client): void
+    }
+
+    class ClientRepositoryJdbc {
+        + findById(id: Long): Client
+        + save(client: Client): void
+    }
+}
+
+' --- RELATIONS ENTRE PACKAGES ET CLASSES ---
+ClientController --> ClientService : utilise
+ClientService --> Client : manipule
+ClientService --> ClientRepository : utilise
+ClientRepositoryJdbc .up.|> ClientRepository : implémente
+
+@enduml
