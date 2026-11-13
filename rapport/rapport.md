@@ -10,13 +10,31 @@ numbersections: true
 
 ## Spécifications
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris fringilla mollis felis ac dapibus. Integer blandit efficitur justo, a pharetra mi semper et. Nam tortor elit, feugiat non nunc a, tristique bibendum mi. Phasellus lobortis mi ut sapien lacinia egestas.
+### Spécifications fonctionnelles
 
-### spécifications fonctionnelles
+Le site devra proposer les fonctionnalités suivantes :
+- Un utilisateur peut se connecter en tant que :
+  * simple visiteur
+  * utilisateur déjà enregistré
+  * administrateur
+- Un utilisateur peut s'enregistrer pour sauvegarder sa progression dès qu'il
+  découvre de nouvelles recettes.
+- Un utilisateur peut ajouter une ressource dans le bac à sable
+- Un utilisateur peut sélectionner des ressources pour :
+  * les déplacer au sein du bac à sable 
+  * les retirer ressource du bac à sable
+- Un utilisateur peut combiner deux ressources :
+  * si la recette est déjà enregistrée dans la base de données, la ressource
+    resultante est débloquée et sauvegarder dans la progression de l'utilisateur
+  * si la recette n'est pas enregistrée dans la base, l'utilisateur doit
+    renseigner une nouvelle ressource avec un émoji pour l'enregistrer comme
+    nouvelle recette et mettre à jour sa progression dans la base de données
+- Un utilisateur peut consulter et rechercher parmis ses ressources débloquées
+- Un administrateur peut ajouter un nouvelle recette
+- Un administrateur peut mettre à jour une recette existante
+- Un administrateur peut supprimer une recette existante
 
-Nunc efficitur, sem in aliquam egestas, elit odio tempor lectus, pretium commodo nisi lacus ut dolor. Nunc aliquet ex ac lorem vestibulum hendrerit. Ut molestie tempor magna vel semper. Suspendisse nec justo in ipsum sagittis cursus in a velit. Proin elementum ante vitae diam convallis, a iaculis arcu egestas. Mauris in sem sed ligula tincidunt posuere. Maecenas convallis erat eu maximus tempus. Nulla sollicitudin lectus ante, facilisis gravida sapien consectetur a. Vivamus vitae dui dui. Integer faucibus scelerisque ipsum vitae volutpat. Curabitur sed metus ipsum. Aliquam venenatis nibh tellus, vel lobortis purus condimentum interdum. 
-
-### spécifications d'interface
+### Spécifications d'interface
 
  Ut aliquet massa ut nunc laoreet, eu ultricies est tincidunt. Duis in felis et tellus eleifend ullamcorper id et metus. Sed eu eros volutpat, aliquam mi eget, auctor neque. Aliquam non ex nunc. Aliquam in pulvinar nulla. Mauris enim dui, suscipit ut nibh a, ultricies iaculis lectus. Proin consequat nisl vel mattis efficitur. Vivamus cursus, nibh vel egestas posuere, neque quam maximus ante, at fringilla lacus nulla id justo. Morbi vel sodales dui. Proin pulvinar sollicitudin ligula ut ultrices. Duis scelerisque elit in massa faucibus laoreet. Vivamus vulputate, mauris a maximus placerat, massa eros accumsan purus, sed pharetra magna diam vel turpis. Vestibulum a augue vel enim porttitor ullamcorper a at nibh. Mauris vitae congue eros, sit amet convallis sapien. Mauris sodales mattis maximus. Nullam eu eleifend diam. 
 
