@@ -1,7 +1,7 @@
 ---
 title: "Projet de Techno Web 2"
 subtitle: "Little Alchimy"
-author: ["\\small LEBLAIS Tom", LESTERLIN Maximilien, GOUZOU--HELLOT Morgan]
+author: ["\\small LE BLAIS Tom", LESTERLIN Maximilien, GOUZOU--HELLOT Morgan]
 date: "\\today"
 lang: "fr"
 titlepage-rule-color: "e42618"
@@ -34,16 +34,16 @@ Nam malesuada neque nunc, eu sollicitudin risus tempus in. Maecenas vel sapien i
 
 ### diagrammes de séquence pour les fonctionnalités les plus importante
 
-![diagramme de séquence de alice et bob](./uml/sequence.pdf)
+![diagramme de séquence de alice et bob](./uml/sequence.svg)
 
 ### diagramme de navigation
 
-![diagramme de navigation](./uml/navigation.pdf)
+![diagramme de navigation](./uml/navigation.svg)
 
 ### diagramme(s) de classes, packages
 
-![diagramme de classe](./uml/class.pdf)
+![diagramme de classe](./uml/class.svg)
 
 ### représentation logique de la base de données
 
-![représentation logique base de données](./uml/database.pdf)
+![représentation logique base de données](./uml/database.svg)
