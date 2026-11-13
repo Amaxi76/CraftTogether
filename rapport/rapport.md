@@ -30,8 +30,7 @@ Le site devra proposer les fonctionnalités suivantes :
   - si la recette n'est pas enregistrée dans la base, l'utilisateur doit
     renseigner une nouvelle ressource avec un émoji pour l'enregistrer comme
     nouvelle recette et mettre à jour sa progression dans la base de données
-  Un utilisateur ne peut pas créer de nouvelle recette avec une recette qu'il a
-  déjà créer
+  Un utilisateur ne peut pas créer de nouvelle recette avec une recette qu'il a déjà créer
 - Un utilisateur peut consulter et rechercher parmis ses ressources débloquées
 - Un administrateur peut ajouter une nouvelle recette
 - Un administrateur peut mettre à jour une recette existante
