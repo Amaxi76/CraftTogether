@@ -1,0 +1,33 @@
+@startuml use-case
+
+actor :Visiteur: as V
+actor :Utilisateur: as U
+actor :Administrateur: as A
+
+U --|> V
+A --|> U
+
+usecase (se connecter) as UC1
+usecase (ajouter une ressource dans le bac à sable) as UC2
+usecase (déplacer des ressources le bac à sable) as UC3
+usecase (retirer des ressources du bac à sable) as UC4
+usecase (combiner des ressources) as UC5
+
+usecase (mettre à jour sa progression) as UC6
+usecase (enregistrer une nouvelle recette) as UC7 
+usecase (enregistrer une nouvelle recette) as UC8
+usecase (gérer les recettes) as UC9
+usecase (ajouter une recette) as UC9.1
+usecase (mettre à jour une recette) as UC9.2
+usecase (retirer une recette) as UC9.3
+
+V --> UC1
+V --> UC2
+V --> UC3
+V --> UC4
+A --> UC9
+UC9 ..> UC9.1 : <<include>>
+UC9 ..> UC9.2 : <<include>>
+UC9 ..> UC9.3 : <<include>>
+
+@enduml

@@ -1,16 +1,13 @@
 @startuml
-[*] --> LoginScreen : Lancement de l'app
+[*] --> LoginScreen : Arrivée sur le site
 
-state "Écran de Connexion" as LoginScreen <<Screen>>
-state "Tableau de Bord" as Dashboard <<Screen>>
-state "Profil Utilisateur" as Profile <<Screen>>
-state "Paramètres" as Settings <<Screen>>
+state "Page de Connexion" as LoginScreen <<Screen>>
+state "Page de Profil" as Profile <<Screen>>
+state "Page de jeu" as GameScreen <<Screen>>
 
-LoginScreen --> Dashboard : Identification réussie
-Dashboard --> Profile : Clic sur "Mon Profil"
-Dashboard --> Settings : Clic sur "Paramètres"
-Profile --> Dashboard : Retour
-Settings --> Dashboard : Retour
-Dashboard --> LoginScreen : Déconnexion
+LoginScreen --> GameScreen : Identification réussie
+GameScreen --> Profile : Clic sur "Mon Profil"
+Profile --> GameScreen : Retour
+GameScreen --> LoginScreen : Déconnexion
 
 @enduml

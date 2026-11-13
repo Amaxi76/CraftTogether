@@ -1,7 +1,6 @@
 @startuml
-Alice -> Bob: Authentication Request
-Bob --> Alice: Authentication Response
-
-Alice -> Bob: Another authentication Request
-Alice <-- Bob: Another authentication Response
+Joueur --> Serveur: Requête de connexion (nom d'utilisateur, mot de passe)
+Serveur --> BaseDeDonnées: Vérification des informations d'identification
+BaseDeDonnées --> Serveur: Informations d'identification valides
+Serveur --> Joueur: Connexion réussie
 @enduml
