@@ -1,6 +1,6 @@
 ---
 title: "Projet de Techno Web 2"
-subtitle: "Little Alchimy"
+subtitle: "Craft Together"
 author: ["\\small LE BLAIS Tom", LESTERLIN Maximilien, GOUZOU--HELLOT Morgan]
 date: "\\today"
 lang: "fr"

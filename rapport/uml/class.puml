@@ -1,50 +1,117 @@
-@startuml
-skinparam packageStyle rectangle
-skinparam classAttributeIconSize 0
+@startuml class
 
-left to right direction
+package craft_together {
+    package data {
+        package model {
+            abstract class Model {
+                + id: Number
+                {abstract} + toJson(): String
+            }
+            class Recipe {
+                + name: String
+                + emoji: String
+                + toJson(): String
+            }
+            class Advancement {
+                + time: Date
+                + saves: Number[]
+                + toJson(): String
+            }
+            class Crafter {
+                + nickname: String
+                + password: String
+                + toJson(): String
+            }
 
-' --- PACKAGES ---
-package "MonApp.Presentation" #LightYellow {
-    class ClientController {
-        - service: ClientService
-        + afficherClient(id: Long): void
-        + soumettreFormulaire(): void
+            Model <|-- Crafter
+            Model <|-- Advancement
+            Model <|-- Recipe
+
+            Recipe o--> Crafter : + crafter
+            Recipe o--> Recipe : + ingredients[2]
+            Advancement *--> Recipe : + recipe
+            Crafter *--> Advancement : + advancements<Number, Advancement[]>
+        }
+        package dao {
+            abstract class Dao {
+                + {abstract} get(id: Number): Model
+                + {abstract} getAll(FilterBy, SortBy): Model[]
+                + {abstract} insert(Model): Boolean
+                + {abstract} update(Model): Boolean
+                + {abstract} remove(Model): Boolean
+            }
+            class RecipeDao
+            class AdvancementDao
+            class CrafterDao
+            
+            Dao <|-- CrafterDao
+            Dao <|-- AdvancementDao
+            Dao <|-- RecipeDao
+        }
+
+        package service {
+            class Authentification {
+                - crafterDao: CrafterDao
+                + login(String, String): Crafter
+                + signup(String, String): Crafter
+                + updateNickname(Crafter, String)
+                + updatePassword(Crafter, String)
+            }
+            class Crafting {
+                - recipeDao: RecipeDao
+                - advancementDao: AdvancementDao
+                + createRecipe(Crafter, Recipe, Recipe)
+                - unlockAdvancement(Crafter, Recipe)
+                - createAdvancement(Crafter, Recipe, Date)
+                + updateRecipe(Recipe)
+                + removeRecipe(Recipe)
+            }
+        }
+        package database {
+            class DatabaseConnection {
+                - instance: DatabaseConnection
+                + {static} getInstance(): DatabaseConnection
+            }
+        }
+    }
+    package ui {
+        package viewmodel {
+            abstract class ViewModel {
+                + id: Number
+            }
+            class Crafter {
+                + nickname: String
+            }
+            class Recipe {
+                + name: String
+                + emoji: String
+                + discoveredAt: Date
+            }
+
+            ViewModel <|-- Recipe
+            ViewModel <|-- Crafter
+
+            Recipe o--> Crafter : + crafter
+            Recipe o--> Recipe : + ingredients[2]
+            Crafter *--> Recipe : + advancements[]
+        }
+        package view {
+            package page {
+                abstract class Page <<view>>
+                class LoginPage <<view>>
+                class WorkbenchPage <<view>>
+                class ProfilePage <<view>>
+
+                Page <|-- LoginPage
+                Page <|-- WorkbenchPage
+                Page <|-- ProfilePage
+            }
+            package component {
+                class NicknameField <<view>>
+                class PasswordField <<view>>
+            }
+        }
     }
 }
-
-package "MonApp.Metier" #LightCyan {
-    class ClientService {
-        - repository: ClientRepository
-        + trouverClientParId(id: Long): Client
-        + enregistrerClient(client: Client): void
-    }
-
-    class Client {
-        - id: Long
-        - nom: String
-        - email: String
-        + getNom(): String
-        + setNom(nom: String): void
-    }
-}
-
-package "MonApp.Persistance" #LightGreen {
-    interface ClientRepository {
-        + findById(id: Long): Client
-        + save(client: Client): void
-    }
-
-    class ClientRepositoryJdbc {
-        + findById(id: Long): Client
-        + save(client: Client): void
-    }
-}
-
-' --- RELATIONS ENTRE PACKAGES ET CLASSES ---
-ClientController --> ClientService : utilise
-ClientService --> Client : manipule
-ClientService --> ClientRepository : utilise
-ClientRepositoryJdbc .up.|> ClientRepository : implémente
 
 @enduml

@@ -1,4 +1,4 @@
-@startuml use-case
+@startuml usecase
 
 actor :Visiteur: as V
 actor :Utilisateur: as U
