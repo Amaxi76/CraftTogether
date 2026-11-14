@@ -1,33 +1,47 @@
 @startuml usecase
 
-actor :Visiteur: as V
 actor :Utilisateur: as U
 actor :Administrateur: as A
 
-U --|> V
 A --|> U
 
 usecase (se connecter) as UC1
-usecase (ajouter une ressource dans le bac à sable) as UC2
-usecase (déplacer des ressources le bac à sable) as UC3
-usecase (retirer des ressources du bac à sable) as UC4
-usecase (combiner des ressources) as UC5
+usecase (consulter ressources débloquées) as UC2
+usecase (manipuler ressources) as UC3
+usecase (combiner ressources) as UC3.1
+usecase (gérer profil) as UC4
+usecase (consulter profil) as UC4.1
+usecase (mettre à jour profil) as UC4.2
 
-usecase (mettre à jour sa progression) as UC6
-usecase (enregistrer une nouvelle recette) as UC7 
-usecase (enregistrer une nouvelle recette) as UC8
-usecase (gérer les recettes) as UC9
-usecase (ajouter une recette) as UC9.1
-usecase (mettre à jour une recette) as UC9.2
-usecase (retirer une recette) as UC9.3
+usecase (mettre à jour progression) as UC6
+usecase (enregistrer nouvelle recette) as UC7 
+usecase (gérer recettes) as UC9
+usecase (consulter recettes) as UC9.1
+usecase (ajouter recette) as UC9.2
+usecase (mettre à jour recette) as UC9.3
+usecase (retirer recette) as UC9.4
+usecase (supprimer progressions recette) as UC10
 
-V --> UC1
-V --> UC2
-V --> UC3
-V --> UC4
+U --> UC1
+U --> UC2
+U --> UC3
+U --> UC4
+UC3 <.. UC3.1 : <<extends>>
+
+UC6 ..> UC1 : <<include>>
+UC7 ..> UC1 : <<include>>
+UC3.1 ..> UC6 : <<extends>>
+UC3.1 ..> UC7 : <<extends>>
+
+UC4 <|-- UC4.1
+UC4 <|-- UC4.2
+
 A --> UC9
-UC9 ..> UC9.1 : <<include>>
-UC9 ..> UC9.2 : <<include>>
-UC9 ..> UC9.3 : <<include>>
+UC9 <|-- UC9.1
+UC9 <|-- UC9.2
+UC9 <|-- UC9.3
+UC9 <|-- UC9.4
+
+UC9.4 ..> UC10 : <<includes>>
 
 @enduml
