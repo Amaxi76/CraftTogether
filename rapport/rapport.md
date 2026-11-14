@@ -74,12 +74,13 @@ progression.
 
 Depuis son inventiare, un joueur peut savoir qui a réalisée chaque ressource
 qu'il a débloqué ainsi que leur recette. La **recette** d'une ressource est
-l'ensembles des combinaisons nécessaires pour l'obtenir. 
+l'ensembles des combinaisons nécessaires pour l'obtenir.
 
 Un joueur peut consulter ses statistiques telles que :
+
 - le nombre de recettes découvertes
 - le nombre restant de recettes à découvrir
-- le nombre de recettes qu'il a lui même réalisées 
+- le nombre de recettes qu'il a lui même réalisées
 
 #### Gestion des ressources
 
@@ -108,7 +109,7 @@ maquettes figma
 
 ## Conception
 
-Nam malesuada neque nunc, eu sollicitudin risus tempus in. Maecenas vel sapien in augue porta tincidunt a sit amet elit. Nulla eget ante ante. 
+Nam malesuada neque nunc, eu sollicitudin risus tempus in. Maecenas vel sapien in augue porta tincidunt a sit amet elit. Nulla eget ante ante.
 
 ### Diagrammes de séquence pour les fonctionnalités les plus importante
 
