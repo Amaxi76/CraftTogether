@@ -6,7 +6,7 @@ entity Advancement {
     unlocked_at: DATETIME
     save: SHORT
   # crafter_id: INTEGER
-  # recipe_id: INTEGER
+  # resource_id: INTEGER
 }
 note right of Advancement : save est un bit monté \n `xxxxx110` save 2 & 3
 
@@ -17,7 +17,7 @@ entity Crafter {
     password: TEXT
 }
 
-entity Recipe {
+entity Resource {
   * id : INTEGER
   --
   * name: TEXT
@@ -27,9 +27,9 @@ entity Recipe {
   # crafter_id: INTEGER
 }
 
-Recipe }o--|| Crafter
-Recipe ||--|| Recipe
+Resource }o--|| Crafter
+Resource ||--|| Resource
 Advancement }o--|| Crafter
-Advancement }o--|| Recipe
+Advancement }o--|| Resource
 
 @enduml

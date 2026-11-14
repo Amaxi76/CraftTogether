@@ -1,13 +1,13 @@
 @startuml class
 
 package craft_together {
-    package data {
+    package api {
         package model {
             abstract class Model {
                 + id: Number
                 {abstract} + toJson(): String
             }
-            class Recipe {
+            class Resource {
                 + name: String
                 + emoji: String
                 + toJson(): String
@@ -25,12 +25,12 @@ package craft_together {
 
             Model <|-- Crafter
             Model <|-- Advancement
-            Model <|-- Recipe
+            Model <|-- Resource
 
-            Recipe o--> Crafter : + crafter
-            Recipe o--> Recipe : + ingredients[2]
-            Advancement *--> Recipe : + recipe
-            Crafter *--> Advancement : + advancements<Number, Advancement[]>
+            Resource o--> Crafter : + crafter
+            Resource o--> Resource : + ingredients[2]
+            Advancement *--> Resource : + resource
+            Crafter *--> Advancement : + inventories: <Number, Advancement[]>
         }
         package dao {
             abstract class Dao {
@@ -40,13 +40,13 @@ package craft_together {
                 + {abstract} update(Model): Boolean
                 + {abstract} remove(Model): Boolean
             }
-            class RecipeDao
+            class ResourceDao
             class AdvancementDao
             class CrafterDao
             
             Dao <|-- CrafterDao
             Dao <|-- AdvancementDao
-            Dao <|-- RecipeDao
+            Dao <|-- ResourceDao
         }
 
         package service {
@@ -58,13 +58,13 @@ package craft_together {
                 + updatePassword(Crafter, String)
             }
             class Crafting {
-                - recipeDao: RecipeDao
+                - resourceDao: ResourceDao
                 - advancementDao: AdvancementDao
-                + createRecipe(Crafter, Recipe, Recipe)
-                - unlockAdvancement(Crafter, Recipe)
-                - createAdvancement(Crafter, Recipe, Date)
-                + updateRecipe(Recipe)
-                + removeRecipe(Recipe)
+                + createResource(Crafter, Resource, Resource)
+                - unlockAdvancement(Crafter, Resource)
+                - createAdvancement(Crafter, Resource, Date)
+                + updateResource(Resource)
+                + removeResource(Resource)
             }
         }
         package database {
@@ -75,6 +75,10 @@ package craft_together {
         }
     }
     package ui {
+        package repository {
+            class authentification
+            class crafting
+        }
         package viewmodel {
             abstract class ViewModel {
                 + id: Number
@@ -82,18 +86,18 @@ package craft_together {
             class Crafter {
                 + nickname: String
             }
-            class Recipe {
+            class Resource {
                 + name: String
                 + emoji: String
                 + discoveredAt: Date
             }
 
-            ViewModel <|-- Recipe
+            ViewModel <|-- Resource
             ViewModel <|-- Crafter
 
-            Recipe o--> Crafter : + crafter
-            Recipe o--> Recipe : + ingredients[2]
-            Crafter *--> Recipe : + advancements[]
+            Resource o--> Crafter : + crafter
+            Resource o--> Resource : + ingredients[2]
+            Crafter *--> Resource : + inventary[]
         }
         package view {
             package page {

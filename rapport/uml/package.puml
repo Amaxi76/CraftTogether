@@ -1,0 +1,30 @@
+@startuml package
+
+package craft_together {
+    package api {
+        package model
+        package dao
+        package service
+        package database
+
+        service --> dao
+        dao --> model
+        dao --> database
+    }
+    package ui {
+        package viewmodel
+        package repository
+        package view {
+            package page
+            package component
+
+            page --> component
+        }
+        view --> viewmodel
+        repository --> viewmodel
+    }
+    repository ..> service: HTTP
+}
+
+
+@enduml
