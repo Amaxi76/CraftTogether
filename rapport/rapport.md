@@ -112,7 +112,11 @@ Nam malesuada neque nunc, eu sollicitudin risus tempus in. Maecenas vel sapien i
 
 ### Diagrammes de séquence pour les fonctionnalités les plus importante
 
-![Diagramme de séquence de alice et bob](./uml/sequence.svg)
+![Diagramme de séquence de création de compte](./uml/creation_compte.svg)
+
+![Diagramme de séquence de connexion](./uml/connexion.svg)
+
+![Diagramme de séquence de combinaison de 2 éléments](./uml/combinaison.svg)
 
 ### Diagramme de navigation
 
