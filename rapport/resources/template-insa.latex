@@ -924,6 +924,8 @@ $endif$
 \definecolor{listing-string}{HTML}{0A3069}
 \definecolor{listing-comment}{HTML}{6E7781}
 
+\lstset{frameround=tttt, framesep=4pt, framerule=0.6pt, xleftmargin=4pt, xrightmargin=4pt, breaklines=true}
+
 \lstdefinestyle{eisvogel_listing_style}{
   language         = java,
   % --- Désactivation de la numérotation à gauche ---
