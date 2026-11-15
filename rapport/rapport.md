@@ -169,6 +169,8 @@ Nam malesuada neque nunc, eu sollicitudin risus tempus in. Maecenas vel sapien i
 
 ![Diagramme de séquence de combinaison de 2 éléments](./uml/combinaison.svg)
 
+La gestion des erreurs n'est pas spécifiée dans le diagramme pour éviter d'encombrer trop le schéma. À chaque erreur (Insertion impossible, erreur quelonque) l'erreur est remontée jusqu'à l'utilisateur avec un message d'erreur adapté sans la trame complète de l'erreur.
+
 ### Diagramme de navigation
 
 ![Diagramme de navigation](./uml/navigation.svg)
@@ -205,7 +207,7 @@ Les classe du package `serivces` utilisent les `Dao` ainsi que les `Model` pour
 gérer la logique métier.
 
 - La classe `Authentification` permet de gérer la connexion avec identifiant,
-  la connexion avec token, l'inscription et la mise à jour de profil 
+  la connexion avec token, l'inscription et la mise à jour de profil
 - La classe `Crafting` permet de gérer l'établi et l'inventaire des joueurs.
 
 #### Package UI
@@ -259,7 +261,7 @@ La relation `Crafter` représente l'ensemble des utilisateurs enregistrés du je
 - La colonne `nickname` est obligatoire et représente le pseudo de
   l'utilisateur. Il doit être unique.
 - La colonne `password` est obligatoire et représente le mot de passe hashé de
-  l'utilisateur. 
+  l'utilisateur.
 
 #### La relation `Resource`
 
@@ -298,7 +300,7 @@ de base.
 - La colonne `result_id` est obligatoire. Elle fait référence à la ressource
   résultante de la combinaison des deux ressources `ressource1_id` et
   `ressource2_id`. 
- 
+
 #### La relation `Advancement`
 
 Lorsqu'un joueur découvre ou réalise une nouvelle ressource, ses progressions
