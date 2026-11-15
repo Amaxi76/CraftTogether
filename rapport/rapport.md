@@ -127,3 +127,18 @@ Nam malesuada neque nunc, eu sollicitudin risus tempus in. Maecenas vel sapien i
 ### Représentation logique de la base de données
 
 ![Représentation logique base de données](./uml/database.svg)
+
+Les progressions sont stockées dans la table `advancement`. Il y a un tuple pour
+chaque joueur et chaque ressource qu'il a débloqué. La colonne `save` représente
+les sauvegardes dans lesquelle la ressource en question du joueur est débloquée.
+Il s'agit d'un bit monté tel que les trois derniers bits indiques dans quelle(s)
+sauvegarde elle sont enregistrer. Par exemple pour une valeur save à 6 on a :
+
+| save 8 | save 7 | save 6 | save 5 | save 4 | save 3 | save 2 | save 1 |
+| :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+|    `0` |    `0` |    `0` |    `0` |    `0` |    `1` |    `1` |    `0` |
+
+Savegarde 2 et 3.
+
+Cette dénormalisation permet de diminuer la redondance des tuples pour chaque
+sauvegarde du joueur.

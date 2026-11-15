@@ -8,13 +8,21 @@ entity Advancement {
   # crafter_id: INTEGER
   # resource_id: INTEGER
 }
-note right of Advancement : save est un bit monté \n `xxxxx110` save 2 & 3
 
 entity Crafter {
   * id: INTEGER
   --
+  * token: TEXT
+    auth_at: DATETIME
   * nickname: TEXT
     password: TEXT
+}
+
+entity Combinaison {
+  # resource1: INTEGER
+  # resource2: INTEGER
+  --
+  # result: INTEGER
 }
 
 entity Resource {
@@ -22,14 +30,14 @@ entity Resource {
   --
   * name: TEXT
     emoji: TEXT
-  # ingredient1_id: INTEGER
-  # ingredient2_id: INTEGER
   # crafter_id: INTEGER
 }
 
 Resource }o--|| Crafter
-Resource ||--|| Resource
 Advancement }o--|| Crafter
 Advancement }o--|| Resource
+Combinaison }o--|| Resource
+Combinaison }o--|| Resource
+Combinaison }o--|| Resource
 
 @enduml
