@@ -1,0 +1,35 @@
+@startuml creation_compte
+actor Utilisateur as user
+participant Serveur as server
+participant "Authentification" as auth
+participant "CrafterDao" as dao
+database "Base de données" as db
+
+user --> server ++ :  Requête de création de compte (nom d'utilisateur, mot de passe)
+
+server --> auth ++ :  signup(nom d'utilisateur, mot de passe)
+auth --> dao ++ : getByNickname(nom d'utilisateur)
+dao --> db ++ : SELECT Crafter WHERE nickname = ?
+db --> dao -- : Résultat de la requête
+dao --> auth -- : Crafter / null
+auth --> auth : Vérification de la disponibilité du nom d'utilisateur
+alt Crafter inexistant
+    auth --> auth : Hash du mot de passe
+    auth --> dao ++ : insert(Crafter)
+    dao --> db ++ : INSERT INTO Crafter (nickname, password) VALUES (?, ?)
+    db --> dao -- : Confirmation de l'insertion
+    dao --> auth -- : true / false
+    alt Insertion réussie
+        auth --> server : Crafter
+        server -> server : Génération du token de session
+        server --> user -- :  Création du compte et connexion réussies (token)
+    else Échec de l'insertion
+        auth --> server : null
+        server --> user -- :  Création de compte échouée (message d'erreur)
+    end
+
+else Crafter existant
+    auth --> server -- : Informations d'identification invalides
+    server --> user -- :  Création de compte échouée (message d'erreur)
+end
+@enduml

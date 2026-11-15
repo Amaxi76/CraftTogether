@@ -1,0 +1,32 @@
+@startuml connexion
+actor Utilisateur as user
+participant Serveur as server
+participant "Authentification" as auth
+participant "CrafterDao" as dao
+database "Base de données" as db
+
+
+user -> server ++ : Requête de connexion (nickname, password)
+server -> auth ++ : login(nickname, password)
+
+auth -> auth : Hash du mot de passe
+
+auth -> dao ++ : getByNickname(nickname)
+dao -> db ++ : SELECT Crafter WHERE nickname = ?
+db --> dao -- : Résultat de la requête
+dao --> auth -- : Crafter / null
+auth --> auth : Vérification du mot de passe
+
+alt Informations d'identification valides/Mot de passe correct
+    auth --> server : Crafter
+    deactivate auth
+
+    server -> server : Génération d'un token de session
+    server --> user -- : Connexion réussie (token)
+else Informations d'identification invalides/Mot de passe incorrect
+    auth --> server : null
+    deactivate auth
+
+    server --> user -- : Connexion échouée (message d'erreur)
+end
+@enduml
