@@ -148,6 +148,8 @@ Le site devra avoir des performances suffissante pour garantir une utilisation f
 
 Les requêtes effectuées auprès de la base de données devront également être optimisées afin de limiter les ralentissements et de garantir une expérience utilisateur satisfaisante.
 
+Un système de cache devra être mis en place afin de conserver temporairement certaines données et d'éviter de répéter inutilement les mêmes requêtes auprès de la base de données. Cela permettra de réduire la charge du serveur et d'améliorer les performances du site.
+
 #### Compatibilité avec les navigateurs et les différents supports
 L'interface devra s'adapter aux différentes tailles et type d'écran afin de permettre une utilisation sur ordinateur ou sur mobile.
 
