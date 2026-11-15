@@ -6,7 +6,7 @@ actor :Administrateur: as A
 A --|> U
 
 usecase (se connecter) as UC1
-usecase (consulter ressources débloquées) as UC2
+usecase (consulter ressources découvertes) as UC2
 usecase (manipuler ressources) as UC3
 usecase (combiner ressources) as UC3.1
 usecase (gérer profil) as UC4
@@ -14,13 +14,13 @@ usecase (consulter profil) as UC4.1
 usecase (mettre à jour profil) as UC4.2
 
 usecase (mettre à jour progression) as UC6
-usecase (enregistrer nouvelle recette) as UC7 
-usecase (gérer recettes) as UC9
-usecase (consulter recettes) as UC9.1
-usecase (ajouter recette) as UC9.2
-usecase (mettre à jour recette) as UC9.3
-usecase (retirer recette) as UC9.4
-usecase (supprimer progressions recette) as UC10
+usecase (enregistrer nouvelle combinaison) as UC7 
+usecase (gérer combinaisons) as UC9
+usecase (consulter combinaisons) as UC9.1
+usecase (ajouter combinaison) as UC9.2
+usecase (mettre à jour combinaison) as UC9.3
+usecase (retirer combinaison) as UC9.4
+usecase (supprimer progressions combinaison) as UC10
 
 U --> UC1
 U --> UC2

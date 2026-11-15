@@ -1,0 +1,64 @@
+@startuml class-ui
+
+package ui {
+    package viewmodel {
+        abstract class ViewModel
+        class Crafter {
+            + id: Number
+            + nickname: String
+            + inventary: Resource[]
+        }
+        class Resource {
+            + id: Number
+            + name: String
+            + emoji: String
+            + crafter: Crafter
+            + ingredients: Resource[2]
+            + discoveredAt: Date
+        }
+        class Combinaison {
+            + resource1: Resource
+            + resource2: Resource
+            + result: Resource
+            + crafter: Crafter
+        }
+
+        ViewModel <|-- Resource
+        ViewModel <|-- Combinaison
+        ViewModel <|-- Crafter
+
+        Combinaison o--> Resource
+        Combinaison o--> Resource
+        Combinaison o--> Resource
+        Combinaison o--> Crafter
+
+        Crafter o--> Resource
+        Resource o--> Resource
+        Resource *--> Crafter
+    }
+    package view {
+        package page {
+            abstract class Page <<vue>>
+            class LoginPage <<vue>>
+            class WorkbenchPage <<vue>>
+            class ProfilePage <<vue>>
+
+            Page <|-- LoginPage
+            Page <|-- WorkbenchPage
+            Page <|-- ProfilePage
+        }
+        package component {
+            class NicknameField <<vue>>
+            class PasswordField <<vue>>
+        }
+    }
+    package repository {
+        class Authentification
+        class Crafting
+    }
+
+    repository -[hidden]down- view
+    component -[hidden]down- page
+}
+
+@enduml
