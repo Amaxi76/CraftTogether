@@ -1,0 +1,101 @@
+@startuml class-api
+
+package api {
+    package model {
+        abstract class Model {
+            {abstract} + toJson(): String
+        }
+        class Resource {
+            + id: Number
+            + name: String
+            + emoji: String
+            + crafter: Crafter
+            + toJson(): String
+        }
+        class Combinaison {
+            + resource1: Resource
+            + resource2: Resource
+            + result: Resource
+            + crafter: Crafter
+            + toJson(): String
+        }
+        class Advancement {
+            + id: Number
+            + resource: Resource
+            + discoveredAt: Date
+            + saves: Number[]
+            + toJson(): String
+        }
+        class Crafter {
+            + id: Number
+            + token: String
+            + authAt: Date
+            + nickname: String
+            + password: String
+            + inventories: Map<Save, Advancement[]>
+            + toJson(): String
+        }
+
+        Model <|-- Crafter
+        Model <|-- Advancement
+        Model <|-- Resource
+        Model <|-- Combinaison
+
+        Combinaison o--> Resource
+        Combinaison o--> Resource
+        Combinaison o--> Resource
+        Combinaison o--> Crafter
+
+        Resource o--> Crafter
+        Advancement *--> Resource
+        Crafter *--> Advancement
+    }
+    package dao {
+        abstract class Dao {
+            + {abstract} get(Number): Model
+            + {abstract} getAll(FilterBy, SortBy): Model[]
+            + {abstract} insert(Model): Boolean
+            + {abstract} update(Model): Boolean
+            + {abstract} remove(Model): Boolean
+        }
+        class CrafterDao
+        class ResourceDao
+        class CombinaisonDao
+        class AdvancementDao
+
+        Dao <|-- CrafterDao
+        Dao <|-- ResourceDao
+        Dao <|-- CombinaisonDao
+        Dao <|-- AdvancementDao
+    }
+
+    package service {
+        class Authentification {
+            - crafterDao: CrafterDao
+            + login(String, String): Crafter
+            + signup(String, String): Crafter
+            + updateNickname(Crafter, String)
+            + updatePassword(Crafter, String)
+        }
+        class Crafting {
+            - resourceDao: ResourceDao
+            - advancementDao: AdvancementDao
+            + createResource(Crafter, Resource, Resource)
+            - discoverAdvancement(Crafter, Resource)
+            - createAdvancement(Crafter, Resource, Date)
+            + updateResource(Resource)
+            + removeResource(Resource)
+        }
+    }
+    package database {
+        class DatabaseConnection {
+            - instance: DatabaseConnection
+            + {static} getInstance(): DatabaseConnection
+        }
+    }
+
+    database -[hidden]down- service
+    service -[hidden]down- dao
+}
+
+@enduml

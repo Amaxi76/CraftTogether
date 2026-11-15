@@ -3,10 +3,10 @@
 entity Advancement {
   * id: INTEGER
   --
-    unlocked_at: DATETIME
-    save: SHORT
   # crafter_id: INTEGER
   # resource_id: INTEGER
+    discovered_at: DATETIME
+    save: SHORT
 }
 
 entity Crafter {
@@ -19,10 +19,11 @@ entity Crafter {
 }
 
 entity Combinaison {
-  # resource1: INTEGER
-  # resource2: INTEGER
+  # resource1_id: INTEGER
+  # resource2_id: INTEGER
   --
-  # result: INTEGER
+  # result_id: INTEGER
+  # crafter_id: INTEGER
 }
 
 entity Resource {

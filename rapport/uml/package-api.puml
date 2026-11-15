@@ -1,0 +1,14 @@
+@startuml package-api
+
+package api {
+    package model
+    package dao
+    package service
+    package database
+
+    service --> dao
+    dao --> model
+    dao --> database
+}
+
+@enduml

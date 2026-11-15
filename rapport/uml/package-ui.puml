@@ -1,0 +1,17 @@
+@startuml package-ui
+
+package ui {
+    package viewmodel
+    package repository
+    package view {
+        package page
+        package component
+
+        page --> component
+    }
+    view --> viewmodel
+    repository --> viewmodel
+}
+repository ..> service: HTTP
+
+@enduml

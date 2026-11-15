@@ -12,8 +12,6 @@ numbersections: true
 
 ### Spécifications fonctionnelles
 
-Le site devra proposer les fonctionnalités suivantes :
-
 #### Authentification
 
 Un utilisateur peut jouer en tant que :
@@ -23,24 +21,24 @@ Un utilisateur peut jouer en tant que :
 - administrateur
 
 Un utilisateur peut s'enregistrer pour pouvoir sauvegarder sa progression dès
-qu'il découvre de nouvelles recettes. Il peut aussi consulter son profil et les
-différentes statistiques de ses sauvegarde de jeu.
+qu'il découvre de nouvelles combinaison de ressources. Il peut aussi consulter
+son profil et les différentes statistiques de ses sauvegarde de jeu.
 
 #### Manipulation des ressources
 
 Le jeu propose une interface permettant de manipuler des ressources.
 
 D'un côté, il y a l'**inventaire** (*Inventory*) contenant l'ensemble des
-ressources que le joueur "connais". On démarre la partie avec 4 ressources de bases :
-l'*Air*, l'*Eau*, le *Feu* et la *Terre*.
+ressources que le joueur a découvert. On démarre la partie avec 4
+**ressources de bases** : *Air*, *Eau*, *Feu* et *Terre*.
 
-De l'autre côté il y a l'**établi** (*Workbench*), un espace où il est
+De l'autre côté, il y a l'**établi** (*Workbench*), un espace où il est
 possible de manipuler les ressources (sélection en boîte possible) :
 
 - On peut ajouter des ressource de l'inventaire vers l'établi
 - On peut déplacer des ressources au sein de notre établi
-- On peut retirer des ressources de notre établi (qui seront toujours dans notre
-  inventaire)
+- On peut retirer des ressources de notre établi (cela ne les retire pas de
+  l'inventaire)
 - On peut combiner des ressource pour former une nouvelle ressource
 
 Au moment où on combine deux ressources, il y a 3 scénarios possibles :
@@ -50,46 +48,46 @@ Au moment où on combine deux ressources, il y a 3 scénarios possibles :
   résultante.
 
 - **Scénario 2** : La combinaison n'est pas présente dans l'inventaire,
-  mais a déjà été réalisée par un autre joueur, au fait comme dans le premier
-  cas, en ajouter la ressource résultante à l'inventaire.
+  mais a déjà été réalisée par un autre joueur, on fait comme dans le premier
+  scénario, en ajoutant en plus la ressource résultante à l'inventaire. La
+  progression du joueur est alors mise à jour.
 
 - **Scénario 3** : La combinaison n'est pas présente dans l'inventaire et n'a
-  jamais été réalisée par un autre joueur. Dans ce cas on demande à
-  l'utilisateur créer la nouvelle ressource résultante avec un nom et un émoji.
-  Deux contraintes :
+  jamais été réalisée par un autre joueur. Dans ce cas on demande au joueur de
+  créer la nouvelle ressource résultante avec un nom et un
+  émoji ou de proposer une ressource déjà existante. Deux contraintes :
   - Cela est possible uniquement si le joueur est connecté.
   - Un joueur ne peut pas faire de nouvelle combinaison avec une ressource qu'il
-    a déjà réalisée lui-même
+    a déjà réalisée lui-même.
 
 Un joueur peut consulter son inventaire en appliquant des filtres (ressources
 débloquées, réalisées, cachées) et des tris (par récence de découverte, par nom,
-par émoji, ordre aléatoire).
+par émoji ou dans un ordre aléatoire).
 
-#### Sauvegardes et statistique
+#### Sauvegardes et statistiques
 
-Un joueur connecté peut avoir jusqu'à 3 sauvegardes différentes dans lesquelles
+Un joueur connecté peut avoir plusieurs sauvegardes différentes dans lesquelles
 il n'a pas nécessairement débloquées les mêmes ressources (inventaires
-différents). Il peut ainsi réinitialiser sa sauvegarde en supprimant toute sa
-progression.  
+différents pour chaque sauvegarde). Il peut ainsi réinitialiser sa sauvegarde
+en supprimant toute sa progression.  
 
-Depuis son inventiare, un joueur peut savoir qui a réalisée chaque ressource
+Depuis son inventaire, un joueur peut savoir qui a réalisé chaque ressource
 qu'il a débloqué ainsi que leur recette. La **recette** d'une ressource est
 l'ensembles des combinaisons nécessaires pour l'obtenir.
 
 Un joueur peut consulter ses statistiques telles que :
 
-- le nombre de recettes découvertes
-- le nombre restant de recettes à découvrir
-- le nombre de recettes qu'il a lui même réalisées
+- le nombre de combinaisons découvertes
+- le nombre de combinaisons restantes à découvrir
+- le nombre de combinaisons qu'il a lui-même réalisées
 
 #### Gestion des ressources
 
 Les ressources peuvent être modérées par les administrateurs, ils peuvent
 ajouter, modifier et supprimer des ressources.
 
-Supprimer une ressource implique de supprimer toutes les ressources qui
-contiennent celle ci dans leur recette (suppression en cascade) ainsi que
-supprimer les ressources dans les inventaires des joueurs.
+Supprimer une ressource implique de supprimer toutes les recettes qui la
+contient (suppression en cascade).
 
 ### Spécifications d'interface
 
@@ -105,7 +103,7 @@ maquettes figma
 
 ### Spécifications des rôles des acteurs/utilisateurs
 
-![Diagramme de cas d'utilisation](./uml/usecase.svg)
+![Diagramme de cas d'utilisation](./uml/usecase.svg){width=100% height=40%}
 
 ## Conception
 
@@ -123,27 +121,155 @@ Nam malesuada neque nunc, eu sollicitudin risus tempus in. Maecenas vel sapien i
 
 ![Diagramme de navigation](./uml/navigation.svg)
 
-### Diagramme(s) de classes, packages
+### Diagramme de package et de classes
 
-![Diagramme de classe](./uml/class.svg)
+#### Package API
 
-![Diagramme de paquetage](./uml/package.svg)
+Le package `api` représente toute la logique métier côté serveur.
+
+![Diagramme du package `api`](./uml/package-api.svg)
+
+![Diagramme de classe du package `api`](./uml/class-api.svg){width=100% height=75%}
+
+##### La classe `DatabaseConnection`
+
+Cette classe représente la connexion à la base de données. Il s'agit d'une
+classe singleton, c'est-à-dire qu'il y a qu'une instance dans tous le projet.
+
+##### Les classes `Model`
+
+Les instances des classes héritant de `Model` représentent les objets métiers.
+Elles offrent une couche d'abstraction aux données stockée en base.
+
+##### Les classes `Dao`
+
+Les classes héritant de `Dao` permettent d'avoir accès aux données de la base
+en manipulant des objets métiers. Elles offrent une couche d'abstraction aux
+requêtes SQL.
+
+##### Les classes `Service`
+
+Les classe du package `serivces` utilisent les `Dao` ainsi que les `Model` pour
+gérer la logique métier.
+
+- La classe `Authentification` permet de gérer la connexion avec identifiant,
+  la connexion avec token, l'inscription et la mise à jour de profil 
+- La classe `Crafting` permet de gérer l'établi et l'inventaire des joueurs.
+
+#### Package UI
+
+Le package `ui` représente toute la logique d'interface homme-machine.
+
+![Diagramme du package `ui`](./uml/package-ui.svg)
+
+![Diagramme de classe du package `ui`](./uml/class-ui.svg){width=100% height=70%}
+
+##### Le package `viewmodel`
+
+Les classes dans `viewmodel` représentent la logique métier côté client.
+Seules les infrmations nécéssaires au client et à l'affichage sont présentes.
+
+##### Le package `repository`
+
+Les classes du package `repository` permettent de communiquer avec le serveur
+par des requêtes HTTP. Les `repository` renvoient des `ViewModel`.
+
+##### Le package `view`
+
+Le package `view` contient toutes les classes responsables de l'affichage, il
+contient uniquement des fichiers `.vue`.
+
+###### Le package `page`
+
+Le packge `page` contient les pages du jeu. Chaque route du projet mène à une
+page différente.
+
+##### Le package `component`
+
+La package `component` contient les composants d'affichage réutilisables. Un
+composant peut contenir d'autre composant.
 
 ### Représentation logique de la base de données
 
 ![Représentation logique base de données](./uml/database.svg)
 
-Les progressions sont stockées dans la table `advancement`. Il y a un tuple pour
-chaque joueur et chaque ressource qu'il a débloqué. La colonne `save` représente
-les sauvegardes dans lesquelle la ressource en question du joueur est débloquée.
-Il s'agit d'un bit monté tel que les trois derniers bits indiques dans quelle(s)
-sauvegarde elle sont enregistrer. Par exemple pour une valeur save à 6 on a :
+#### La relation `Crafter`
 
-| save 8 | save 7 | save 6 | save 5 | save 4 | save 3 | save 2 | save 1 |
-| :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-|    `0` |    `0` |    `0` |    `0` |    `0` |    `1` |    `1` |    `0` |
+La relation `Crafter` représente l'ensemble des utilisateurs enregistrés du jeu.
 
-Savegarde 2 et 3.
+- La colonne `id` est obligatoire et permet d'identifier l'utilisateur dans la
+  base de données.
+- La colonne `token` est unique. Elle permet de connecter l'utilisateur.
+- La colonne `auth_at` représente l'heure et la date de la dernière connexion
+  de l'utilisateur. Un utilisateur ne peut pas se connecter avec un token si
+  sa dernière connexion remonte à trop longtemps. Cette colonne ne doit pas être
+  considérée si la colonne `token` est vide.
+- La colonne `nickname` est obligatoire et représente le pseudo de
+  l'utilisateur. Il doit être unique.
+- La colonne `password` est obligatoire et représente le mot de passe hashé de
+  l'utilisateur. 
 
-Cette dénormalisation permet de diminuer la redondance des tuples pour chaque
-sauvegarde du joueur.
+#### La relation `Resource`
+
+La relation `Resource` représente l'ensemble des ressources du jeu :
+
+- les ressources de base : Air, Eau, Feu et Terre
+- les combinaisons de base : Vent, Vapeur, Lave, etc.
+- les combinaisons réalisées par les joueurs
+
+Les colonnes :
+
+- La colonne `id` est unique et obligatoire. Elle permet d'identifier la
+  ressource
+- La colonne `name` est unique et obligatoire. Elle représente le nom de la
+  ressource.
+- La colonne `emoji` est obligatoire. Elle représente l'émoji de la ressource
+- La colonne `crafter_id` fait référence au premier joueur qui à réalisé cette
+  ressource. Si cette colonne est `NULL`, c'est qu'il s'agit d'une ressource ou
+  une combinaison de base.
+
+#### La relation `Combinaison`
+
+Chaque ressource peut être obtenue par différentes combinaisons de
+ressource. La relation `Combinaison` permet de stocker les différentes
+combinaisons possibles pour obtenir une ressource. Une ressource à découvrir
+peut donc apparaître plusieurs fois dans la relation avec différentes
+combinaisons.
+
+Si une ressource n'apparaît pas dans la relation `Combinaison` en tant que
+ressource résultante (`result_id`), cela signifie qu'il s'agit d'une ressource
+de base.
+
+- Les colonnes `ressource1_id` et `ressource2_id` sont obligatoires et forment 
+  la clé primaire de la relation. Elle permet d'identifier une combinaison
+  possible. Elles font référence à deux ressources (pouvant être identidiques).
+- La colonne `result_id` est obligatoire. Elle fait référence à la ressource
+  résultante de la combinaison des deux ressources `ressource1_id` et
+  `ressource2_id`. 
+ 
+#### La relation `Advancement`
+
+Lorsqu'un joueur découvre ou réalise une nouvelle ressource, ses progressions
+sont ajoutées à la relation `Advancement`. Il y a un tuple pour chaque joueur
+et chaque ressource qu'il a découvert ou réalisé.
+
+- La colonne `id` est obligatoire et unique. Elle permet d'identifier la
+  progression.
+- La colonne `crafter_id` est obligatoire. Elle fait référence au joueur qui
+  a découvert ou réaliser la ressource.
+- La colonne `resource_id` est obligatoire. Elle fait référence à la ressource
+  que le joueur à découvert ou réalisé.
+- La colonne `discovered_at` est obligatoire. Elle représente l'heure et la date
+  à laquelle le joueur à découvert la ressource.
+- La colonne `save` représente les sauvegardes dans lesquelle la ressource en
+  question du joueur est débloquée. Il s'agit d'un bit monté tel chaque bits
+  indique si la ressource est enregistré dans la sauvegarde correspondante. Par
+  exemple pour une valeur save à 6, la ressource est enregistré dans la
+  sauvegarde 2 et 3, telle que :
+
+  | save 8 | save 7 | save 6 | save 5 | save 4 | save 3 | save 2 | save 1 |
+  | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+  |    `0` |    `0` |    `0` |    `0` |    `0` |    `1` |    `1` |    `0` |
+  
+  Cette dénormalisation permet de diminuer la redondance des tuples pour chaque
+  sauvegarde du joueur.
