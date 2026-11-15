@@ -10,6 +10,11 @@ numbersections: true
 
 ## Spécifications
 
+Craft Together®[^1] est un jeu de combinaison d'éléments inspiré de *Little Alchemy®*[^2], où le but est de découvrir un maximum de ressources en les mélangeant. Chaque ressource découverte permet de débloquer de nouvelles ressources et combinaisons. La particularité de Craft Together est la possibilité pour les joueurs d'ajouter leurs propres ressources et combnaisons au jeu.
+
+[^1]: pas vraiment une marque déposée
+[^2]: [littlealchemy.com](https://littlealchemy.com/).
+
 ### Spécifications fonctionnelles
 
 Le site devra proposer les fonctionnalités suivantes :
