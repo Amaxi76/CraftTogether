@@ -108,18 +108,21 @@ Les mots de passe ne devront jamais être stockés en claire dans la base de don
 Les différentes fonctionnalités seront contrôlées en fonction du rôle de l'utilisateur (visiteur, joueur enregistré ou administrateur). Les utilisateurs devront pouvoir uniquement consulter et modifier leurs propres sauvegardes. Les fonctionnalités d'administration devront être réservées aux personnes disposant des privilèges nécessaires.
 
 Enfin, les échanges de données entre le serveur et le client devront être sécurisés dans le but de limiter les risques de triche ou de récupération d'informations non controlées.
+
 #### Gestion des erreurs
 Le site devra être capable de détecter et de gérer les différentes erreurs, afin d'éviter les interruptions de jeu et d'informer le joueur.
 
 Les informations saisies par les utilisateurs devront être vérifiées avant leur traitement ou leur enregistrement. En cas de données invalides ou d'opération impossible, un message explicatif devra être affiché afin d'informer l'utilisateur du problème.
 
 De même, les erreurs liées à la connexion, à l'enregistrement d'une sauvegarde ou à la manipulation des ressources devront être prises en charge sans provoquer de perte de progression.
+
 #### Ergonomie et accessibilité de l'interface utilisateur
 L'interface du jeu devra être intuitive et agréable à utiliser afin de permettre aux joueurs de comprendre rapidement son fonctionnement.
 
 La navigation entre les différentes pages devra être simple. Les éléments interactifs, notamment l'inventaire et l'établi, devront être facilement identifiables et manipulables.
 
 Les informations importantes, telles que les ressources disponibles, les nouvelles découvertes et les messages de confirmation ou d'erreur, devront être clairement présentées.
+
 #### Fiabilité du système et intégrité des données
 Le système devra garantir la cohérence et l'exactitude des données afin d'assurer le bon fonctionnement du jeu avec une vérification coté serveur.
 
@@ -128,6 +131,7 @@ Les ressources, leurs recettes et les inventaires des joueurs devront rester coh
 Les opérations de combinaison devront être traitées de manière fiable, notamment lorsque plusieurs joueurs réalisent simultanément une même combinaison. Le système devra éviter la création de doublons ou l'enregistrement de données contradictoires.
 
 Enfin, les opérations de modification et de suppression des ressources devront prendre en compte leurs éventuelles dépendances. La suppression d'une ressource devra notamment entraîner le traitement des recettes qui en dépendent ainsi que des inventaires concernés, conformément aux règles définies dans les spécifications fonctionnelles.
+
 #### Persistance et conservation des données utilisateurs
 Les données importantes du jeu devront être conservées afin de permettre aux utilisateurs de retrouver leur progression lors de leurs prochaines connexions.
 
@@ -138,10 +142,12 @@ Chaque sauvegarde devra conserver indépendamment la progression du joueur, nota
 Les modifications effectuées au cours d'une partie devront être enregistrées afin d'éviter que le joueur perde sa progression lorsqu'il quitte le site.
 
 La réinitialisation d'une sauvegarde devra uniquement affecter la progression associée à celle-ci, sans modifier les autres sauvegardes du joueur.
+
 #### Optimisation des performances et des temps de réponse
 Le site devra avoir des performances suffissante pour garantir une utilisation fluide et agréable du jeu.
 
 Les requêtes effectuées auprès de la base de données devront également être optimisées afin de limiter les ralentissements et de garantir une expérience utilisateur satisfaisante.
+
 #### Compatibilité avec les navigateurs et les différents supports
 L'interface devra s'adapter aux différentes tailles et type d'écran afin de permettre une utilisation sur ordinateur ou sur mobile.
 
