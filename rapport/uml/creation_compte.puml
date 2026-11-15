@@ -1,35 +1,52 @@
+
 @startuml creation_compte
+box Client
 actor Utilisateur as user
-participant Serveur as server
+participant "LoginPage" as page
+participant "repository.authentification" as repo
+end box
+box Serveur
 participant "Authentification" as auth
 participant "CrafterDao" as dao
 database "Base de données" as db
+end box
 
-user --> server ++ :  Requête de création de compte (nom d'utilisateur, mot de passe)
+user -> page ++ : Saisit nom d'utilisateur et mot de passe
 
-server --> auth ++ :  signup(nom d'utilisateur, mot de passe)
-auth --> dao ++ : getByNickname(nom d'utilisateur)
-dao --> db ++ : SELECT Crafter WHERE nickname = ?
+loop Tant que mot de passe != confirmation du mot de passe
+    page --> user : Demande de confirmation du mot de passe
+    user -> page : Saisit la confirmation du mot de passe
+end
+
+page -> repo ++ : signup(nom d'utilisateur, mot de passe)
+repo -> auth ++ : signup(nom d'utilisateur, mot de passe)
+auth -> dao ++ : getByNickname(nom d'utilisateur)
+dao -> db ++ : SELECT Crafter WHERE nickname = ?
 db --> dao -- : Résultat de la requête
 dao --> auth -- : Crafter / null
-auth --> auth : Vérification de la disponibilité du nom d'utilisateur
+
+auth -> auth : Vérification de la disponibilité du nom d'utilisateur
+
 alt Crafter inexistant
-    auth --> auth : Hash du mot de passe
-    auth --> dao ++ : insert(Crafter)
-    dao --> db ++ : INSERT INTO Crafter (nickname, password) VALUES (?, ?)
+    auth -> auth : Hash du mot de passe
+    auth -> dao ++ : insert(Crafter)
+    dao -> db ++ : INSERT INTO Crafter (nickname, password) VALUES (?, ?)
     db --> dao -- : Confirmation de l'insertion
     dao --> auth -- : true / false
+
     alt Insertion réussie
-        auth --> server : Crafter
-        server -> server : Génération du token de session
-        server --> user -- :  Création du compte et connexion réussies (token)
+        auth --> repo -- : Crafter
+        repo --> page -- : Création du compte et connexion réussies (token)
+        page --> user -- : Chargement de la page d'accueil avec le token de session
     else Échec de l'insertion
-        auth --> server : null
-        server --> user -- :  Création de compte échouée (message d'erreur)
+        auth --> repo -- : null
+        repo --> page -- : Création de compte échouée (message d'erreur)
+        page --> user -- : Affichage du message d'erreur
     end
 
 else Crafter existant
-    auth --> server -- : Informations d'identification invalides
-    server --> user -- :  Création de compte échouée (message d'erreur)
+    auth --> repo -- : Informations d'identification invalides
+    repo --> page -- : Création de compte échouée (message d'erreur)
+    page --> user -- : Affichage du message d'erreur
 end
 @enduml

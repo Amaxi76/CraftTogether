@@ -1,13 +1,18 @@
 @startuml connexion
+box Client
 actor Utilisateur as user
-participant Serveur as server
+participant "LoginPage" as page
+participant "repository.authentification" as repo
+end box
+box Serveur
 participant "Authentification" as auth
 participant "CrafterDao" as dao
 database "Base de données" as db
+end box
+user -> page ++ : Saisit nickname et mot de passe
+page -> repo ++ : login(nickname, password)
+repo -> auth ++ : HTTP login(nickname, password)
 
-
-user -> server ++ : Requête de connexion (nickname, password)
-server -> auth ++ : login(nickname, password)
 
 auth -> auth : Hash du mot de passe
 
@@ -18,15 +23,16 @@ dao --> auth -- : Crafter / null
 auth --> auth : Vérification du mot de passe
 
 alt Informations d'identification valides/Mot de passe correct
-    auth --> server : Crafter
-    deactivate auth
 
-    server -> server : Génération d'un token de session
-    server --> user -- : Connexion réussie (token)
+    auth -> auth : Génération d'un token de session
+    auth --> repo : Token de session
+    repo --> page -- : Connexion réussie (token)
+    page --> user -- : Chargement de la page d'accueil avec le token de session
 else Informations d'identification invalides/Mot de passe incorrect
-    auth --> server : null
+    auth --> repo : null
     deactivate auth
 
-    server --> user -- : Connexion échouée (message d'erreur)
+    repo --> page -- : Connexion échouée (message d'erreur)
+    page --> user -- : Affichage du message d'erreur
 end
 @enduml

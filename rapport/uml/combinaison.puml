@@ -1,0 +1,132 @@
+@startuml combinaison
+box Client
+actor Utilisateur as user
+participant "WorkbenchPage" as page
+participant "repository.crafting" as repo
+end box
+
+box Serveur
+participant "Crafting" as crafting
+participant "CombinaisonDao" as cDao
+participant "ResourceDao" as rDao
+participant "AdvancementDao" as aDao
+database "Base de données" as db
+end box
+
+user -> page : Superpose ResourceA et ResourceB
+page -> repo : combine(ResourceA, ResourceB)
+repo -> crafting : combine(Crafter, ResourceA, ResourceB)
+
+crafting -> crafting : Trie les deux éléments
+crafting -> cDao : getByIngredients(ResourceA, ResourceB)
+cDao -> db : SELECT Combinaison WHERE ElementA = ? AND ElementB = ?
+db --> cDao : Résultat de la recherche
+cDao --> crafting : Combinaison / null
+
+alt Combinaison existante
+
+    crafting -> crafting : unlockAdvancement(Crafter, Resultat)
+    crafting -> aDao : insert(Advancement)
+    aDao -> db : INSERT INTO Advancement
+    db --> aDao : Confirmation
+    aDao --> crafting : true / false
+
+    crafting --> repo : Resource découverte
+    repo --> page : Resource découverte
+    page --> user : Affichage du résultat
+
+else Combinaison inexistante
+
+    crafting -> crafting : Vérifie les propriétaires de ResourceA et ResourceB
+
+    alt Un élément appartient au Crafter
+
+        crafting --> repo : Combinaison interdite
+        repo --> page : Combinaison impossible
+        page --> user : Affichage d'un message d'erreur
+
+    else Aucun élément n'appartient au Crafter
+
+        crafting --> repo : Création possible
+        repo --> page : Demande de création
+        page --> user : Proposer de créer une ressource
+
+        user -> page : Saisit nom et emoji
+        page -> repo : createResource(nom, emoji, ResourceA, ResourceB)
+        repo -> crafting : createResource(Crafter, nom, emoji, ResourceA, ResourceB)
+
+        crafting -> rDao : getByName(nom)
+        rDao -> db : SELECT Resource WHERE name = ?
+        db --> rDao : Résultat de la recherche
+        rDao --> crafting : Resource / null
+
+        alt Nom disponible
+
+            crafting -> rDao : insert(Resource)
+            rDao -> db : INSERT INTO Resource
+            db --> rDao : Confirmation
+            rDao --> crafting : true / false
+
+            crafting -> cDao : insert(Combinaison)
+            cDao -> db : INSERT INTO Combinaison
+            db --> cDao : Confirmation
+            cDao --> crafting : true / false
+
+            crafting --> repo : Resource créée
+            repo --> page : Resource créée
+            page --> user : Affichage de la nouvelle ressource
+
+
+        else Nom déjà utilisé
+
+            crafting --> repo : Resource existante
+            repo --> page : Nom déjà utilisé
+            page --> user : Proposer deux choix
+
+            alt Utiliser la ressource existante
+
+                user -> page : Sélectionne la ressource existante
+                page -> repo : addCombination(ResourceA, ResourceB, Resource)
+                repo -> crafting : addCombination(Crafter, ResourceA, ResourceB, Resource)
+
+                crafting -> cDao : insert(Combinaison)
+                cDao -> db : INSERT INTO Combinaison
+                db --> cDao : Confirmation
+                cDao --> crafting : true / false
+
+                crafting --> repo : Résultat
+                repo --> page : Résultat
+                page --> user : Affichage du résultat
+
+            else Changer le nom
+
+                user -> page : Saisit un nouveau nom
+                page -> repo : createResource(nouveau nom, emoji, ResourceA, ResourceB)
+                repo -> crafting : createResource(Crafter, nouveau nom, emoji, ResourceA, ResourceB)
+
+                loop Tant que le nom est déjà utilisé
+                    crafting -> rDao : getByName(nouveau nom)
+                    rDao -> db : SELECT Resource WHERE name = ?
+                    db --> rDao : Résultat
+                    rDao --> crafting : Resource / null
+
+                    alt Nom déjà utilisé
+                        crafting --> repo : Nom indisponible
+                        repo --> page : Nom indisponible
+                        page --> user : Demander un autre nom
+                        user -> page : Saisit un nouveau nom
+                    end
+                end
+
+                note over crafting, db
+                  Une fois le nom disponible :
+                  créer Resource puis Combinaison
+                  comme dans le scénario précédent.
+                end note
+
+            end
+        end
+    end
+end
+
+@enduml
