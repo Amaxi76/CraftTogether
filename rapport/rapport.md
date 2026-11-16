@@ -25,7 +25,7 @@ Un utilisateur peut jouer en tant que :
 - utilisateur déjà enregistré
 - administrateur
 
-Un utilisateur peut s'enregistrer pour pouvoir sauvegarder sa progression dès qu'il découvre de nouvelles combinaisons de ressources. Il peut aussi consulter son profil et les différentes statistiques de sa sauvegardes de jeu.
+Un utilisateur peut s'enregistrer pour pouvoir sauvegarder sa progression dès qu'il découvre de nouvelles combinaisons de ressources. Il peut aussi consulter son profil et les différentes statistiques de sa sauvegarde de jeu.
 
 #### Manipulation des ressources
 
@@ -52,26 +52,24 @@ Au moment où on combine deux ressources, il y a 3 scénarios possibles :
 
 Un joueur peut consulter son inventaire en appliquant des filtres (ressources débloquées, réalisées, cachées) et des tris (par récence de découverte, par nom, par émoji ou dans un ordre aléatoire).
 
-#### Sauvegardes et statistiques
+#### Sauvegarde et statistiques
 
-Un joueur connecté peut avoir plusieurs sauvegardes différentes dans lesquelles
-il n'a pas nécessairement débloquées les mêmes ressources (inventaires
-différents pour chaque sauvegarde). Il peut ainsi réinitialiser sa sauvegarde
-en supprimant toute sa progression.  
+Un joueur connecté ne peut avoir qu'une sauvegarde. Il peut ainsi réinitialiser sa sauvegarde en supprimant toute sa progression.
 
-Depuis son inventaire, un joueur peut savoir qui a réalisé chaque ressource qu'il a débloquée ainsi que sa recette. La recette d'une ressource est l'ensemble des combinaisons nécessaires pour l'obtenir.
+Depuis son inventaire, un joueur peut savoir qui a réalisé chaque ressource qu'il a débloquée ainsi que sa recette. La recette d'une ressource est le couple de resources nécessaires pour l'obtenir.
 
-Un joueur peut consulter ses statistiques telles que  :
+Un joueur peut consulter ses statistiques telles que :
 
 - Le nombre de combinaisons découvertes.
 - Le nombre de combinaisons restantes à découvrir.
-- Le nombre de combinaisons qu'il a lui-même réalisées.
+- Le nombre de ressources qu'il a lui-même créées
+- Le nombre de combinaisons qu'il a lui-même créées
 
 #### Gestion des ressources
 
 Les ressources peuvent être modérées par les administrateurs, qui peuvent ajouter, modifier et supprimer des ressources.
 
-Supprimer une ressource implique de supprimer toutes les recettes qui la contiennent (suppression en cascade).
+Supprimer une ressource implique de supprimer toutes les combinaisons qui dépendent de la ressource supprimer (suppression en cascade).
 
 ### Spécifications d'interface
 
@@ -277,9 +275,3 @@ Lorsqu'un joueur découvre ou réalise une nouvelle ressource, sa progression es
 - La colonne `crafter_id` est obligatoire. Elle fait référence au joueur qui a découvert ou réalisé la ressource.
 - La colonne `resource_id` est obligatoire. Elle fait référence à la ressource que le joueur a découverte.
 - La colonne `discovered_at` est obligatoire. Elle représente la date et l'heure auxquelles le joueur a découvert la ressource.
-- La colonne `save` représente les sauvegardes dans lesquelles la ressource en question du joueur est débloquée. Il s'agit d'un masque de bits tel que chaque bit indique si la ressource est enregistrée dans la sauvegarde correspondante. Par exemple, pour une valeur save égale à 6, la ressource est enregistrée dans les sauvegardes 2 et 3, comme illustré ci-dessous :
-  | save 8 | save 7 | save 6 | save 5 | save 4 | save 3 | save 2 | save 1 |
-  | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-  |    `0` |    `0` |    `0` |    `0` |    `0` |    `1` |    `1` |    `0` |
-  
-  Cette dénormalisation permet de diminuer la redondance des tuples pour chaque sauvegarde du joueur.
