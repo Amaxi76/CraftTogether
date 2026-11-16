@@ -27,7 +27,7 @@ Un utilisateur peut jouer en tant que :
 
 Un utilisateur peut s'enregistrer pour pouvoir sauvegarder sa progression dès
 qu'il découvre de nouvelles combinaison de ressources. Il peut aussi consulter
-son profil et les différentes statistiques de ses sauvegarde de jeu.
+son profil et les différentes statistiques de sa sauvegarde de jeu.
 
 #### Manipulation des ressources
 
@@ -71,9 +71,7 @@ par émoji ou dans un ordre aléatoire).
 
 #### Sauvegardes et statistiques
 
-Un joueur connecté peut avoir plusieurs sauvegardes différentes dans lesquelles
-il n'a pas nécessairement débloquées les mêmes ressources (inventaires
-différents pour chaque sauvegarde). Il peut ainsi réinitialiser sa sauvegarde
+Un joueur connecté peut avoir une sauvegarde. Il peut ainsi réinitialiser sa sauvegarde
 en supprimant toute sa progression.  
 
 Depuis son inventaire, un joueur peut savoir qui a réalisé chaque ressource
@@ -120,7 +118,7 @@ La sécurité des données et des comptes utilisateurs doit être assurée afin 
 
 Les mots de passe ne devront jamais être stockés en claire dans la base de données. Ils devront être chiffré avec un algorithme de hachage sécurisé, appuyer d'un sel pour une protection maximal.
 
-Les différentes fonctionnalités seront contrôlées en fonction du rôle de l'utilisateur (visiteur, joueur enregistré ou administrateur). Les utilisateurs devront pouvoir uniquement consulter et modifier leurs propres sauvegardes. Les fonctionnalités d'administration devront être réservées aux personnes disposant des privilèges nécessaires.
+Les différentes fonctionnalités seront contrôlées en fonction du rôle de l'utilisateur (visiteur, joueur enregistré ou administrateur). Les utilisateurs devront pouvoir uniquement consulter et modifier leur propre sauvegarde. Les fonctionnalités d'administration devront être réservées aux personnes disposant des privilèges nécessaires.
 
 Enfin, les échanges de données entre le serveur et le client devront être sécurisés dans le but de limiter les risques de triche ou de récupération d'informations non controlées.
 
@@ -129,7 +127,7 @@ Le site devra être capable de détecter et de gérer les différentes erreurs, 
 
 Les informations saisies par les utilisateurs devront être vérifiées avant leur traitement ou leur enregistrement. En cas de données invalides ou d'opération impossible, un message explicatif devra être affiché afin d'informer l'utilisateur du problème.
 
-De même, les erreurs liées à la connexion, à l'enregistrement d'une sauvegarde ou à la manipulation des ressources devront être prises en charge sans provoquer de perte de progression.
+De même, les erreurs liées à la connexion, à l'enregistrement de la sauvegarde ou à la manipulation des ressources devront être prises en charge sans provoquer de perte de progression.
 
 #### Ergonomie et accessibilité de l'interface utilisateur
 L'interface du jeu devra être intuitive et agréable à utiliser afin de permettre aux joueurs de comprendre rapidement son fonctionnement.
@@ -152,11 +150,9 @@ Les données importantes du jeu devront être conservées afin de permettre aux 
 
 Les comptes utilisateurs, les ressources découvertes, les recettes réalisées et les statistiques devront être enregistrés.
 
-Chaque sauvegarde devra conserver indépendamment la progression du joueur, notamment les ressources débloquées et les informations associées. La sélection d'une sauvegarde devra permettre de retrouver l'état correspondant à la dernière progression enregistrée.
+La sauvegarde devra conserver la progression du joueur, notamment les ressources débloquées et les informations associées. Le chargement de la sauvegarde devra permettre de retrouver l'état correspondant à la dernière progression enregistrée.
 
 Les modifications effectuées au cours d'une partie devront être enregistrées afin d'éviter que le joueur perde sa progression lorsqu'il quitte le site.
-
-La réinitialisation d'une sauvegarde devra uniquement affecter la progression associée à celle-ci, sans modifier les autres sauvegardes du joueur.
 
 #### Optimisation des performances et des temps de réponse
 Le site devra avoir des performances suffissante pour garantir une utilisation fluide et agréable du jeu.
@@ -332,15 +328,3 @@ et chaque ressource qu'il a découvert ou réalisé.
   que le joueur à découvert ou réalisé.
 - La colonne `discovered_at` est obligatoire. Elle représente l'heure et la date
   à laquelle le joueur à découvert la ressource.
-- La colonne `save` représente les sauvegardes dans lesquelle la ressource en
-  question du joueur est débloquée. Il s'agit d'un bit monté tel chaque bits
-  indique si la ressource est enregistré dans la sauvegarde correspondante. Par
-  exemple pour une valeur save à 6, la ressource est enregistré dans la
-  sauvegarde 2 et 3, telle que :
-
-  | save 8 | save 7 | save 6 | save 5 | save 4 | save 3 | save 2 | save 1 |
-  | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-  |    `0` |    `0` |    `0` |    `0` |    `0` |    `1` |    `1` |    `0` |
-  
-  Cette dénormalisation permet de diminuer la redondance des tuples pour chaque
-  sauvegarde du joueur.

@@ -6,7 +6,6 @@ entity Advancement {
   # crafter_id: INTEGER
   # resource_id: INTEGER
     discovered_at: DATETIME
-    save: SHORT
 }
 
 entity Crafter {
