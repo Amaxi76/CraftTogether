@@ -96,7 +96,22 @@ contient (suppression en cascade).
 
 ### Spécifications d'interface
 
-maquettes figma
+#### Maquette fonctionelle
+
+![Premier visuel de notre plateau de jeu](./images/board.png)
+
+![Maquette fonctionelle - Page de connexion / inscription ](./images/maquette/login.png)
+
+![Maquette fonctionelle - Page du plateau de jeu ](./images/maquette/board.png)
+
+![Maquette fonctionelle - Page du profil ](./images/maquette/profil.png)
+
+#### Inspiration et premier aperçu
+
+Nous avions préalablement sélectionné plusieurs images d’inspiration afin de définir le style visuel et l’ambiance que nous souhaitions donner à notre page. À partir de ces références, nous avons utilisé l'IA pour générer un premier aperçu du rendu envisagé. Ce visuel nous servira de base d’inspiration pour concevoir et réaliser notre propre page, tout en adaptant les éléments à nos besoins et à notre vision du projet.
+
+![Maquette (Généré par IA) - Page de connexion / inscription](./images/maquette/claude/login.png)
+
 
 ### Spécifications opérationnelles
 
