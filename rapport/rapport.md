@@ -25,7 +25,7 @@ Un utilisateur peut jouer en tant que :
 - utilisateur déjà enregistré
 - administrateur
 
-Un utilisateur peut s'enregistrer pour pouvoir sauvegarder sa progression dès qu'il découvre de nouvelles combinaisons de ressources. Il peut aussi consulter son profil et les différentes statistiques de ses sauvegardes de jeu.
+Un utilisateur peut s'enregistrer pour pouvoir sauvegarder sa progression dès qu'il découvre de nouvelles combinaisons de ressources. Il peut aussi consulter son profil et les différentes statistiques de sa sauvegardes de jeu.
 
 #### Manipulation des ressources
 
@@ -54,7 +54,10 @@ Un joueur peut consulter son inventaire en appliquant des filtres (ressources d�
 
 #### Sauvegardes et statistiques
 
-Un joueur connecté peut avoir plusieurs sauvegardes différentes dans lesquelles il n'a pas nécessairement débloqué les mêmes ressources (inventaires différents pour chaque sauvegarde). Il peut ainsi réinitialiser sa sauvegarde en supprimant toute sa progression.  
+Un joueur connecté peut avoir plusieurs sauvegardes différentes dans lesquelles
+il n'a pas nécessairement débloquées les mêmes ressources (inventaires
+différents pour chaque sauvegarde). Il peut ainsi réinitialiser sa sauvegarde
+en supprimant toute sa progression.  
 
 Depuis son inventaire, un joueur peut savoir qui a réalisé chaque ressource qu'il a débloquée ainsi que sa recette. La recette d'une ressource est l'ensemble des combinaisons nécessaires pour l'obtenir.
 
@@ -96,7 +99,7 @@ La sécurité des données et des comptes utilisateurs doit être assurée afin 
 
 Les mots de passe ne devront jamais être stockés en clair dans la base de données. Ils devront être hachés à l'aide d'un algorithme sécurisé, accompagné d'un sel, pour une protection maximale.
 
-Les différentes fonctionnalités seront contrôlées en fonction du rôle de l'utilisateur (visiteur, joueur enregistré ou administrateur). Les utilisateurs devront pouvoir uniquement consulter et modifier leurs propres sauvegardes. Les fonctionnalités d'administration devront être réservées aux personnes disposant des privilèges nécessaires.
+Les différentes fonctionnalités seront contrôlées en fonction du rôle de l'utilisateur (visiteur, joueur enregistré ou administrateur). Les utilisateurs devront pouvoir uniquement consulter et modifier leur propre sauvegarde. Les fonctionnalités d'administration devront être réservées aux personnes disposant des privilèges nécessaires.
 
 Enfin, les échanges de données entre le serveur et le client devront être sécurisés dans le but de limiter les risques de triche ou de récupération d'informations non contrôlées.
 
@@ -106,7 +109,7 @@ Le site devra être capable de détecter et de gérer les différentes erreurs, 
 
 Les informations saisies par les utilisateurs devront être vérifiées avant leur traitement ou leur enregistrement. En cas de données invalides ou d'opération impossible, un message explicatif devra être affiché afin d'informer l'utilisateur du problème.
 
-De même, les erreurs liées à la connexion, à l'enregistrement d'une sauvegarde ou à la manipulation des ressources devront être prises en charge sans provoquer de perte de progression.
+De même, les erreurs liées à la connexion, à l'enregistrement de la sauvegarde ou à la manipulation des ressources devront être prises en charge sans provoquer de perte de progression.
 
 #### Ergonomie et accessibilité de l'interface utilisateur
 
@@ -132,11 +135,9 @@ Les données importantes du jeu devront être conservées afin de permettre aux 
 
 Les comptes utilisateurs, les ressources découvertes, les recettes réalisées et les statistiques devront être enregistrés.
 
-Chaque sauvegarde devra conserver indépendamment la progression du joueur, notamment les ressources débloquées et les informations associées. La sélection d'une sauvegarde devra permettre de retrouver l'état correspondant à la dernière progression enregistrée.
+La sauvegarde devra conserver la progression du joueur, notamment les ressources débloquées et les informations associées. Le chargement de la sauvegarde devra permettre de retrouver l'état correspondant à la dernière progression enregistrée.
 
 Les modifications effectuées au cours d'une partie devront être enregistrées afin d'éviter que le joueur perde sa progression lorsqu'il quitte le site.
-
-La réinitialisation d'une sauvegarde devra uniquement affecter la progression associée à celle-ci, sans modifier les autres sauvegardes du joueur.
 
 #### Optimisation des performances et des temps de réponse
 

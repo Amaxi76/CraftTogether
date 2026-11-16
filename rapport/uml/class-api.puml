@@ -23,7 +23,6 @@ package api {
             + id: Number
             + resource: Resource
             + discoveredAt: Date
-            + saves: Number[]
             + toJson(): String
         }
         class Crafter {
@@ -32,7 +31,7 @@ package api {
             + authAt: Date
             + nickname: String
             + password: String
-            + inventories: Map<Save, Advancement[]>
+            + inventorie: Advancement[]
             + toJson(): String
         }
 
