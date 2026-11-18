@@ -1,3 +1,4 @@
 # Rapport
 **/*.svg
 **/*.pdf
+.vscode/
