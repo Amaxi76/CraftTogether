@@ -2,4 +2,4 @@
 uml/*.svg
 
 # Pandoc
-*.pdf
+./*.pdf
