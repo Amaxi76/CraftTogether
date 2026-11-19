@@ -13,6 +13,7 @@ entity Crafter {
   --
   * token: TEXT
     auth_at: DATETIME
+  * role: TEXT
   * nickname: TEXT
     password: TEXT
 }
@@ -23,11 +24,13 @@ entity Combinaison {
   --
   # result_id: INTEGER
   # crafter_id: INTEGER
+    json: TEXT
 }
 
 entity Resource {
   * id : INTEGER
   --
+  * type: TEXT
   * name: TEXT
     emoji: TEXT
   # crafter_id: INTEGER

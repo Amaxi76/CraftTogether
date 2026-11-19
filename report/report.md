@@ -153,7 +153,7 @@ Les fonctionnalités principales du jeu, notamment la manipulation des ressource
 
 ### Spécifications des rôles des acteurs/utilisateurs
 
-![Diagramme de cas d'utilisation](./uml/usecase.svg){width=100% height=40%}
+![Diagramme de cas d'utilisation](./uml/usecase.svg)
 
 ## Conception
 
@@ -179,7 +179,7 @@ Le package `backend` représente toute la logique métier côté serveur.
 
 ![Diagramme du package `backend`](./uml/package-backend.svg)
 
-![Diagramme de classe du package `backend`](./uml/class-backend.svg){width=100% height=75%}
+![Diagramme de classe du package `backend`](./uml/class-backend.svg)
 
 ##### La classe `DatabaseConnection`
 
@@ -206,7 +206,7 @@ Le package `frontend` représente toute la logique d'interface homme-machine.
 
 ![Diagramme du package `frontend`](./uml/package-frontend.svg)
 
-![Diagramme de classe du package `frontend`](./uml/class-frontend.svg){width=100% height=70%}
+![Diagramme de classe du package `frontend`](./uml/class-frontend.svg)
 
 ##### Le package `viewmodel`
 
@@ -240,8 +240,9 @@ La relation `Crafter` représente l'ensemble des utilisateurs enregistrés du je
 - La colonne `token` est unique. Elle permet de connecter l'utilisateur.
 - La colonne `auth_at` représente l'heure et la date de la dernière connexion
   de l'utilisateur. représente la date et l'heure de la dernière connexion de l'utilisateur. Un utilisateur ne peut pas se connecter avec un token si sa dernière connexion remonte à trop longtemps. Cette colonne ne doit pas être prise en compte si la colonne `token` est vide.
-- La colonne `nickname`  obligatoire et représente le pseudonyme de l'utilisateur. Il doit être unique.
-- La colonne `password` est obligatoire et représente le mot de passe haché de l'utilisateur.
+- La colonne `role` obligatoire. Elle doit valoir `"user"` ou `"admin"`. Elle détermine si le joueur est un simple utilisateur ou un administrateur.
+- La colonne `nickname` obligatoire et unique. Elle représente le pseudonyme de l'utilisateur.
+- La colonne `password` est obligatoire. Elle représente le mot de passe haché de l'utilisateur.
 
 #### La relation `Resource`
 
@@ -254,6 +255,7 @@ La relation `Resource` représente l'ensemble des ressources du jeu :
 Les colonnes :
 
 - La colonne `id` est unique et obligatoire. Elle permet d'identifier la ressource.
+- La colonne `type` est unique et obligatoire. Elle doit valoir `"basic"`, `"discovery"` ou `"custom"`. Elle représente le type de la ressource.
 - La colonne `name` est unique et obligatoire. Elle représente le nom de la ressource.
 - La colonne `emoji` est obligatoire. Elle représente l'émoji de la ressource.
 - La colonne `crafter_id` fait référence au premier joueur qui a réalisé cette ressource. Si cette colonne est `NULL`, cela signifie qu'il s'agit d'une ressource ou d'une combinaison de base.
@@ -266,6 +268,7 @@ Si une ressource n'apparaît pas dans la relation `Combinaison` en tant que ress
 
 - Les colonnes `ressource1_id` et `ressource2_id` sont obligatoires et forment la clé primaire de la relation. Elles permettent d'identifier une combinaison possible. Elles font référence à deux ressources (pouvant être identiques).
 - La colonne `result_id` est obligatoire. Elle fait référence à la ressource résultante de la combinaison des deux ressources `ressource1_id` et `ressource2_id`. 
+- La colonne `json` permet de stocker des informations supplémentaires.
 
 #### La relation `Advancement`
 

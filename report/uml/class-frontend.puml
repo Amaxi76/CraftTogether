@@ -4,16 +4,15 @@ package frontend {
     package viewmodel {
         abstract class ViewModel
         class Crafter {
-            + id: Number
             + nickname: String
             + inventory: Resource[]
         }
         class Resource {
-            + id: Number
+            + type: String
             + name: String
             + emoji: String
             + crafter: Crafter
-            + ingredients: Resource[2]
+            + recipes: Resource[][]
             + discoveredAt: Date
         }
         class Combinaison {
@@ -27,14 +26,14 @@ package frontend {
         ViewModel <|-- Combinaison
         ViewModel <|-- Crafter
 
-        Combinaison o--> Resource
-        Combinaison o--> Resource
-        Combinaison o--> Resource
-        Combinaison o--> Crafter
+        Combinaison "0..n" *--> "1" Resource
+        Combinaison "0..n" *--> "1" Resource
+        Combinaison "0..n" *--> "1" Resource
+        Combinaison "0..n" *--> "1" Crafter
 
-        Crafter o--> Resource
-        Resource o--> Resource
-        Resource *--> Crafter
+        Resource "0..n" *--> "1" Crafter
+        Resource "0..n" o--> "0..n" Resource
+        Crafter "0..n" o--> "0..n" Resource
     }
     package view {
         package page {

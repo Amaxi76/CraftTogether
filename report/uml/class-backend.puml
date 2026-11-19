@@ -7,6 +7,7 @@ package backend {
         }
         class Resource {
             + id: Number
+            + type: String
             + name: String
             + emoji: String
             + crafter: Crafter
@@ -27,11 +28,9 @@ package backend {
         }
         class Crafter {
             + id: Number
-            + token: String
-            + authAt: Date
+            + role: String
             + nickname: String
-            + password: String
-            + inventorie: Advancement[]
+            + inventory: Advancement[]
             + toJson(): String
         }
 
@@ -40,14 +39,14 @@ package backend {
         Model <|-- Resource
         Model <|-- Combinaison
 
-        Combinaison o--> Resource
-        Combinaison o--> Resource
-        Combinaison o--> Resource
-        Combinaison o--> Crafter
+        Combinaison "0..n" *--> "1" Resource
+        Combinaison "0..n" *--> "1" Resource
+        Combinaison "0..n" *--> "1" Resource
+        Combinaison "0..n" *--> "1" Crafter
 
-        Resource o--> Crafter
-        Advancement *--> Resource
-        Crafter *--> Advancement
+        Resource "0..n" *--> "1" Crafter
+        Advancement "0..n" *--> "1" Resource
+        Crafter "1" o--> "0..n" Advancement
     }
     package dao {
         abstract class Dao {
@@ -88,8 +87,8 @@ package backend {
     }
     package database {
         class DatabaseConnection {
-            - instance: DatabaseConnection
-            + {static} getInstance(): DatabaseConnection
+            + {static} init(): Promise<sqlite3.Database>
+            + {static} getInstance(): sqlite3.Database
         }
     }
 

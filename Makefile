@@ -22,4 +22,4 @@ clean:
 	rm -f $(PUML_DIR)/*.svg
 	rm -f $(REPORT_DIR)/*.pdf
 	rm -rf $(FRONTEND_DIR)/node_modules
-	rm -rf $(FRONTEND_DIR)/node_modules
+	rm -rf $(BACKEND_DIR)/node_modules
