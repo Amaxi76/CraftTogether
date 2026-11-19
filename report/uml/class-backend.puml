@@ -1,6 +1,6 @@
-@startuml class-api
+@startuml class-backend
 
-package api {
+package backend {
     package model {
         abstract class Model {
             {abstract} + toJson(): String

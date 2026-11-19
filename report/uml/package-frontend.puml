@@ -1,6 +1,6 @@
-@startuml package-ui
+@startuml package-frontend
 
-package ui {
+package frontend {
     package viewmodel
     package repository
     package view {

@@ -77,17 +77,17 @@ Supprimer une ressource implique de supprimer toutes les combinaisons qui dépen
 
 ![Premier visuel de notre plateau de jeu](./images/board.png)
 
-![Maquette fonctionelle - Page de connexion / inscription ](./images/maquette/login.png)
+![Maquette fonctionelle - Page de connexion / inscription ](./images/mockup/login.png)
 
-![Maquette fonctionelle - Page du plateau de jeu ](./images/maquette/board.png)
+![Maquette fonctionelle - Page du plateau de jeu ](./images/mockup/board.png)
 
-![Maquette fonctionelle - Page du profil ](./images/maquette/profil.png)
+![Maquette fonctionelle - Page du profil ](./images/mockup/profile.png)
 
 #### Inspiration et premier aperçu
 
 Nous avions préalablement sélectionné plusieurs images d’inspiration afin de définir le style visuel et l’ambiance que nous souhaitions donner à notre page. À partir de ces références, nous avons utilisé l'IA pour générer un premier aperçu du rendu envisagé. Ce visuel nous servira de base d’inspiration pour concevoir et réaliser notre propre page, tout en adaptant les éléments à nos besoins et à notre vision du projet.
 
-![Maquette (Généré par IA) - Page de connexion / inscription](./images/maquette/claude/login.png)
+![Maquette (Généré par IA) - Page de connexion / inscription](./images/mockup/claude/login.png)
 
 ### Spécifications opérationnelles
 
@@ -173,13 +173,13 @@ La gestion des erreurs n'est pas spécifiée dans les diagrammes pour éviter de
 
 ### Diagramme de package et de classes
 
-#### Package API
+#### Package `backend`
 
-Le package `api` représente toute la logique métier côté serveur.
+Le package `backend` représente toute la logique métier côté serveur.
 
-![Diagramme du package `api`](./uml/package-api.svg)
+![Diagramme du package `backend`](./uml/package-backend.svg)
 
-![Diagramme de classe du package `api`](./uml/class-api.svg){width=100% height=75%}
+![Diagramme de classe du package `backend`](./uml/class-backend.svg){width=100% height=75%}
 
 ##### La classe `DatabaseConnection`
 
@@ -200,13 +200,13 @@ Les classe du package `serivces` utilisent les `Dao` ainsi que les `Model` pour 
 - La classe `Authentification` permet de gérer la connexion avec identifiant, la connexion avec token, l'inscription et la mise à jour du profil
 - La classe `Crafting` permet de gérer l'établi et l'inventaire des joueurs.
 
-#### Package UI
+#### Package `frontend`
 
-Le package `ui` représente toute la logique d'interface homme-machine.
+Le package `frontend` représente toute la logique d'interface homme-machine.
 
-![Diagramme du package `ui`](./uml/package-ui.svg)
+![Diagramme du package `frontend`](./uml/package-frontend.svg)
 
-![Diagramme de classe du package `ui`](./uml/class-ui.svg){width=100% height=70%}
+![Diagramme de classe du package `frontend`](./uml/class-frontend.svg){width=100% height=70%}
 
 ##### Le package `viewmodel`
 

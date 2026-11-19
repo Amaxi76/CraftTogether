@@ -1,0 +1,5 @@
+# Plant UML
+uml/*.svg
+
+# Pandoc
+*.pdf

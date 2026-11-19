@@ -1,6 +1,6 @@
-@startuml class-ui
+@startuml class-frontend
 
-package ui {
+package frontend {
     package viewmodel {
         abstract class ViewModel
         class Crafter {

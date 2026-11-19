@@ -1,6 +1,6 @@
-@startuml package-api
+@startuml package-backend
 
-package api {
+package backend {
     package model
     package dao
     package service

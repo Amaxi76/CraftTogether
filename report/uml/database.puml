@@ -33,11 +33,11 @@ entity Resource {
   # crafter_id: INTEGER
 }
 
-Resource }o--|| Crafter
-Advancement }o--|| Crafter
-Advancement }o--|| Resource
-Combinaison }o--|| Resource
-Combinaison }o--|| Resource
-Combinaison }o--|| Resource
+Resource "0..n" -- "1" Crafter
+Advancement "0..n" -- "1" Crafter
+Advancement "0..n" -- "1" Resource
+Combinaison "0..n" -- "1" Resource
+Combinaison "0..n" -- "1" Resource
+Combinaison "0..n" -- "1" Resource
 
 @enduml
