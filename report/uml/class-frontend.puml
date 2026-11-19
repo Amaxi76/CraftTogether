@@ -6,7 +6,7 @@ package frontend {
         class Crafter {
             + id: Number
             + nickname: String
-            + inventary: Resource[]
+            + inventory: Resource[]
         }
         class Resource {
             + id: Number
@@ -40,16 +40,16 @@ package frontend {
         package page {
             abstract class Page <<vue>>
             class LoginPage <<vue>>
-            class WorkbenchPage <<vue>>
+            class GamePage <<vue>>
             class ProfilePage <<vue>>
 
             Page <|-- LoginPage
-            Page <|-- WorkbenchPage
+            Page <|-- GamePage
             Page <|-- ProfilePage
         }
         package component {
-            class NicknameField <<vue>>
-            class PasswordField <<vue>>
+            class Workbench <<vue>>
+            class Inventory <<vue>>
         }
     }
     package repository {
