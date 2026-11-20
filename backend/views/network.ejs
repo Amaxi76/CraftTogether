@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Graphe des combinaisons</title>
+
+    <%- include('./payload') %>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        font-family: sans-serif;
+        background: #111;
+      }
+      #graph {
+        width: 100%;
+        height: 100%;
+      }
+      #ui {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 5;
+        display: flex;
+        gap: 8px;
+      }
+      input,
+      button {
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 0;
+      }
+      #info {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        color: #aaa;
+        font-size: 13px;
+        z-index: 5;
+      }
+      #loading {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        z-index: 10;
+        background: #111;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading">Calcul de la disposition…</div>
+    <div id="ui">
+      <input id="search" list="names" placeholder="Rechercher un élément" />
+      <datalist id="names"></datalist>
+      <button id="physics">Physique : off</button>
+    </div>
+    <div id="info"></div>
+    <div id="graph"></div>
+    <script>
+      document.getElementById("info").textContent = [
+        `${window.payload.nodes.length} éléments`,
+        `${window.payload.edges.length} liens`,
+        `début de flèche → pointe = résultat`,
+      ].join(" · ");
+
+      const nodes = new vis.DataSet(window.payload.nodes);
+      const edges = new vis.DataSet(window.payload.edges);
+      const network = new vis.Network(
+        document.getElementById("graph"),
+        { nodes, edges },
+        {
+          nodes: {
+            shape: "dot",
+            scaling: { min: 4, max: 30 },
+            font: { color: "#ddd", size: 12 },
+          },
+          edges: {
+            arrows: {
+              from: { enabled: true, type: "circle", scaleFactor: 0.25 },
+              to: { enabled: true, type: "arrow", scaleFactor: 0.5 },
+            },
+            smooth: false,
+            color: { color: "#555", highlight: "#ffd166" },
+            selfReferenceSize: 12,
+          },
+          physics: {
+            solver: "forceAtlas2Based",
+            forceAtlas2Based: { gravitationalConstant: -40, springLength: 80 },
+            stabilization: { iterations: 250, updateInterval: 50 },
+          },
+          interaction: { tooltipDelay: 100 },
+        },
+      );
+
+      const loading = document.getElementById("loading");
+      let physicsOn = false;
+
+      network.once("stabilizationIterationsDone", () => {
+        network.setOptions({ physics: false });
+        loading.remove();
+      });
+
+      document.getElementById("physics").onclick = (e) => {
+        physicsOn = !physicsOn;
+        network.setOptions({ physics: physicsOn });
+        e.target.textContent = "Physique : " + (physicsOn ? "on" : "off");
+      };
+
+      const infoBox = document.getElementById("info");
+      const baseInfo = infoBox.textContent;
+
+      network.on("selectNode", (p) => {
+        infoBox.textContent = nodes.get(p.nodes[0]).stats;
+      });
+      network.on("deselectNode", () => {
+        infoBox.textContent = baseInfo;
+      });
+
+      const datalist = document.getElementById("names");
+      nodes.forEach((n) =>
+        datalist.appendChild(
+          Object.assign(document.createElement("option"), { value: n.label }),
+        ),
+      );
+
+      document.getElementById("search").addEventListener("change", (e) => {
+        const n = nodes.get({
+          filter: (n) => n.label.toLowerCase() === e.target.value.toLowerCase(),
+        })[0];
+        if (!n) return;
+        network.selectNodes([n.id]);
+        network.focus(n.id, { scale: 1.2, animation: true });
+      });
+    </script>
+  </body>
+</html>
