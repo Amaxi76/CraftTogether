@@ -1,6 +1,14 @@
 import Model from "./Model.js"
 
 export default class Crafter extends Model {
+
+    /**
+     * @param {object} data
+     * @param {number} data.id
+     * @param {"user" | "admin"} data.role
+     * @param {string} data.nickname
+     * @param {string} [data.password]
+     */
     constructor({ id, role, nickname, password }) {
         super({ id })
         this.role = role
@@ -8,10 +16,10 @@ export default class Crafter extends Model {
         this.password = password
     }
 
-    equals(crafter) {
-        return super.equals(crafter)
-            && this.role === crafter.role
-            && this.nickname === crafter.nickname
+    equals(other) {
+        return super.equals(other)
+            && this.role === other.role
+            && this.nickname === other.nickname
     }
 
     clone() {

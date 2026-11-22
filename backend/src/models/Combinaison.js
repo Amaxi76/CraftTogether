@@ -1,7 +1,19 @@
+import Crafter from "./Crafter.js"
 import Model from "./Model.js"
+import Resource from "./Resource.js"
 
 export default class Combinaison extends Model {
     
+    /**
+     * 
+     * @param {object} data 
+     * @param {number} data.id 
+     * @param {Resource} data.resource1
+     * @param {Resource} data.resource2
+     * @param {Resource} data.result
+     * @param {Crafter | null} [data.crafter]
+     * @param {object | null} [data.json]
+     */
     constructor({ id, resource1, resource2, result, crafter = null, json = null }) {
         super({ id })
         this.resource1 = resource1
@@ -11,11 +23,11 @@ export default class Combinaison extends Model {
         this.json = json
     }
 
-    equals(combinaison) {
-        return super.equals(combinaison)
-            && this.resource1.equals(combinaison.resource1)
-            && this.resource2.equals(combinaison.resource2)
-            && this.result.equals(combinaison.result)
+    equals(other) {
+        return super.equals(other)
+            && this.resource1.equals(other.resource1)
+            && this.resource2.equals(other.resource2)
+            && this.result.equals(other.result)
     }
 
     clone() {

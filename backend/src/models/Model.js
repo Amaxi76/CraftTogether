@@ -1,4 +1,9 @@
 export default class Model {
+    
+    /**
+     * @param {object} data
+     * @param {number} data.id
+     */
     constructor({ id }) {
         if (new.target === Model) {
             throw new Error("Model is an abstract class")
@@ -10,10 +15,13 @@ export default class Model {
         return JSON.stringify(this)
     }
 
-    equals(model) {
-        return this.id === model.id
+    equals(other) {
+        return other !== undefined && this.id === other.id
     }
 
+    /**
+     * @returns {Model}
+     */
     clone() {
         throw new Error("Model.clone is an abstract method")
     }

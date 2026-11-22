@@ -1,6 +1,16 @@
+import Crafter from "./Crafter.js"
 import Model from "./Model.js"
 
 export default class Resource extends Model {
+
+    /**
+     * @param {object} data
+     * @param {number} data.id
+     * @param {string} data.type
+     * @param {string} data.name
+     * @param {string} data.emoji
+     * @param {Crafter} data.crafter
+     */
     constructor({ id, type, name, emoji, crafter = null }) {
         super({ id })
         this.type = type
@@ -9,11 +19,11 @@ export default class Resource extends Model {
         this.crafter = crafter
     }
 
-    equals(resource) {
-        return super.equals(resource)
-            && this.type === resource.type
-            && this.name === resource.name
-            && this.emoji === resource.emoji
+    equals(other) {
+        return super.equals(other)
+            && this.type === other.type
+            && this.name === other.name
+            && this.emoji === other.emoji
     }
 
     clone() {
