@@ -1,13 +1,16 @@
+// @ts-check
 import Dao from "./Dao.js"
 import Resource from "../models/Resource.js"
 import Crafter from "../models/Crafter.js"
 
+/**
+ * @extends {Dao<Resource>}
+ */
 export default class ResourceDao extends Dao {
 
-    constructor(connection) {
-        super(connection)
-    }
-
+    /**
+     * @returns {Promise<number>}
+     */
     async count() {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -18,20 +21,10 @@ export default class ResourceDao extends Dao {
         })
     }
 
-    async exists(model) {
-        return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
-                SELECT COUNT(*) AS count
-                FROM resource
-                WHERE id = ?
-            `)
-            statement.get(
-                [model.id],
-                (err, { count }) => err ? reject(err) : resolve(count >= 1)
-            )
-        })
-    }
-
+    /**
+     * @param {number} id
+     * @returns {Promise<Resource | null>}
+     */
     async findById(id) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -51,23 +44,26 @@ export default class ResourceDao extends Dao {
                     return reject(err)
                 }
                 if (data) {
-                    return resolve(new Resource(
-                        data.resource_id,
-                        data.resource_type,
-                        data.resource_name,
-                        data.resource_emoji,
-                        data.crafter_id === null ? null : new Crafter(
-                            data.crafter_id, 
-                            data.crafter_role, 
-                            data.crafter_nickname
-                        )
-                    ))
+                    return resolve(new Resource({
+                        id: data.resource_id,
+                        type: data.resource_type,
+                        name: data.resource_name,
+                        emoji: data.resource_emoji,
+                        crafter: data.crafter_id === null ? null : new Crafter({
+                            id: data.crafter_id, 
+                            role: data.crafter_role, 
+                            nickname: data.crafter_nickname
+                        })
+                    }))
                 }
                 return resolve(null)
             })
         })
     }
 
+    /**
+     * @returns {Promise<Resource[]>}
+     */
     async findAll() {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -86,22 +82,26 @@ export default class ResourceDao extends Dao {
                     return reject(err)
                 }
                 resolve(data.map((data) => {
-                    return new Resource(
-                        data.resource_id, 
-                        data.resource_type, 
-                        data.resource_name, 
-                        data.resource_emoji,
-                        data.crafter_id === null ? null : new Crafter(
-                            data.crafter_id,
-                            data.crafter_role,
-                            data.crafter_nickname,
-                        ),
-                    )
+                    return new Resource({
+                        id: data.resource_id,
+                        type: data.resource_type,
+                        name: data.resource_name,
+                        emoji: data.resource_emoji,
+                        crafter: data.crafter_id === null ? null : new Crafter({
+                            id: data.crafter_id, 
+                            role: data.crafter_role, 
+                            nickname: data.crafter_nickname
+                        })
+                    })
                 }))
             })
         })
     }
 
+    /**
+     * @param {Resource} resource
+     * @returns {Promise<Resource | null>}
+     */
     async insert(resource) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -117,6 +117,10 @@ export default class ResourceDao extends Dao {
         }).then(({ id }) => this.findById(id))
     }
 
+    /**
+     * @param {Resource} resource
+     * @returns {Promise<Resource | null>}
+     */
     async update(resource) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -130,12 +134,19 @@ export default class ResourceDao extends Dao {
                 resource.emoji,
                 resource.crafter?.id,
                 resource.id
-            ], (err) => err ? reject(err) : resolve())
+            ], (err) => err ? reject(err) : resolve(null))
         }).then(() => this.find(resource))
     }
 
-    async delete(resource) {
-        return this.find(resource).then((resource) => {
+    /**
+     * @param {number} id
+     * @returns {Promise<Resource | null>}
+     */
+    async deleteById(id) {
+        return this.findById(id).then((resource) => {
+            if (resource === null) {
+                return Promise.resolve(null)
+            }
             return new Promise((resolve, reject) => {
                 const statement = this.connection.prepare(`
                     DELETE FROM resource

@@ -1,12 +1,23 @@
+// @ts-check
 import Dao from "./Dao.js"
 import Crafter from "../models/Crafter.js"
+import { Database } from "sqlite3"
 
+/**
+ * @extends {Dao<Crafter>}
+ */
 export default class CrafterDao extends Dao {
 
+    /**
+     * @param {Database} connection
+     */
     constructor(connection) {
         super(connection)
     }
 
+    /**
+     * @returns {Promise<number}
+     */
     async count() {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -17,20 +28,10 @@ export default class CrafterDao extends Dao {
         })
     }
 
-    async exists(model) {
-        return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
-                SELECT COUNT(*) AS count
-                FROM crafter
-                WHERE id = ?
-            `)
-            statement.get(
-                [model.id],
-                (err, { count }) => err ? reject(err) : resolve(count >= 1)
-            )
-        })
-    }
-
+    /**
+     * @param {number} id 
+     * @returns {Promise<Crafter| null>}
+     */
     async findById(id) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -44,13 +45,16 @@ export default class CrafterDao extends Dao {
                 }
                 if (data) {
                     const { id, role, nickname } = data
-                    return resolve(new Crafter(id, role, nickname))
+                    return resolve(new Crafter({ id, role, nickname }))
                 }
                 return resolve(null)
             })
         })
     }
 
+    /**
+     * @returns {Promise<Crafter[]>}
+     */
     async findAll() {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -61,11 +65,15 @@ export default class CrafterDao extends Dao {
                 if (err) {
                     return reject(err)
                 }
-                resolve(data.map(({ id, role, nickname }) => new Crafter(id, role, nickname)))
+                resolve(data.map((data) => new Crafter(data)))
             })
         })
     }
 
+    /**
+     * @param {Crafter} crafter
+     * @returns {Promise<Crafter | null>}
+     */
     async insert(crafter) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -81,6 +89,10 @@ export default class CrafterDao extends Dao {
         }).then(({ id }) => this.findById(id))
     }
 
+    /**
+     * @param {Crafter} crafter
+     * @returns {Promise<Crafter | null>}
+     */
     async update(crafter) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -90,13 +102,20 @@ export default class CrafterDao extends Dao {
             `)
             statement.run(
                 [crafter.role, crafter.nickname,crafter.id],
-                (err) => err ? reject(err) : resolve()
+                (err) => err ? reject(err) : resolve(null)
             )
         }).then(() => this.find(crafter))
     }
 
+    /**
+     * @param {Crafter} crafter
+     * @returns {Promise<Crafter | null>}
+     */
     async delete(crafter) {
         return this.find(crafter).then((crafter) => {
+            if (crafter === null) {
+                return Promise.resolve(null)
+            }
             return new Promise((resolve, reject) => {
                 const statement = this.connection.prepare(`
                     DELETE FROM crafter

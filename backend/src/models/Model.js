@@ -1,23 +1,35 @@
+// @ts-check
 export default class Model {
-    constructor(id) {
+    
+    /**
+     * @param {object} data
+     * @param {number} data.id
+     */
+    constructor({ id }) {
         if (new.target === Model) {
             throw new Error("Model is an abstract class")
         }
         this.id = id
     }
 
+    /**
+     * @returns {string}
+     */
     toJson() {
-        return JSON.stringify(this.toObject())
+        return JSON.stringify(this)
     }
 
-    toObject() {
-        return { id: this.id }
+    /**
+     * @param {any} other
+     * @returns {boolean}
+     */
+    equals(other) {
+        return other !== undefined && this.id === other.id
     }
 
-    equals(model) {
-        return this.id === model.id
-    }
-
+    /**
+     * @returns {Model}
+     */
     clone() {
         throw new Error("Model.clone is an abstract method")
     }

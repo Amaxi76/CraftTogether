@@ -1,34 +1,43 @@
+// @ts-check
+import Crafter from "./Crafter.js"
 import Model from "./Model.js"
+import Resource from "./Resource.js"
 
 export default class Advancement extends Model {
-    constructor(id, crafter, resource, discoveredAt) {
-        super(id)
+
+    /**
+     * @param {object} data
+     * @param {number} data.id
+     * @param {Crafter} data.crafter
+     * @param {Resource} data.resource
+     * @param {Date} data.discoveredAt
+     */
+    constructor({ id, crafter, resource, discoveredAt }) {
+        super({ id })
         this.crafter = crafter
         this.resource = resource
         this.discoveredAt = discoveredAt
     }
 
-    toObject() {
-        return {
-            ...super.toObject(),
-            crafter: this.crafter,
-            resource: this.resource,
-            discoveredAt: this.discoveredAt,
-        }
+    /**
+     * @param {any} other
+     * @returns {boolean}
+     */
+    equals(other) {
+        return super.equals(other)
+            && this.crafter.equals(other.crafter)
+            && this.resource.equals(other.resource)
     }
 
-    equals(advancement) {
-        return super.equals(advancement)
-            && this.crafter.equals(advancement.crafter)
-            && this.resource.equals(advancement.resource)
-    }
-
+    /**
+     * @returns {Advancement}
+     */
     clone() {
-        return new Advancement(
-            this.id,
-            this.crafter.clone(),
-            this.resource.clone(),
-            this.discoveredAt,
-        )
+        return new Advancement({
+            id: this.id,
+            crafter: this.crafter.clone(),
+            resource: this.resource.clone(),
+            discoveredAt: this.discoveredAt,
+        })
     }
 }

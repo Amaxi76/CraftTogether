@@ -1,38 +1,46 @@
+// @ts-check
+import Crafter from "./Crafter.js"
 import Model from "./Model.js"
 
 export default class Resource extends Model {
-    constructor(id, type, name, emoji, crafter = null) {
-        super(id)
+
+    /**
+     * @param {object} data
+     * @param {number} data.id
+     * @param {string} data.type
+     * @param {string} data.name
+     * @param {string} data.emoji
+     * @param {Crafter | null} data.crafter
+     */
+    constructor({ id, type, name, emoji, crafter = null }) {
+        super({ id })
         this.type = type
         this.name = name
         this.emoji = emoji
         this.crafter = crafter
     }
 
-    toObject() {
-        return {
-            ...super.toObject(),
+    /**
+     * @param {any} other 
+     * @returns {boolean}
+     */
+    equals(other) {
+        return super.equals(other)
+            && this.type === other.type
+            && this.name === other.name
+            && this.emoji === other.emoji
+    }
+
+    /**
+     * @returns {Resource}
+     */
+    clone() {
+        return new Resource({
+            id: this.id,
             type: this.type,
             name: this.name,
             emoji: this.emoji,
-            crafter: this.crafter,
-        }
-    }
-
-    equals(resource) {
-        return super.equals(resource)
-            && this.type === resource.type
-            && this.name === resource.name
-            && this.emoji === resource.emoji
-    }
-
-    clone() {
-        return new Resource(
-            this.id,
-            this.type,
-            this.name,
-            this.emoji,
-            this.crafter?.clone() || null
-        )
+            crafter: this.crafter?.clone() || null
+        })
     }
 }

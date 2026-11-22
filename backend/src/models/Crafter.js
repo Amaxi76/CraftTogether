@@ -1,33 +1,41 @@
+// @ts-check
 import Model from "./Model.js"
 
 export default class Crafter extends Model {
-    constructor(id, role, nickname, password) {
-        super(id)
+
+    /**
+     * @param {object} data
+     * @param {number} data.id
+     * @param {"user" | "admin"} data.role
+     * @param {string} data.nickname
+     * @param {string} [data.password]
+     */
+    constructor({ id, role, nickname, password }) {
+        super({ id })
         this.role = role
         this.nickname = nickname
         this.password = password
     }
 
-    toObject() {
-        return {
-            ...super.toObject(),
-            role: this.role,
-            nickname: this.nickname,
-        }
+    /**
+     * @param {any} other
+     * @returns {boolean}
+     */
+    equals(other) {
+        return super.equals(other)
+            && this.role === other.role
+            && this.nickname === other.nickname
     }
 
-    equals(crafter) {
-        return super.equals(crafter)
-            && this.role === crafter.role
-            && this.nickname === crafter.nickname
-    }
-
+    /**
+     * @returns {Crafter}
+     */
     clone() {
-        return new Crafter(
-            this.id,
-            this.role,
-            this.nickname,
-            this.password,
-        )
+        return new Crafter({
+            id: this.id, 
+            role: this.role, 
+            nickname: this.nickname,
+            password: this.password,
+        })
     }
 }
