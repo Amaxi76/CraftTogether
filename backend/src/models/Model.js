@@ -1,5 +1,5 @@
 export default class Model {
-    constructor(id) {
+    constructor({ id }) {
         if (new.target === Model) {
             throw new Error("Model is an abstract class")
         }
@@ -7,11 +7,7 @@ export default class Model {
     }
 
     toJson() {
-        return JSON.stringify(this.toObject())
-    }
-
-    toObject() {
-        return { id: this.id }
+        return JSON.stringify(this)
     }
 
     equals(model) {

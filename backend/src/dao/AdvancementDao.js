@@ -56,17 +56,17 @@ export default class AdvancementDao extends Dao {
                 if (data) {
                     return resolve(new Advancement(
                         data.advancement_id,
-                        new Crafter(
-                            data.crafter_id, 
-                            data.crafter_role, 
-                            data.crafter_nickname
-                        ),
-                        new Resource(
-                            data.resource_id,
-                            data.resource_type,
-                            data.resource_name,
-                            data.resource_emoji,
-                        ),
+                        new Crafter({
+                            id: data.crafter_id, 
+                            role: data.crafter_role, 
+                            nickname: data.crafter_nickname
+                        }),
+                        new Resource({
+                            id: data.resource_id,
+                            type: data.resource_type,
+                            name: data.resource_name,
+                            emoji: data.resource_emoji,
+                        }),
                         new Date(data.advancement_discovered_at),
                     ))
                 }
@@ -97,17 +97,17 @@ export default class AdvancementDao extends Dao {
                 resolve(data.map((data) => {
                     return new Advancement(
                         data.advancement_id,
-                        new Crafter(
-                            data.crafter_id, 
-                            data.crafter_role, 
-                            data.crafter_nickname
-                        ),
-                        new Resource(
-                            data.resource_id,
-                            data.resource_type,
-                            data.resource_name,
-                            data.resource_emoji,
-                        ),
+                        new Crafter({
+                            id: data.crafter_id, 
+                            role: data.crafter_role, 
+                            nickname: data.crafter_nickname
+                        }),
+                        new Resource({
+                            id: data.resource_id,
+                            type: data.resource_type,
+                            name: data.resource_name,
+                            emoji: data.resource_emoji,
+                        }),
                         new Date(data.advancement_discovered_at),
                     )
                 }))
@@ -138,21 +138,21 @@ export default class AdvancementDao extends Dao {
                 if (data.length === 0) {
                     return resolve(null)
                 }
-                const crafter = new Crafter(
-                    data.crafter_id,
-                    data.crafter_role, 
-                    data.crafter_nickname
-                )
+                const crafter = new Crafter({
+                    id: data.crafter_id, 
+                    role: data.crafter_role, 
+                    nickname: data.crafter_nickname
+                })
                 resolve(data.map((data) => {
                     return new Advancement(
                         data.advancement_id,
                         crafter,
-                        new Resource(
-                            data.resource_id,
-                            data.resource_type,
-                            data.resource_name,
-                            data.resource_emoji,
-                        ),
+                        new Resource({
+                            id: data.resource_id,
+                            type: data.resource_type,
+                            name: data.resource_name,
+                            emoji: data.resource_emoji,
+                        }),
                         new Date(data.advancement_discovered_at),
                     )
                 }))

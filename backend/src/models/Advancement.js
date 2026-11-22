@@ -2,19 +2,10 @@ import Model from "./Model.js"
 
 export default class Advancement extends Model {
     constructor(id, crafter, resource, discoveredAt) {
-        super(id)
+        super({ id })
         this.crafter = crafter
         this.resource = resource
         this.discoveredAt = discoveredAt
-    }
-
-    toObject() {
-        return {
-            ...super.toObject(),
-            crafter: this.crafter,
-            resource: this.resource,
-            discoveredAt: this.discoveredAt,
-        }
     }
 
     equals(advancement) {

@@ -29,8 +29,8 @@ describe("AdvancementDao", () => {
     test("AdvancementDao.findById", async () => {
         const actual = await dao.findById(1)
         const expected = new Advancement(1,
-            new Crafter(2, "user", "morgan"),
-            new Resource(5, "discovery", "Tornade", "🌪️"),
+            new Crafter({ id: 2, role: "user", nickname: "morgan" }),
+            new Resource({ id: 5, type: "discovery", name: "Tornade", emoji: "🌪️" }),
         )
         assert.isTrue(actual.equals(expected))
         assert.isNull(await dao.findById(100))
@@ -39,20 +39,20 @@ describe("AdvancementDao", () => {
         assert.equal((await dao.findAll()).length, 15)
     })
     test("AdvancementDao.insert", async () => {
-        const actual = await dao.insert(new Advancement(undefined, new Crafter(2), new Resource(9)))
+        const actual = await dao.insert(new Advancement(undefined, new Crafter({ id: 2 }), new Resource({ id: 9 })))
         const expected = new Advancement(16,
-            new Crafter(2, "user", "morgan"),
-            new Resource(9, "discovery", "Lac", "🌊"),
+            new Crafter({ id: 2, role: "user", nickname: "morgan" }),
+            new Resource({ id: 9, type: "discovery", name: "Lac", emoji: "🌊" }),
         )
 
         assert.isTrue(actual.equals(expected))
         assert.isTrue(await dao.exists(actual))
     })
     test("AdvancementDao.update", async () => {
-        const actual = await dao.update(new Advancement(16, new Crafter(2), new Resource(10)))
+        const actual = await dao.update(new Advancement(16, new Crafter({ id: 2 }), new Resource({ id: 10 })))
         const expected = new Advancement(16,
-            new Crafter(2, "user", "morgan"),
-            new Resource(10, "discovery", "Vapeur", "💨"),
+            new Crafter({ id: 2, role: "user", nickname: "morgan" }),
+            new Resource({ id: 10, type: "discovery", name: "Vapeur", emoji: "💨" }),
         )
 
         assert.isTrue(actual.equals(expected))
@@ -60,8 +60,8 @@ describe("AdvancementDao", () => {
     test("AdvancementDao.delete", async () => {
         const actual = await dao.delete(new Advancement(16))
         const expected = new Advancement(16,
-            new Crafter(2, "user", "morgan"),
-            new Resource(10, "discovery", "Vapeur", "💨"),
+            new Crafter({ id: 2, role: "user", nickname: "morgan"}),
+            new Resource({ id: 10, type: "discovery", name: "Vapeur", emoji: "💨" }),
         )
 
         assert.isTrue(actual.equals(expected))

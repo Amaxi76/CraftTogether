@@ -65,25 +65,23 @@ export default class CombinaisonDao extends Dao {
                     const resources = {}
 
                     for (const key of ["resource1", "resource2", "result"]) {
-                        resources[key] = new Resource(
-                            data[`${key}_id`],
-                            data[`${key}_type`],
-                            data[`${key}_name`],
-                            data[`${key}_emoji`],
-                        )
+                        resources[key] = new Resource({
+                            id: data[`${key}_id`],
+                            type: data[`${key}_type`],
+                            name: data[`${key}_name`],
+                            emoji: data[`${key}_emoji`],
+                        })
                     }
-                    return resolve(new Combinaison(
-                        data.combinaison_id,
-                        resources.resource1,
-                        resources.resource2,
-                        resources.result,
-                        data.crafter_id === null ? null : new Crafter(
-                            data.crafter_id, 
-                            data.crafter_role, 
-                            data.crafter_nickname
-                        ),
-                        data.json ? JSON.parse(data.json) : null,
-                    ))
+                    return resolve(new Combinaison({
+                        id: data.combinaison_id,
+                        ...resources,
+                        crafter: data.crafter_id === null ? null : new Crafter({
+                            id: data.crafter_id, 
+                            role: data.crafter_role, 
+                            nickname: data.crafter_nickname
+                        }),
+                        json: data.json ? JSON.parse(data.json) : null,
+                    }))
                 }
                 return resolve(null)
             })
@@ -121,25 +119,23 @@ export default class CombinaisonDao extends Dao {
                     const resources = {}
 
                     for (const key of ["resource1", "resource2", "result"]) {
-                        resources[key] = new Resource(
-                            data[`${key}_id`],
-                            data[`${key}_type`],
-                            data[`${key}_name`],
-                            data[`${key}_emoji`],
-                        )
+                        resources[key] = new Resource({
+                            id: data[`${key}_id`],
+                            type: data[`${key}_type`],
+                            name: data[`${key}_name`],
+                            emoji: data[`${key}_emoji`],
+                        })
                     }
-                    return new Combinaison(
-                        data.combinaison_id,
-                        resources.resource1,
-                        resources.resource2,
-                        resources.result,
-                        data.crafter_id === null ? null : new Crafter(
-                            data.crafter_id, 
-                            data.crafter_role, 
-                            data.crafter_nickname
-                        ),
-                        data.json ? JSON.parse(data.json) : null,
-                    )
+                    return new Combinaison({
+                        id: data.combinaison_id,
+                        ...resources,
+                        crafter: data.crafter_id === null ? null : new Crafter({
+                            id: data.crafter_id, 
+                            role: data.crafter_role, 
+                            nickname: data.crafter_nickname
+                        }),
+                        json: data.json ? JSON.parse(data.json) : null,
+                    })
                 }))
             })
         })

@@ -21,11 +21,11 @@ describe("ResourceDao", () => {
         assert.equal(await dao.count(), 14)
     })
     test("ResourceDao.exists", async () => {
-        assert.isTrue(await dao.exists(new Resource(1, "basic", "Air", "🌬️")))
-        assert.isFalse(await dao.exists(new Resource(100, "custom", "Robot", "🤖")))
+        assert.isTrue(await dao.exists(new Resource({ id: 1, type: "basic", name: "Air", emoji: "🌬️" })))
+        assert.isFalse(await dao.exists(new Resource({ id: 100, type: "custom", name: "Robot", emoji: "🤖" })))
     })
     test("ResourceDao.findById", async () => {
-        const expected = new Resource(1, "basic", "Air", "🌬️")
+        const expected = new Resource({ id: 1, type: "basic", name: "Air", emoji: "🌬️" })
         const actual = await dao.findById(1)
 
         assert.isTrue(actual.equals(expected))
@@ -35,24 +35,24 @@ describe("ResourceDao", () => {
         assert.equal((await dao.findAll()).length, 14)
     })
     test("ResourceDao.insert", async () => {
-        const actual = await dao.insert(new Resource(undefined, "custom", "Nuages", "⛅"))
-        const expected = new Resource(15, "custom", "Nuages", "⛅")
+        const actual = await dao.insert(new Resource({ type: "custom", name: "Nuages", emoji: "⛅" }))
+        const expected = new Resource({ id: 15, type: "custom", name: "Nuages", emoji: "⛅" })
 
         assert.isTrue(actual.equals(expected))
         assert.isTrue(await dao.exists(actual))
     })
     test("ResourceDao.update", async () => {
-        const actual = await dao.update(new Resource(15, "discovery", "Nuage", "☁️"))
-        const expected = new Resource(15, "discovery", "Nuage", "☁️")
+        const actual = await dao.update(new Resource({ id: 15, type: "discovery", name: "Nuage", emoji: "☁️" }))
+        const expected = new Resource({ id: 15, type: "discovery", name: "Nuage", emoji: "☁️" })
 
         assert.isTrue(actual.equals(expected))
     })
     test("ResourceDao.delete", async () => {
-        const actual = await dao.delete(new Resource(15))
-        const expected = new Resource(15, "discovery", "Nuage", "☁️")
+        const actual = await dao.delete(new Resource({ id: 15 }))
+        const expected = new Resource({ id: 15, type: "discovery", name: "Nuage", emoji: "☁️" })
 
         assert.isTrue(actual.equals(expected))
-        assert.isFalse(await dao.exists(new Resource(15)))
+        assert.isFalse(await dao.exists(new Resource({ id: 15 })))
     })
 })
 

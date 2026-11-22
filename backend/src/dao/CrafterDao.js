@@ -44,7 +44,7 @@ export default class CrafterDao extends Dao {
                 }
                 if (data) {
                     const { id, role, nickname } = data
-                    return resolve(new Crafter(id, role, nickname))
+                    return resolve(new Crafter({ id, role, nickname }))
                 }
                 return resolve(null)
             })
@@ -61,7 +61,7 @@ export default class CrafterDao extends Dao {
                 if (err) {
                     return reject(err)
                 }
-                resolve(data.map(({ id, role, nickname }) => new Crafter(id, role, nickname)))
+                resolve(data.map((data) => new Crafter(data)))
             })
         })
     }

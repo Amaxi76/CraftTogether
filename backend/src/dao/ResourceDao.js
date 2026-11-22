@@ -51,17 +51,17 @@ export default class ResourceDao extends Dao {
                     return reject(err)
                 }
                 if (data) {
-                    return resolve(new Resource(
-                        data.resource_id,
-                        data.resource_type,
-                        data.resource_name,
-                        data.resource_emoji,
-                        data.crafter_id === null ? null : new Crafter(
-                            data.crafter_id, 
-                            data.crafter_role, 
-                            data.crafter_nickname
-                        )
-                    ))
+                    return resolve(new Resource({
+                        id: data.resource_id,
+                        type: data.resource_type,
+                        name: data.resource_name,
+                        emoji: data.resource_emoji,
+                        crafter: data.crafter_id === null ? null : new Crafter({
+                            id: data.crafter_id, 
+                            role: data.crafter_role, 
+                            nickname: data.crafter_nickname
+                        })
+                    }))
                 }
                 return resolve(null)
             })
@@ -86,17 +86,17 @@ export default class ResourceDao extends Dao {
                     return reject(err)
                 }
                 resolve(data.map((data) => {
-                    return new Resource(
-                        data.resource_id, 
-                        data.resource_type, 
-                        data.resource_name, 
-                        data.resource_emoji,
-                        data.crafter_id === null ? null : new Crafter(
-                            data.crafter_id,
-                            data.crafter_role,
-                            data.crafter_nickname,
-                        ),
-                    )
+                    return new Resource({
+                        id: data.resource_id,
+                        type: data.resource_type,
+                        name: data.resource_name,
+                        emoji: data.resource_emoji,
+                        crafter: data.crafter_id === null ? null : new Crafter({
+                            id: data.crafter_id, 
+                            role: data.crafter_role, 
+                            nickname: data.crafter_nickname
+                        })
+                    })
                 }))
             })
         })
