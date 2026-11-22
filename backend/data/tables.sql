@@ -21,18 +21,21 @@ CREATE TABLE resource (
 );
 
 CREATE TABLE combinaison (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     resource1_id INTEGER NOT NULL REFERENCES resource (id) ON DELETE CASCADE,
     resource2_id INTEGER NOT NULL REFERENCES resource (id) ON DELETE CASCADE,
     result_id INTEGER NOT NULL REFERENCES resource (id) ON DELETE CASCADE,
     crafter_id INTEGER REFERENCES crafter (id) ON DELETE CASCADE,
     json TEXT,
 
-    PRIMARY KEY (resource1_id, resource2_id)
+    UNIQUE (resource1_id, resource2_id)
 );
 
 CREATE TABLE advancement (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     crafter_id INTEGER NOT NULL REFERENCES crafter (id) ON DELETE CASCADE,
     resource_id INTEGER NOT NULL REFERENCES resource (id) ON DELETE CASCADE,
-    discovered_at DATETIME NOT NULL
+    discovered_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    UNIQUE (crafter_id, resource_id)
 );
