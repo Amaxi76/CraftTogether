@@ -1,3 +1,4 @@
+// @ts-check
 import Model from "./Model.js"
 
 export default class Crafter extends Model {
@@ -16,12 +17,19 @@ export default class Crafter extends Model {
         this.password = password
     }
 
+    /**
+     * @param {any} other
+     * @returns {boolean}
+     */
     equals(other) {
         return super.equals(other)
             && this.role === other.role
             && this.nickname === other.nickname
     }
 
+    /**
+     * @returns {Crafter}
+     */
     clone() {
         return new Crafter({
             id: this.id, 

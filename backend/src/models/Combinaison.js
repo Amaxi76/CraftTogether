@@ -1,3 +1,4 @@
+// @ts-check
 import Crafter from "./Crafter.js"
 import Model from "./Model.js"
 import Resource from "./Resource.js"
@@ -23,6 +24,10 @@ export default class Combinaison extends Model {
         this.json = json
     }
 
+    /**
+     * @param {any} other 
+     * @returns {boolean}
+     */
     equals(other) {
         return super.equals(other)
             && this.resource1.equals(other.resource1)
@@ -30,14 +35,17 @@ export default class Combinaison extends Model {
             && this.result.equals(other.result)
     }
 
+    /**
+     * @returns {Combinaison}
+     */
     clone() {
         return new Combinaison({
             id: this.id,
             resource1: this.resource1.clone(),
             resource2: this.resource2.clone(),
             result: this.result.clone(),
-            crafter: this.crafter.clone(),
-            json: this.json?.clone(),
+            crafter: this.crafter?.clone(),
+            json: this.json ? structuredClone(this.json) : null,
         })
     }
 }

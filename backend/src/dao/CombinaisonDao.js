@@ -1,14 +1,17 @@
+// @ts-check
 import Dao from "./Dao.js"
 import Combinaison from "../models/Combinaison.js"
 import Crafter from "../models/Crafter.js"
 import Resource from "../models/Resource.js"
 
+/**
+ * @extends {Dao<Combinaison>}
+ */
 export default class CombinaisonDao extends Dao {
 
-    constructor(connection) {
-        super(connection)
-    }
-
+    /**
+     * @returns {Promise<number>}
+     */
     async count() {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -19,20 +22,10 @@ export default class CombinaisonDao extends Dao {
         })
     }
 
-    async exists(model) {
-        return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
-                SELECT COUNT(*) AS count
-                FROM combinaison
-                WHERE id = ?
-            `)
-            statement.get(
-                [model.id],
-                (err, { count }) => err ? reject(err) : resolve(count >= 1)
-            )
-        })
-    }
-
+    /**
+     * @param {number} id
+     * @returns {Promise<Combinaison | null>}
+     */
     async findById(id) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -65,6 +58,7 @@ export default class CombinaisonDao extends Dao {
                     const resources = {}
 
                     for (const key of ["resource1", "resource2", "result"]) {
+                        // @ts-ignore
                         resources[key] = new Resource({
                             id: data[`${key}_id`],
                             type: data[`${key}_type`],
@@ -72,6 +66,7 @@ export default class CombinaisonDao extends Dao {
                             emoji: data[`${key}_emoji`],
                         })
                     }
+                    // @ts-ignore
                     return resolve(new Combinaison({
                         id: data.combinaison_id,
                         ...resources,
@@ -88,6 +83,9 @@ export default class CombinaisonDao extends Dao {
         })
     }
 
+    /**
+     * @returns {Promise<Combinaison[]>}
+     */
     async findAll() {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -119,6 +117,7 @@ export default class CombinaisonDao extends Dao {
                     const resources = {}
 
                     for (const key of ["resource1", "resource2", "result"]) {
+                        // @ts-ignore
                         resources[key] = new Resource({
                             id: data[`${key}_id`],
                             type: data[`${key}_type`],
@@ -126,6 +125,7 @@ export default class CombinaisonDao extends Dao {
                             emoji: data[`${key}_emoji`],
                         })
                     }
+                    // @ts-ignore
                     return new Combinaison({
                         id: data.combinaison_id,
                         ...resources,
@@ -141,6 +141,10 @@ export default class CombinaisonDao extends Dao {
         })
     }
 
+    /**
+     * @param {Combinaison} combinaison
+     * @returns {Promise<Combinaison | null>}
+     */
     async insert(combinaison) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -159,6 +163,10 @@ export default class CombinaisonDao extends Dao {
         }).then(({ id }) => this.findById(id))
     }
 
+    /**
+     * @param {Combinaison} combinaison
+     * @returns {Promise<Combinaison | null>}
+     */
     async update(combinaison) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -178,12 +186,19 @@ export default class CombinaisonDao extends Dao {
                 combinaison.crafter?.id,
                 combinaison.json,
                 combinaison.id,
-            ], (err) => err ? reject(err) : resolve())
+            ], (err) => err ? reject(err) : resolve(null))
         }).then(() => this.find(combinaison))
     }
 
-    async delete(combinaison) {
-        return this.find(combinaison).then((combinaison) => {
+    /**
+     * @param {number} id
+     * @returns {Promise<Combinaison | null>}
+     */
+    async deleteById(id) {
+        return this.findById(id).then((combinaison) => {
+            if (combinaison === null) {
+                return Promise.resolve(null)
+            }
             return new Promise((resolve, reject) => {
                 const statement = this.connection.prepare(`
                     DELETE FROM combinaison

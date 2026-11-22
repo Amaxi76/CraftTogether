@@ -1,3 +1,4 @@
+// @ts-check
 import Crafter from "./Crafter.js"
 import Model from "./Model.js"
 import Resource from "./Resource.js"
@@ -18,12 +19,19 @@ export default class Advancement extends Model {
         this.discoveredAt = discoveredAt
     }
 
+    /**
+     * @param {any} other
+     * @returns {boolean}
+     */
     equals(other) {
         return super.equals(other)
             && this.crafter.equals(other.crafter)
             && this.resource.equals(other.resource)
     }
 
+    /**
+     * @returns {Advancement}
+     */
     clone() {
         return new Advancement({
             id: this.id,

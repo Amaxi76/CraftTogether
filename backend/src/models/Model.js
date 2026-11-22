@@ -1,3 +1,4 @@
+// @ts-check
 export default class Model {
     
     /**
@@ -11,10 +12,17 @@ export default class Model {
         this.id = id
     }
 
+    /**
+     * @returns {string}
+     */
     toJson() {
         return JSON.stringify(this)
     }
 
+    /**
+     * @param {any} other
+     * @returns {boolean}
+     */
     equals(other) {
         return other !== undefined && this.id === other.id
     }

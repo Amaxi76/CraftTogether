@@ -1,14 +1,17 @@
+// @ts-check
 import Dao from "./Dao.js"
 import Advancement from "../models/Advancement.js"
 import Crafter from "../models/Crafter.js"
 import Resource from "../models/Resource.js"
 
+/**
+ * @extends {Dao<Advancement>}
+ */
 export default class AdvancementDao extends Dao {
 
-    constructor(connection) {
-        super(connection)
-    }
-
+    /**
+     * @returns {Promise<number>}
+     */
     async count() {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -19,20 +22,10 @@ export default class AdvancementDao extends Dao {
         })
     }
 
-    async exists(model) {
-        return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
-                SELECT COUNT(*) AS count
-                FROM advancement
-                WHERE id = ?
-            `)
-            statement.get(
-                [model.id],
-                (err, { count }) => err ? reject(err) : resolve(count >= 1)
-            )
-        })
-    }
-
+    /**
+     * @param {number} id 
+     * @returns {Promise<Advancement | null>}
+     */
     async findById(id) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -61,6 +54,7 @@ export default class AdvancementDao extends Dao {
                             role: data.crafter_role, 
                             nickname: data.crafter_nickname
                         }),
+                        // @ts-ignore
                         resource: new Resource({
                             id: data.resource_id,
                             type: data.resource_type,
@@ -75,6 +69,9 @@ export default class AdvancementDao extends Dao {
         })
     }
 
+    /**
+     * @returns {Promise<Advancement[]>}
+     */
     async findAll() {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -102,6 +99,7 @@ export default class AdvancementDao extends Dao {
                             role: data.crafter_role, 
                             nickname: data.crafter_nickname
                         }),
+                        // @ts-ignore
                         resource: new Resource({
                             id: data.resource_id,
                             type: data.resource_type,
@@ -115,6 +113,10 @@ export default class AdvancementDao extends Dao {
         })
     }
 
+    /**
+     * @param {number} id
+     * @returns {Promise<Advancement[]>}
+     */
     async findAllByCrafterId(id) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -136,7 +138,7 @@ export default class AdvancementDao extends Dao {
                     return reject(err)
                 }
                 if (data.length === 0) {
-                    return resolve(null)
+                    return resolve([])
                 }
                 resolve(data.map((data) => {
                     return new Advancement({
@@ -146,6 +148,7 @@ export default class AdvancementDao extends Dao {
                             role: data.crafter_role, 
                             nickname: data.crafter_nickname
                         }),
+                        // @ts-ignore
                         resource: new Resource({
                             id: data.resource_id,
                             type: data.resource_type,
@@ -159,6 +162,10 @@ export default class AdvancementDao extends Dao {
         })
     }
 
+    /**
+     * @param {Advancement} advancement
+     * @returns {Promise<Advancement | null>}
+     */
     async insert(advancement) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -174,6 +181,10 @@ export default class AdvancementDao extends Dao {
         }).then(({ id }) => this.findById(id))
     }
 
+    /**
+     * @param {Advancement} advancement
+     * @returns {Promise<Advancement | null>}
+     */
     async update(advancement) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
@@ -188,12 +199,19 @@ export default class AdvancementDao extends Dao {
                 advancement.crafter.id,
                 advancement.resource.id,
                 advancement.id,
-            ], (err) => err ? reject(err) : resolve())
+            ], (err) => err ? reject(err) : resolve(null))
         }).then(() => this.find(advancement))
     }
 
-    async delete(advancement) {
-        return this.find(advancement).then((advancement) => {
+    /**
+     * @param {number} id
+     * @returns {Promise<Advancement | null>}
+     */
+    async deleteById(id) {
+        return this.findById(id).then((advancement) => {
+            if (advancement === null) {
+                return Promise.resolve(null)
+            }
             return new Promise((resolve, reject) => {
                 const statement = this.connection.prepare(`
                     DELETE FROM advancement

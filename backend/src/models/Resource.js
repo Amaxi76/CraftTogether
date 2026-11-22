@@ -1,3 +1,4 @@
+// @ts-check
 import Crafter from "./Crafter.js"
 import Model from "./Model.js"
 
@@ -9,7 +10,7 @@ export default class Resource extends Model {
      * @param {string} data.type
      * @param {string} data.name
      * @param {string} data.emoji
-     * @param {Crafter} data.crafter
+     * @param {Crafter | null} data.crafter
      */
     constructor({ id, type, name, emoji, crafter = null }) {
         super({ id })
@@ -19,6 +20,10 @@ export default class Resource extends Model {
         this.crafter = crafter
     }
 
+    /**
+     * @param {any} other 
+     * @returns {boolean}
+     */
     equals(other) {
         return super.equals(other)
             && this.type === other.type
@@ -26,6 +31,9 @@ export default class Resource extends Model {
             && this.emoji === other.emoji
     }
 
+    /**
+     * @returns {Resource}
+     */
     clone() {
         return new Resource({
             id: this.id,
