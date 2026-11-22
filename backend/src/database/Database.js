@@ -2,39 +2,75 @@ import "dotenv/config"
 import sqlite3 from "sqlite3"
 import fs from "fs/promises"
 
-const PATHNAME = process.env.DB_PATHNAME
-const ADMIN_NICKNAME = process.env.DB_ADMIN_NICKNAME
-const ADMIN_PASSWORD = process.env.DB_ADMIN_PASSWORD
-const ENCODING = process.env.DB_ENCODING || "utf-8"
-
 export default class Database {
+
+    constructor({ name, adminNickname, adminPassword, encoding = "utf-8" }) {
+        this.name = name
+        this.pathname = `./data/${name}.db`
+        this.adminNickname = adminNickname
+        this.adminPassword = adminPassword
+        this.encoding = encoding
+        this.connection = null
+    }
     
-    static async init() {
-        if (!(await Database.exists())) {
-            await Database.exec(await fs.readFile("data/tables.sql", ENCODING))
-            await Database.exec(await fs.readFile("data/views.sql", ENCODING))
-            await Database.exec(`
-                INSERT INTO crafter (role, nickname, password)
-                VALUES ('admin', '${ADMIN_NICKNAME}', '${ADMIN_PASSWORD}')
-            `, ENCODING)
-            await Database.exec(await fs.readFile("data/tuples.sql", ENCODING))
+    async init(reset = false) {
+        if (reset) {
+            await this.drop()
+            await this.executeFile(`./data/tables.sql`)
+            await this.executeFile(`./data/views.sql`)
+            await this.executeFile(`./data/triggers.sql`)
+            await this.insertAdmin(this.adminNickname, this.adminPassword)
+            await this.executeFile(`./data/tuples.sql`)
         }
         return this.getConnection()
     }
 
-    static async exists() {
-        return await fs.access(PATHNAME)
-            .then(() => true)
-            .catch(() => false)
-    }
-
-    static exec(sql) {
+    async insertAdmin(nickname, password) {
         return new Promise((resolve, reject) => {
-            Database.getConnection().exec(sql, (err) => err ? reject(err) : resolve())
+            const statement = this.getConnection().prepare(`
+                INSERT INTO crafter (role, nickname, password)
+                VALUES ('admin', ?, ?)
+            `)
+            statement.run([nickname, password], (err) => err ? reject(err) : resolve())
         })
     }
 
-    static getConnection() {
-        return new sqlite3.Database(PATHNAME)
+    async exists() {
+        return await doesFileExist(this.pathname)
     }
+
+    async executeFile(filename) {
+        if (await doesFileExist(filename)) {
+            await this.exec(await fs.readFile(filename, this.encoding))
+        }
+    }
+
+    async exec(sql) {
+        return new Promise((resolve, reject) => {
+            this.getConnection().exec(sql, (err) => err ? reject(err) : resolve())
+        })
+    }
+
+    getConnection() {
+        if (this.connection === null) {
+            this.connection = new sqlite3.Database(this.pathname)
+        }
+        return this.connection
+    }
+
+    async drop() {
+        await fs.rm(this.pathname, { force: true })
+    }
+
+    async close() {
+        return new Promise((resolve, reject) => {
+            this.getConnection().close((err) => err ? reject(err) : resolve())
+        })
+    }
+}
+
+async function doesFileExist(pathname) {
+    return await fs.access(pathname)
+        .then(() => true)
+        .catch(() => false)
 }
