@@ -1,9 +1,11 @@
-import Database from "../database/Database.js"
-
 export default class Network {
 
+    constructor(connection) {
+        this.connection = connection
+    }
+
     async getVisNetwork() {
-        const resources = (await this.getResources()).map((resource) => resource.name)
+        const resources = await this.getResources()
         const combinaisons = await this.getCombinaisons()
         const graph = this.getNetwork(resources, combinaisons)
 
@@ -145,18 +147,18 @@ export default class Network {
         return counts
     }
 
-    getResources() {
+    async getResources() {
         return new Promise((resolve, reject) => {
-            Database.getConnection().all(
+            this.connection.all(
                 "SELECT name FROM resource ORDER BY name",
                 (err, data) => err ? reject(err) : resolve(data)
             )
-        })
+        }).then((data) => data.map((resource) => resource.name))
     }
 
-    getCombinaisons() {
+    async getCombinaisons() {
         return new Promise((resolve, reject) => {
-            Database.getConnection().all(
+            this.connection.all(
                 "SELECT * FROM joined_combinaison",
                 (err, data) => err ? reject(err) : resolve(data)
             )

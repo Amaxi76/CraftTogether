@@ -16,7 +16,7 @@ export default class CrafterDao extends Dao {
     }
 
     /**
-     * @returns {Promise<number}
+     * @returns {Promise<number>}
      */
     async count() {
         return new Promise((resolve, reject) => {

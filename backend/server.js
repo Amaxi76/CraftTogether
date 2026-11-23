@@ -14,12 +14,6 @@ const DB_RESET = process.env.DB_RESET === "true"
 const app = express()
 app.set("view engine", "ejs")
 
-app.get("/network", (req, res) => {
-    new Network().getVisNetwork().then((network) => {
-        res.render("network", { payload: network })
-    }).catch((err) => res.send(err))
-})
-
 const db = new Database({
     name: DB_NAME,
     adminNickname: DB_ADMIN_NICKNAME,
@@ -27,7 +21,15 @@ const db = new Database({
     encoding: DB_ENCODING,
 })
 
-db.init(DB_RESET).then(() => {
+app.get("/network", (req, res) => {
+    const connection = db.getConnection()
+    
+    new Network(connection).getVisNetwork().then((payload) => {
+        res.render("network", { payload })
+    }).catch((err) => {console.log(err); res.send(err)})
+})
+
+db.init(DB_RESET).then((connection) => {
     app.listen(SERVER_PORT, SERVER_HOSTNAME, (err) => {
         console.log(`Server started at http://${SERVER_HOSTNAME}:${SERVER_PORT}/`)
     })

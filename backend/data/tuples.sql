@@ -14,7 +14,7 @@ INSERT INTO resource (id, type, name, emoji) VALUES (9, "discovery", "Lac", "�
 INSERT INTO resource (id, type, name, emoji) VALUES (10, "discovery", "Vapeur", "💨");
 INSERT INTO resource (id, type, name, emoji) VALUES (11, "discovery", "Plante", "🌱");
 INSERT INTO resource (id, type, name, emoji) VALUES (12, "discovery", "Volcan", "🌋");
-INSERT INTO resource (id, type, name, emoji) VALUES (13, "discovery", "Lave", "💨");
+INSERT INTO resource (id, type, name, emoji) VALUES (13, "discovery", "Lave", "🌋");
 INSERT INTO resource (id, type, name, emoji) VALUES (14, "discovery", "Montagne", "🏔️");
 
 INSERT INTO combinaison (resource1_id, resource2_id, result_id) VALUES (1, 1, 5);
@@ -23,10 +23,10 @@ INSERT INTO combinaison (resource1_id, resource2_id, result_id) VALUES (1, 3, 7)
 INSERT INTO combinaison (resource1_id, resource2_id, result_id) VALUES (1, 4, 8);
 INSERT INTO combinaison (resource1_id, resource2_id, result_id) VALUES (2, 2, 9);
 INSERT INTO combinaison (resource1_id, resource2_id, result_id) VALUES (2, 3, 10);
-INSERT INTO combinaison (resource1_id, resource2_id, result_id) VALUES (2, 4, 12);
-INSERT INTO combinaison (resource1_id, resource2_id, result_id) VALUES (3, 3, 13);
-INSERT INTO combinaison (resource1_id, resource2_id, result_id) VALUES (3, 4, 14);
-INSERT INTO combinaison (resource1_id, resource2_id, result_id) VALUES (4, 4, 15);
+INSERT INTO combinaison (resource1_id, resource2_id, result_id) VALUES (2, 4, 11);
+INSERT INTO combinaison (resource1_id, resource2_id, result_id) VALUES (3, 3, 12);
+INSERT INTO combinaison (resource1_id, resource2_id, result_id) VALUES (3, 4, 13);
+INSERT INTO combinaison (resource1_id, resource2_id, result_id) VALUES (4, 4, 14);
 
 INSERT INTO advancement (crafter_id, resource_id) VALUES (2, 5);
 INSERT INTO advancement (crafter_id, resource_id) VALUES (2, 6);

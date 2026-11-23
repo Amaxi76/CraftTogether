@@ -38,7 +38,7 @@ describe("CombinaisonDao", () => {
         assert.isNull(await dao.findById(100))
     })
     test("CombinaisonDao.findAll", async () => {
-        assert.equal((await dao.findAll()).length, 9)
+        assert.equal((await dao.findAll()).length, 10)
     })
     test("CombinaisonDao.insert", async () => {
         const actual = await dao.insert(new Combinaison({
