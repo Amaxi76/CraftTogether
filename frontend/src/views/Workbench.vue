@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { initDust } from '../workbench_effects/dust.js'
-import { initLightFlicker } from '../workbench_effects/light_manager.js'
+import { initDust } from '../assets/workbench_effects/dust.js'
+import { initLightFlicker } from '../assets/workbench_effects/light_manager.js'
 
 import dayOnly from '../assets/day/day_onlylight3.png'
 import dayNo from '../assets/day/day_nolight3.png'
