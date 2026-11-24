@@ -1,20 +1,8 @@
-import { assert, test, describe, beforeAll, afterAll } from "vitest"
+import { assert, test, describe } from "vitest"
 import CrafterDao from "../../src/dao/CrafterDao.js"
-import Database from "../../src/database/Database.js"
 import Crafter from "../../src/models/Crafter.js"
 
-let db, connection, dao
-
-beforeAll(async () => {
-    db = new Database({
-        name: "test-crafter",
-        adminNickname: "admin",
-        adminPassword: "admin",
-        encoding: "utf-8",
-    })
-    connection = await db.init(true)
-    dao = new CrafterDao(connection)
-})
+const dao = new CrafterDao(global.connection)
 
 describe("CrafterDao", () => {
     test("CrafterDao.count", async () => {
@@ -63,8 +51,4 @@ describe("CrafterDao", () => {
         assert.isTrue(actual.equals(expected))
         assert.isFalse(await dao.exists(new Crafter({ id: 5 })))
     })
-})
-
-afterAll(async () => {
-    await db.drop()
 })

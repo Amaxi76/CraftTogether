@@ -1,6 +1,6 @@
 // @ts-check
-import { Database } from "sqlite3";
-import Model from "../models/Model";
+import sqlite3 from "sqlite3"
+import Model from "../models/Model.js"
 
 /**
  * @template {Model} T
@@ -8,7 +8,7 @@ import Model from "../models/Model";
 export default class Dao {
     
     /**
-     * @param {Database} connection
+     * @param {sqlite3.Database} connection
      */
     constructor(connection) {
         if (new.target === Dao) {

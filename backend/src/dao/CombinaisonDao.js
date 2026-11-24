@@ -1,8 +1,61 @@
-// @ts-check
 import Dao from "./Dao.js"
 import Combinaison from "../models/Combinaison.js"
 import Crafter from "../models/Crafter.js"
 import Resource from "../models/Resource.js"
+
+const COLUMNS = [
+    "combinaison_id",
+    "resource1_id", "resource1_type", "resource1_name", "resource1_emoji",
+    "resource2_id", "resource2_type", "resource2_name", "resource2_emoji",
+    "result_id",    "result_type",    "result_name",   "result_emoji",
+    "crafter_id",   "crafter_role",   "crafter_nickname",
+    "json"
+]
+
+/**
+ * @param {object} data 
+ * @param {number} data.id,
+ * @param {number} data.resource1_id,
+ * @param {string} data.resource1_type,
+ * @param {string} data.resource1_name,
+ * @param {string} data.resource1_emoji,
+ * @param {number} data.resource2_id,
+ * @param {string} data.resource2_type,
+ * @param {string} data.resource2_name,
+ * @param {string} data.resource2_emoji,
+ * @param {number} data.result_id,
+ * @param {string} data.result_type,
+ * @param {string} data.result_name,
+ * @param {string} data.result_emoji,
+ * @param {number} data.crafter_id,
+ * @param {'user' | 'admin'} data.crafter_role,
+ * @param {string} data.crafter_nickname,
+ * @param {object} data.json
+ * @returns 
+ */
+function toCombinaison(data) {
+    const resources = {}
+
+    for (const key of ["resource1", "resource2", "result"]) {
+        resources[key] = new Resource({
+            id: data[`${key}_id`],
+            type: data[`${key}_type`],
+            name: data[`${key}_name`],
+            emoji: data[`${key}_emoji`],
+        })
+    }
+    // @ts-ignore
+    return new Combinaison({
+        id: data.combinaison_id,
+        ...resources,
+        crafter: data.crafter_id === null ? null : new Crafter({
+            id: data.crafter_id, 
+            role: data.crafter_role, 
+            nickname: data.crafter_nickname,
+        }),
+        json: data.json ? JSON.parse(data.json) : null,
+    })
+}
 
 /**
  * @extends {Dao<Combinaison>}
@@ -23,30 +76,43 @@ export default class CombinaisonDao extends Dao {
     }
 
     /**
+     * @param {number} resource1Id
+     * @param {number} resource2Id
+     * @returns {Promise<Combinaison | null>}
+     */
+    async findByIngredient(resource1Id, resource2Id) {
+        return new Promise((resolve, reject) => {
+            const statement = this.connection.prepare(`
+                SELECT ${COLUMNS.join(", ")}
+                FROM joined_combinaison
+                WHERE (resource1_id = ? AND resource2_id = ?)
+                   OR (resource2_id = ? AND resource1_id = ?)
+            `)
+            statement.get([
+                resource1Id,
+                resource2Id,
+                resource1Id,
+                resource2Id
+            ], (err, data) => {
+                if (err) {
+                    return reject(err)
+                }
+                if (data) {
+                    return resolve(toCombinaison(data))
+                }
+                return resolve(null)
+            })
+        })
+    }
+
+    /**
      * @param {number} id
      * @returns {Promise<Combinaison | null>}
      */
     async findById(id) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
-                SELECT
-                    combinaison_id,
-                    resource1_id,
-                    resource1_type,
-                    resource1_name,
-                    resource1_emoji,
-                    resource2_id,
-                    resource2_type,
-                    resource2_name,
-                    resource2_emoji,
-                    result_id,
-                    result_type,
-                    result_name,
-                    result_emoji,
-                    crafter_id,
-                    crafter_role,
-                    crafter_nickname,
-                    json
+                SELECT ${COLUMNS.join(", ")}
                 FROM joined_combinaison
                 WHERE combinaison_id = ?
             `)
@@ -55,28 +121,7 @@ export default class CombinaisonDao extends Dao {
                     return reject(err)
                 }
                 if (data) {
-                    const resources = {}
-
-                    for (const key of ["resource1", "resource2", "result"]) {
-                        // @ts-ignore
-                        resources[key] = new Resource({
-                            id: data[`${key}_id`],
-                            type: data[`${key}_type`],
-                            name: data[`${key}_name`],
-                            emoji: data[`${key}_emoji`],
-                        })
-                    }
-                    // @ts-ignore
-                    return resolve(new Combinaison({
-                        id: data.combinaison_id,
-                        ...resources,
-                        crafter: data.crafter_id === null ? null : new Crafter({
-                            id: data.crafter_id, 
-                            role: data.crafter_role, 
-                            nickname: data.crafter_nickname
-                        }),
-                        json: data.json ? JSON.parse(data.json) : null,
-                    }))
+                    return resolve(toCombinaison(data))
                 }
                 return resolve(null)
             })
@@ -89,54 +134,14 @@ export default class CombinaisonDao extends Dao {
     async findAll() {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
-                SELECT
-                    combinaison_id,
-                    resource1_id,
-                    resource1_type,
-                    resource1_name,
-                    resource1_emoji,
-                    resource2_id,
-                    resource2_type,
-                    resource2_name,
-                    resource2_emoji,
-                    result_id,
-                    result_type,
-                    result_name,
-                    result_emoji,
-                    crafter_id,
-                    crafter_role,
-                    crafter_nickname,
-                    json
+                SELECT ${COLUMNS.join(", ")}
                 FROM joined_combinaison
             `)
             statement.all((err, data) => {
                 if (err) {
                     return reject(err)
                 }
-                resolve(data.map((data) => {
-                    const resources = {}
-
-                    for (const key of ["resource1", "resource2", "result"]) {
-                        // @ts-ignore
-                        resources[key] = new Resource({
-                            id: data[`${key}_id`],
-                            type: data[`${key}_type`],
-                            name: data[`${key}_name`],
-                            emoji: data[`${key}_emoji`],
-                        })
-                    }
-                    // @ts-ignore
-                    return new Combinaison({
-                        id: data.combinaison_id,
-                        ...resources,
-                        crafter: data.crafter_id === null ? null : new Crafter({
-                            id: data.crafter_id, 
-                            role: data.crafter_role, 
-                            nickname: data.crafter_nickname
-                        }),
-                        json: data.json ? JSON.parse(data.json) : null,
-                    })
-                }))
+                resolve(data.map(toCombinaison))
             })
         })
     }

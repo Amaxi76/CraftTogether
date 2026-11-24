@@ -1,7 +1,7 @@
 import "dotenv/config"
 import express from "express"
+import { createRouter } from "./src/router/index.js"
 import Database from "./src/database/Database.js"
-import Network from "./src/service/Network.js"
 
 const SERVER_HOSTNAME = process.env.SERVER_HOSTNAME
 const SERVER_PORT = process.env.SERVER_PORT
@@ -11,26 +11,27 @@ const DB_ADMIN_PASSWORD = process.env.DB_ADMIN_PASSWORD
 const DB_ENCODING = process.env.DB_ENCODING
 const DB_RESET = process.env.DB_RESET === "true"
 
-const app = express()
-app.set("view engine", "ejs")
+export async function createDatabase() {
+    const db = new Database({
+        name: DB_NAME,
+        adminNickname: DB_ADMIN_NICKNAME,
+        adminPassword: DB_ADMIN_PASSWORD,
+        encoding: DB_ENCODING,
+    })
+    return await db.init(DB_RESET)
+}
 
-const db = new Database({
-    name: DB_NAME,
-    adminNickname: DB_ADMIN_NICKNAME,
-    adminPassword: DB_ADMIN_PASSWORD,
-    encoding: DB_ENCODING,
-})
-
-app.get("/network", (req, res) => {
-    const connection = db.getConnection()
-    
-    new Network(connection).getVisNetwork().then((payload) => {
-        res.render("network", { payload })
-    }).catch((err) => {console.log(err); res.send(err)})
-})
-
-db.init(DB_RESET).then((connection) => {
+export function createApp(connection) {
+    const app = express()
+    app.set("view engine", "ejs")
+    app.use(express.json());
+    app.use("/", createRouter(connection))
     app.listen(SERVER_PORT, SERVER_HOSTNAME, (err) => {
         console.log(`Server started at http://${SERVER_HOSTNAME}:${SERVER_PORT}/`)
     })
-})
+    return app
+}
+
+if (import.meta.main) {
+    createApp(createDatabase())
+}

@@ -1,0 +1,16 @@
+import { defineConfig } from "vitest/config"
+
+export default defineConfig({
+    test: {
+        env: {
+            SERVER_HOSTNAME: "127.0.0.1",
+            SERVER_PORT: "8080",
+            DB_NAME: "database-test",
+            DB_ADMIN_NICKNAME: "admin",
+            DB_ADMIN_PASSWORD: "admin",
+            DB_ENCODING: "utf-8",
+            DB_RESET: "true",
+        },
+        setupFiles: ["./test/setup.js"],
+    },
+})

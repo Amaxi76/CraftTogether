@@ -1,21 +1,9 @@
 import { assert, test, describe, beforeAll, afterAll } from "vitest"
 import CombinaisonDao from "../../src/dao/CombinaisonDao.js"
-import Database from "../../src/database/Database.js"
 import Combinaison from "../../src/models/Combinaison.js"
 import Resource from "../../src/models/Resource.js"
 
-let db, connection, dao
-
-beforeAll(async () => {
-    db = new Database({
-        name: "test-combinaison",
-        adminNickname: "admin",
-        adminPassword: "admin",
-        encoding: "utf-8",
-    })
-    connection = await db.init(true)
-    dao = new CombinaisonDao(connection)
-})
+const dao = new CombinaisonDao(global.connection)
 
 describe("CombinaisonDao", () => {
     test("CombinaisonDao.count", async () => {
@@ -84,8 +72,4 @@ describe("CombinaisonDao", () => {
         assert.isTrue(actual.equals(expected))
         assert.isFalse(await dao.exists(new Combinaison({ id: 11 })))
     })
-})
-
-afterAll(async () => {
-    await db.drop()
 })

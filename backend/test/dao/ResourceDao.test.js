@@ -1,28 +1,16 @@
-import { assert, test, describe, beforeAll, afterAll } from "vitest"
+import { assert, test, describe } from "vitest"
 import ResourceDao from "../../src/dao/ResourceDao.js"
-import Database from "../../src/database/Database.js"
 import Resource from "../../src/models/Resource.js"
 
-let db, connection, dao
-
-beforeAll(async () => {
-    db = new Database({
-        name: "test-resource",
-        adminNickname: "admin",
-        adminPassword: "admin",
-        encoding: "utf-8",
-    })
-    connection = await db.init(true)
-    dao = new ResourceDao(connection)
-})
+const dao = new ResourceDao(global.connection)
 
 describe("ResourceDao", () => {
     test("ResourceDao.count", async () => {
         assert.equal(await dao.count(), 14)
     })
     test("ResourceDao.exists", async () => {
-        assert.isTrue(await dao.exists(new Resource({ id: 1, type: "basic", name: "Air", emoji: "🌬️" })))
-        assert.isFalse(await dao.exists(new Resource({ id: 100, type: "custom", name: "Robot", emoji: "🤖" })))
+        assert.isTrue(await dao.exists(new Resource({ id: 1 })))
+        assert.isFalse(await dao.exists(new Resource({ id: 100 })))
     })
     test("ResourceDao.findById", async () => {
         const expected = new Resource({ id: 1, type: "basic", name: "Air", emoji: "🌬️" })
@@ -56,6 +44,3 @@ describe("ResourceDao", () => {
     })
 })
 
-afterAll(async () => {
-    await db.drop()
-})
