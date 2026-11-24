@@ -1,7 +1,7 @@
 // @ts-check
 import Dao from "./Dao.js"
 import Crafter from "../models/Crafter.js"
-import { Database } from "sqlite3"
+import sqlite3 from "sqlite3"
 
 /**
  * @extends {Dao<Crafter>}
@@ -9,7 +9,7 @@ import { Database } from "sqlite3"
 export default class CrafterDao extends Dao {
 
     /**
-     * @param {Database} connection
+     * @param {sqlite3.Database} connection
      */
     constructor(connection) {
         super(connection)

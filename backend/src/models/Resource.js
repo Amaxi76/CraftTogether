@@ -2,6 +2,33 @@
 import Crafter from "./Crafter.js"
 import Model from "./Model.js"
 
+/**
+* @openapi
+* components:
+*   schemas:
+*     Resource:
+*       type: object
+*       properties:
+*         id:
+*           type: number
+*           description: L'identifiant de la ressource
+*           example: 1
+*         type:
+*           type: string
+*           description: Le role de la ressource
+*           example: "basic"
+*         name:
+*           type: string
+*           description: Le nom de la ressource
+*           example: "Air"
+*         emoji:
+*           type: string
+*           description: Le nom de la ressource
+*           example: "🌬️"
+*         crafter:
+*           $ref: '#/components/schemas/Crafter'
+*           description: Le crafter de la ressource
+*/
 export default class Resource extends Model {
 
     /**

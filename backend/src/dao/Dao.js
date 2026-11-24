@@ -79,6 +79,19 @@ export default class Dao {
      * @param {T} model
      * @returns {Promise<T | null>}
      */
+    async save(model) {
+        return await this.findById(model.id).then((m) => {
+            if (m === null) {
+                return this.insert(model)
+            }
+            return Promise.resolve(m)
+        })
+    }
+
+    /**
+     * @param {T} model
+     * @returns {Promise<T | null>}
+     */
     async update(model) {
         throw new Error("Dao.update is an abstract method")
     }

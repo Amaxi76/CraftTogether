@@ -1,6 +1,30 @@
 // @ts-check
 import Model from "./Model.js"
 
+/**
+* @openapi
+* components:
+*   schemas:
+*     Crafter:
+*       type: object
+*       properties:
+*         id:
+*           type: number
+*           description: L'identifiant du crafter
+*           example: 2
+*         role:
+*           type: string
+*           description: Le role du crafter
+*           example: "user"
+*         nickname:
+*           type: string
+*           description: Le pseudo du crafter
+*           example: "morgan"
+*         password:
+*           type: string
+*           description: Le mot de passe du crafter
+*           example: "1234"
+*/
 export default class Crafter extends Model {
 
     /**

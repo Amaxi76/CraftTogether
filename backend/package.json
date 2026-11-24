@@ -7,6 +7,7 @@
   "type": "module",
   "main": "server.js",
   "scripts": {
+    "docs": "node scripts/generate-spec.js && redocly build-docs openapi.json -o docs/api-docs.html",
     "test": "vitest",
     "dev": "nodemon server.js",
     "start": "node server.js"
@@ -17,14 +18,18 @@
     "express": "^5.3.0",
     "express-session": "^1.19.0",
     "http-errors": "^2.0.1",
-    "sqlite3": "^5.1.6"
+    "sqlite3": "^5.1.6",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
+    "@redocly/cli": "^2.82.0",
     "nodemon": "^3.1.14",
     "supertest": "^7.3.2",
     "vitest": "^5.1.1"
   },
   "allowScripts": {
-    "sqlite3@5.1.6": true
+    "sqlite3@5.1.6": true,
+    "@scarf/scarf@1.4.0": true
   }
 }

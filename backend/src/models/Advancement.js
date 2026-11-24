@@ -3,6 +3,26 @@ import Crafter from "./Crafter.js"
 import Model from "./Model.js"
 import Resource from "./Resource.js"
 
+/**
+* @openapi
+* components:
+*   schemas:
+*     Advancement:
+*       type: object
+*       properties:
+*         id:
+*           type: number
+*           description: L'identifiant de la progression
+*         crafter:
+*           $ref: '#/components/schemas/Crafter'
+*           description: Le crafter de la progression
+*         resource:
+*           $ref: '#/components/schemas/Resource'
+*           description: La ressource de la progression
+*         discoveredAt:
+*           type: string
+*           description: L'heure et la date de la progression
+*/
 export default class Advancement extends Model {
 
     /**

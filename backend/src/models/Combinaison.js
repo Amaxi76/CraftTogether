@@ -3,6 +3,33 @@ import Crafter from "./Crafter.js"
 import Model from "./Model.js"
 import Resource from "./Resource.js"
 
+/**
+* @openapi
+* components:
+*   schemas:
+*     Combinaison:
+*       type: object
+*       properties:
+*         id:
+*           type: number
+*           description: L'identifiant de la combinaison
+*           example: 1
+*         resource1:
+*           $ref: '#/components/schemas/Resource'
+*           description: Le premier ingrédient de la combinaison
+*         resource2:
+*           $ref: '#/components/schemas/Resource'
+*           description: Le second ingrédient de la combinaison
+*         result:
+*           $ref: '#/components/schemas/Resource'
+*           description: Le résultat de la combinaison
+*         crafter:
+*           $ref: '#/components/schemas/Crafter'
+*           description: Le crafter de la combinaison
+*         json:
+*           type: object
+*           description: Les données JSON de la combinaison
+*/
 export default class Combinaison extends Model {
     
     /**

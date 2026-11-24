@@ -1,0 +1,218 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Craft Together API",
+    "version": "1.0.0",
+    "description": "Documentation de l'API Craft Together"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Resource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "L'identifiant de la ressource",
+            "example": 1
+          },
+          "type": {
+            "type": "string",
+            "description": "Le role de la ressource",
+            "example": "basic"
+          },
+          "name": {
+            "type": "string",
+            "description": "Le nom de la ressource",
+            "example": "Air"
+          },
+          "emoji": {
+            "type": "string",
+            "description": "Le nom de la ressource",
+            "example": "🌬️"
+          },
+          "crafter": {
+            "$ref": "#/components/schemas/Crafter",
+            "description": "Le crafter de la ressource"
+          }
+        }
+      },
+      "Crafter": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "L'identifiant du crafter",
+            "example": 2
+          },
+          "role": {
+            "type": "string",
+            "description": "Le role du crafter",
+            "example": "user"
+          },
+          "nickname": {
+            "type": "string",
+            "description": "Le pseudo du crafter",
+            "example": "morgan"
+          },
+          "password": {
+            "type": "string",
+            "description": "Le mot de passe du crafter",
+            "example": "1234"
+          }
+        }
+      },
+      "Combinaison": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "L'identifiant de la combinaison",
+            "example": 1
+          },
+          "resource1": {
+            "$ref": "#/components/schemas/Resource",
+            "description": "Le premier ingrédient de la combinaison"
+          },
+          "resource2": {
+            "$ref": "#/components/schemas/Resource",
+            "description": "Le second ingrédient de la combinaison"
+          },
+          "result": {
+            "$ref": "#/components/schemas/Resource",
+            "description": "Le résultat de la combinaison"
+          },
+          "crafter": {
+            "$ref": "#/components/schemas/Crafter",
+            "description": "Le crafter de la combinaison"
+          },
+          "json": {
+            "type": "object",
+            "description": "Les données JSON de la combinaison"
+          }
+        }
+      },
+      "Advancement": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "L'identifiant de la progression"
+          },
+          "crafter": {
+            "$ref": "#/components/schemas/Crafter",
+            "description": "Le crafter de la progression"
+          },
+          "resource": {
+            "$ref": "#/components/schemas/Resource",
+            "description": "La ressource de la progression"
+          },
+          "discoveredAt": {
+            "type": "string",
+            "description": "L'heure et la date de la progression"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/combinaison": {
+      "get": {
+        "summary": "Recherche une combinaison de ressources",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "resource1",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "resource2",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "La combinaison trouvée",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Combinaison"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Aucune combinaison pour ces ressources"
+          }
+        }
+      },
+      "post": {
+        "summary": "Ajoute une nouvelle combinaison de ressource",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "crafterId": {
+                    "type": "number",
+                    "example": 2
+                  },
+                  "resource1Id": {
+                    "type": "number",
+                    "example": 1
+                  },
+                  "resource2Id": {
+                    "type": "number",
+                    "example": 1
+                  },
+                  "result": {
+                    "$ref": "#/components/schemas/Resource"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "La combinaison trouvée",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Combinaison"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "- Au moins une des ressources n'existe pas\n- Le crafter n'existe pas\n"
+          },
+          "403": {
+            "description": "- La combinaison existe déjà\n- Les ingrédients de la combinaison ne peuvent pas être façonnés par le même crafter que la ressource résultante\n"
+          }
+        }
+      }
+    }
+  },
+  "tags": []
+}

@@ -1,12 +1,14 @@
 import express from "express"
 import { createCombinaisonRouter } from "./combinaison.js"
 import { createNetworkRouter } from "./network.js"
+import { createSwaggerRouter } from "./docs.js"
 
 export function createRouter(connection) {
     return express.Router()
         .get("/", (req, res) => res.send({ ok: true }))
         .use("/combinaison", createCombinaisonRouter(connection))
         .use("/network", createNetworkRouter(connection))
+        .use("/docs", ...createSwaggerRouter())
         .use(logErrors)
         .use(clientErrorHandler)
         .use(errorHandler)

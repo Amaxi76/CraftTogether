@@ -33,5 +33,5 @@ export function createApp(connection) {
 }
 
 if (import.meta.main) {
-    createApp(createDatabase())
+    createApp(await createDatabase())
 }
