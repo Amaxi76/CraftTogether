@@ -3,13 +3,22 @@ DROP TABLE IF EXISTS resource;
 DROP TABLE IF EXISTS combinaison;
 DROP TABLE IF EXISTS advancement;
 
-CREATE TABLE crafter (
+CREATE TABLE IF NOT EXISTS crafter (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    token TEXT UNIQUE,
-    auth_at DATETIME,
+    email TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
     role TEXT NOT NULL DEFAULT 'user' CHECK (role in ('user', 'admin')),
     nickname TEXT UNIQUE NOT NULL,
-    password TEXT NOT NULL
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS password_reset_token (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES crafter(id) ON DELETE CASCADE,
+    token_hash TEXT NOT NULL UNIQUE,
+    expire_at INTEGER NOT NULL,
+    used_at INTEGER
 );
 
 CREATE TABLE resource (

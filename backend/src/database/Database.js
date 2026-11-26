@@ -19,6 +19,7 @@ export default class Database {
             await this.executeFile(`./data/tables.sql`)
             await this.executeFile(`./data/views.sql`)
             await this.executeFile(`./data/triggers.sql`)
+            await this.executeFile(`./data/indexes.sql`)
             await this.insertAdmin(this.adminNickname, this.adminPassword)
             await this.executeFile(`./data/tuples.sql`)
         }
@@ -53,7 +54,13 @@ export default class Database {
 
     getConnection() {
         if (this.connection === null) {
-            this.connection = new sqlite3.Database(this.pathname)
+            this.connection = new sqlite3.Database(this.pathname, (err) => {
+                if (err) throw err
+                
+                this.connection.run('PRAGMA foreign_keys = ON;', (err) => {
+                    if (err) throw err;
+                })
+            })
         }
         return this.connection
     }

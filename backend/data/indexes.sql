@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS idx_reset_token_crafter_id ON password_reset_token(crafter_id);
