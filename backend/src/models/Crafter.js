@@ -6,15 +6,21 @@ export default class Crafter extends Model {
     /**
      * @param {object} data
      * @param {number} data.id
-     * @param {"user" | "admin"} data.role
+     * @param {string} data.email
+     * @param {string | null} [data.password_hash=null]
+     * @param {"user" | "admin"} [data.role='user']
      * @param {string} data.nickname
-     * @param {string} [data.password]
+     * @param {string | null} [data.created_at=null]
+     * @param {string | null} [data.updated_at=null]
      */
-    constructor({ id, role, nickname, password }) {
+    constructor({ id, email, password_hash = null, role="user", nickname, created_at = null, updated_at = null }) {
         super({ id })
+        this.email = email
+        this.passwordHash = password_hash
         this.role = role
         this.nickname = nickname
-        this.password = password
+        this.createdAt = created_at
+        this.updatedAt = updated_at
     }
 
     /**
@@ -33,9 +39,33 @@ export default class Crafter extends Model {
     clone() {
         return new Crafter({
             id: this.id, 
+            email: this.email,
+            password_hash: this.passwordHash,
             role: this.role, 
             nickname: this.nickname,
-            password: this.password,
+            created_at: this.createdAt,
+            updated_at: this.updatedAt
         })
+    }
+
+    /**
+     * @returns {{
+     *   id: number | null,
+     *   email: string,
+     *   role: 'user' | 'admin',
+     *   nickname: string,
+     *   createdAt: string | null,
+     *   updatedAt: string | null
+     * }}
+     */
+    toJSON() {
+        return {
+            id: this.id,
+            email: this.email,
+            role: this.role,
+            nickname: this.nickname,
+            createdAt: this.createdAt,
+            updatedAt: this.updatedAt
+        }
     }
 }
