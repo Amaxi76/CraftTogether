@@ -1,8 +1,20 @@
+// @ts-check
+
+import Crafter from "./Crafter";
+import Resource from "./Resource";
 import ViewModel from "./ViewModel";
 
 export default class Combinaison extends ViewModel {
-    constructor(resource1, resource2, result, crafter) {
-        super();
+    /**
+     * @param {object} model
+     * @param {Number} model.id
+     * @param {Resource} model.resource1
+     * @param {Resource} model.resource2
+     * @param {Resource} model.result
+     * @param {Crafter} model.crafter
+     */
+    constructor({ id, resource1, resource2, result, crafter }) {
+        super({ id });
 
         this.resource1 = resource1;
         this.resource2 = resource2;
