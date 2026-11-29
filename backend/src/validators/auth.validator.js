@@ -122,4 +122,4 @@ const validateChangePassword = (body) => {
 	return { oldPassword, newPassword };
 };
 
-export default { validateSignIn, validateSignUp, validateForgotPassword, validateResetPassword, validateChangePassword };
+export { validateSignIn, validateSignUp, validateForgotPassword, validateResetPassword, validateChangePassword };
