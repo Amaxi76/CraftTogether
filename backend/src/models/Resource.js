@@ -37,9 +37,9 @@ export default class Resource extends Model {
      * @param {string} data.type
      * @param {string} data.name
      * @param {string} data.emoji
-     * @param {Crafter | null} data.crafter
+     * @param {Crafter | null} [data.crafter]
      */
-    constructor({ id, type, name, emoji, crafter = null }) {
+    constructor({ id, type, name, emoji, crafter }) {
         super({ id })
         this.type = type
         this.name = name

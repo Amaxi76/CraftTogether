@@ -68,8 +68,13 @@ export default class CraftingService {
      * @param {Resource} resource 
      * @returns {Promise<Resource | null>}
      */
-    async addResource(resource) {
-        return await this.resourceDao.save(resource)
+    async addResource(resource, crafter) {
+        return await this.resourceDao.findById(resource.id).then((m) => {
+            if (m === null) {
+                return this.resourceDao.insert(new Resource({ ...resource, crafter }))
+            }
+            return Promise.resolve(m)
+        })
     }
 
     /**
@@ -77,9 +82,14 @@ export default class CraftingService {
      * @param {Resource} resource
      */
     async addAdvancement(crafterId, resource) {
+        const advancement = await this.advancementDao.findByCrafterAndResource(crafterId, resource.id)
+
+        if (advancement !== null) {
+            return advancement
+        }
         return await this.advancementDao.insert(new Advancement({
             crafter: new Crafter({ id: crafterId }),
-            resource: resource,
+            resource,
         }))
     }
 }

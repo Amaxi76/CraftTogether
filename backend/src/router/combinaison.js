@@ -77,24 +77,28 @@ export function createCombinaisonRouter(connection) {
      *         description: |
      *           - Au moins une des ressources n'existe pas
      *           - Le crafter n'existe pas
-     *       403:
-     *         description: |
      *           - La combinaison existe déjà
-     *           - Les ingrédients de la combinaison ne peuvent pas être façonnés par le même crafter que la ressource résultante
+     *           - La combinaison ne peut pas être façonné par le même crafter qui a façonné les ingrédients
      */
     router.post("/", async (req, res, next) => {
-        const { crafterId, resource1Id, resource2Id, result } = req.body
+        const { crafterId, resource1Id, resource2Id, result, resultId } = req.body
 
         const combinaison = await service.getCombinaison(resource1Id, resource2Id)
 
         if (combinaison !== null) {
-            return next(createError(403, "La combinaison existe déjà"))
+            return next(createError(400, "La combinaison existe déjà"))
         }
-        const resource1 = await service.getResource(resource1Id)
-        const resource2 = await service.getResource(resource2Id)
 
-        if (resource1 === null || resource2 === null) {
-            return next(createError(400, "Au moins une des ressources n'existe pas"))
+        const firstResource = await service.getResource(resource1Id)
+
+        if (firstResource === null) {
+            return next(createError(400, "La première ressource n'existe pas"))
+        }
+
+        const secondResource = await service.getResource(resource2Id)
+
+        if (secondResource === null) {
+            return next(createError(400, "La seconde ressource n'existe pas"))
         }
 
         const crafter = await service.getCrafter(crafterId)
@@ -102,12 +106,25 @@ export function createCombinaisonRouter(connection) {
         if (crafter === null) {
             return next(createError(400, "Le crafter n'existe pas"))
         }
-        if (resource1.crafter?.id === crafterId || resource2.crafter?.id === crafterId) {
-            return next(createError(403, "Les ingrédients de la combinaison ne peuvent pas être façonnés par le même crafter que la ressource résultante"))
+
+        let resultingResource
+
+        if (result === undefined) {
+            resultingResource = await service.getResource(resultId)
+
+            if (resultingResource === null) {
+                return next(createError(400, "La ressource résultante n'existe pas"))
+            }
+        } else {
+            resultingResource = await service.addResource(result, crafter)
         }
-        const resource = await service.addResource(result)
-        await service.addCombinaison(crafterId, resource1Id, resource2Id, resource)
-        const advancement = await service.addAdvancement(crafterId, resource)
+
+        if (firstResource.crafter?.id === crafterId || secondResource.crafter?.id === crafterId) {
+            return next(createError(400, "La combinaison ne peut pas être façonné par le même crafter qui a façonné les ingrédients"))
+        }
+
+        await service.addCombinaison(crafterId, resource1Id, resource2Id, resultingResource)
+        const advancement = await service.addAdvancement(crafterId, resultingResource)
         return res.send(advancement)
     })
     return router

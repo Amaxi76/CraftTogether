@@ -105,11 +105,11 @@ export default class ResourceDao extends Dao {
     async insert(resource) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
-                INSERT INTO resource (type, name, emoji, crafter_id)
-                VALUES (?, ?, ?, ?)
+                INSERT INTO resource (name, emoji, crafter_id)
+                VALUES (?, ?, ?)
             `)
             statement.run(
-                [resource.type, resource.name, resource.emoji, resource.crafter?.id],
+                [resource.name, resource.emoji, resource.crafter?.id],
                 function (err) {
                     return err ? reject(err) : resolve({ id: this.lastID })
                 }

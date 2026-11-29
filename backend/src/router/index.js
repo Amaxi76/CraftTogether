@@ -27,6 +27,13 @@ function clientErrorHandler(err, req, res, next) {
     }
 }
 
+/**
+ * 
+ * @param {any} err 
+ * @param {import("express").Request} req 
+ * @param {import("express").Response} res 
+ * @param {function} next 
+ */
 function errorHandler(err, req, res, next) {
-    res.send(err)
+    res.status(err.status || 500).send(err)
 }

@@ -1,8 +1,44 @@
-// @ts-check
 import Dao from "./Dao.js"
 import Advancement from "../models/Advancement.js"
 import Crafter from "../models/Crafter.js"
 import Resource from "../models/Resource.js"
+
+const COLUMNS = [
+    "advancement_id", "advancement_discovered_at",
+    "crafter_id", "crafter_role", "crafter_nickname",
+    "resource_id", "resource_type", "resource_name", "resource_emoji",
+]
+
+/**
+ * @param {object} data
+ * @param {number} data.advancement_id
+ * @param {number} data.crafter_id
+ * @param {string} data.crafter_role
+ * @param {string} data.crafter_nickname
+ * @param {number} data.resource_id
+ * @param {string} data.resource_type
+ * @param {string} data.resource_name
+ * @param {string} data.resource_emoji
+ * @param {string} data.advancement_discovered_at
+ * @returns {Advancement}
+ */
+function toAdvancement(data) {
+    return new Advancement({
+        id: data.advancement_id,
+        crafter: new Crafter({
+            id: data.crafter_id, 
+            role: data.crafter_role, 
+            nickname: data.crafter_nickname
+        }),
+        resource: new Resource({
+            id: data.resource_id,
+            type: data.resource_type,
+            name: data.resource_name,
+            emoji: data.resource_emoji,
+        }),
+        discoveredAt: new Date(data.advancement_discovered_at),
+    })
+}
 
 /**
  * @extends {Dao<Advancement>}
@@ -47,22 +83,32 @@ export default class AdvancementDao extends Dao {
                     return reject(err)
                 }
                 if (data) {
-                    return resolve(new Advancement({
-                        id: data.advancement_id,
-                        crafter: new Crafter({
-                            id: data.crafter_id, 
-                            role: data.crafter_role, 
-                            nickname: data.crafter_nickname
-                        }),
-                        // @ts-ignore
-                        resource: new Resource({
-                            id: data.resource_id,
-                            type: data.resource_type,
-                            name: data.resource_name,
-                            emoji: data.resource_emoji,
-                        }),
-                        discoveredAt: new Date(data.advancement_discovered_at),
-                    }))
+                    return resolve(toAdvancement(data))
+                }
+                return resolve(null)
+            })
+        })
+    }
+
+
+    /**
+     * @param {number} crafterId
+     * @param {number} resourceId
+     * @returns {Promise<Advancement | null>}
+     */
+    async findByCrafterAndResource(crafterId, resourceId) {
+        return new Promise((resolve, reject) => {
+            const statement = this.connection.prepare(`
+                SELECT ${COLUMNS.join(", ")}
+                FROM joined_advancement
+                WHERE crafter_id = ? AND resource_id = ?
+            `)
+            statement.get([crafterId, resourceId], (err, data) => {
+                if (err) {
+                    return reject(err)
+                }
+                if (data) {
+                    return resolve(toAdvancement(data))
                 }
                 return resolve(null)
             })
@@ -75,40 +121,14 @@ export default class AdvancementDao extends Dao {
     async findAll() {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
-                SELECT
-                    advancement_id,
-                    advancement_discovered_at,
-                    crafter_id,
-                    crafter_role,
-                    crafter_nickname,
-                    resource_id,
-                    resource_type,
-                    resource_name,
-                    resource_emoji
+                SELECT ${COLUMNS.join(", ")}
                 FROM joined_advancement
             `)
             statement.all((err, data) => {
                 if (err) {
                     return reject(err)
                 }
-                resolve(data.map((data) => {
-                    return new Advancement({
-                        id: data.advancement_id,
-                        crafter: new Crafter({
-                            id: data.crafter_id, 
-                            role: data.crafter_role, 
-                            nickname: data.crafter_nickname
-                        }),
-                        // @ts-ignore
-                        resource: new Resource({
-                            id: data.resource_id,
-                            type: data.resource_type,
-                            name: data.resource_name,
-                            emoji: data.resource_emoji,
-                        }),
-                        discoveredAt: new Date(data.advancement_discovered_at),
-                    })
-                }))
+                resolve(data.map(toAdvancement))
             })
         })
     }
@@ -120,16 +140,7 @@ export default class AdvancementDao extends Dao {
     async findAllByCrafterId(id) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
-                SELECT
-                    advancement_id,
-                    advancement_discovered_at,
-                    crafter_id,
-                    crafter_role,
-                    crafter_nickname,
-                    resource_id,
-                    resource_type,
-                    resource_name,
-                    resource_emoji
+                SELECT ${COLUMNS.join(", ")}
                 FROM joined_advancement
                 WHERE crafter_id = ?
             `)
@@ -140,24 +151,7 @@ export default class AdvancementDao extends Dao {
                 if (data.length === 0) {
                     return resolve([])
                 }
-                resolve(data.map((data) => {
-                    return new Advancement({
-                        id: data.advancement_id,
-                        crafter: new Crafter({
-                            id: data.crafter_id, 
-                            role: data.crafter_role, 
-                            nickname: data.crafter_nickname
-                        }),
-                        // @ts-ignore
-                        resource: new Resource({
-                            id: data.resource_id,
-                            type: data.resource_type,
-                            name: data.resource_name,
-                            emoji: data.resource_emoji,
-                        }),
-                        discoveredAt: new Date(data.advancement_discovered_at),
-                    })
-                }))
+                resolve(data.map(toAdvancement))
             })
         })
     }
