@@ -71,21 +71,52 @@ export async function getResource(resource_id) {
  * 
  * @param {Number} resource1_id 
  * @param {Number} resource2_id
- * @param {Resource} result 
+ * @param {Number} combinaison_result_id 
  * @returns {Promise<Combinaison>}
  */
-export async function addCombinaison(resource1_id,resource2_id,result) {
+export async function addCombinaisonExistingResult(resource1_id,resource2_id,combinaison_result_id) {
   const url =
-    `${BACKEND_URL}/api/resource?` +
-    new URLSearchParams({
-      resource1_id: resource1_id.toString(),
-      resource2_id: resource2_id.toString(),
-      result: result.toString(),
-    }).toString();
+    `${BACKEND_URL}/api/combinaison`; 
 
   return await fetch(url, {
-    method: "GET",
+    method: "POST",
     headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      resource1: resource1_id.toString(),
+      resource2: resource2_id.toString(),
+      result: combinaison_result_id.toString(),
+    })
+  })
+  .then((response) => {
+    if (!response.ok) {
+      return Promise.reject(new Error(`Response status: ${response.status}`));
+    }
+    return response.json();
+  })
+  .then((result) => {
+    return Promise.resolve(new Combinaison(result))
+  })
+}
+
+/**
+ * 
+ * @param {Number} resource1_id 
+ * @param {Number} resource2_id
+ * @param {Resource} combinaison_result 
+ * @returns {Promise<Combinaison>}
+ */
+export async function addCombinaisonCustomResult(resource1_id, resource2_id, combinaison_result){
+  const url =
+    `${BACKEND_URL}/api/combinaison`; 
+
+  return await fetch(url, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      resource1: resource1_id.toString(),
+      resource2: resource2_id.toString(),
+      result: JSON.stringify(combinaison_result),
+    })
   })
   .then((response) => {
     if (!response.ok) {
