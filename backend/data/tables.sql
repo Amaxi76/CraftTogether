@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS crafter (
 
 CREATE TABLE IF NOT EXISTS password_reset_token (
     id INTEGER PRIMARY KEY,
-    user_id INTEGER NOT NULL REFERENCES crafter(id) ON DELETE CASCADE,
+    crafter_id INTEGER NOT NULL REFERENCES crafter(id) ON DELETE CASCADE,
     token_hash TEXT NOT NULL UNIQUE,
     expire_at INTEGER NOT NULL,
     used_at INTEGER
