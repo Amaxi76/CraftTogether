@@ -3,3 +3,11 @@
 @theme {
   --background-image-side-effect: url("./side_effect2.png");
 }
+
+.danger {
+  animation: shake 0.15s infinite;
+}
+@keyframes shake {
+  0%, 100% { rotate: -5deg; }
+  50%      { rotate: 5deg; }
+}

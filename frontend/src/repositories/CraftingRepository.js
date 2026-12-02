@@ -23,7 +23,7 @@ export async function getCombinaison(_resource1, _resource2) {
     resource2 = _resource2;
   }
   const url =
-    `${BACKEND_URL}/api/combinaison?` +
+    `${BACKEND_URL}/combinaison?` +
     new URLSearchParams({
       resource1Id: resource1.id.toString(),
       resource2Id: resource2.id.toString(),
@@ -54,7 +54,7 @@ export async function getCombinaison(_resource1, _resource2) {
  */
 export async function getResource(resource_id) {
   const url =
-    `${BACKEND_URL}/api/resource?` +
+    `${BACKEND_URL}/resource?` +
     new URLSearchParams({
       resource_id: resource_id.toString(),
     }).toString();
@@ -83,7 +83,7 @@ export async function getResource(resource_id) {
  */
 export async function addCombinaisonExistingResult(resource1_id,resource2_id,combinaison_result_id) {
   const url =
-    `${BACKEND_URL}/api/combinaison`; 
+    `${BACKEND_URL}/combinaison`; 
 
   return await fetch(url, {
     method: "POST",
@@ -115,7 +115,7 @@ export async function addCombinaisonExistingResult(resource1_id,resource2_id,com
  */
 export async function addCombinaisonCustomResult(resource1_id, resource2_id, combinaison_result){
   const url =
-    `${BACKEND_URL}/api/combinaison`; 
+    `${BACKEND_URL}/combinaison`; 
 
   return await fetch(url, {
     method: "POST",

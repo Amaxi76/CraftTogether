@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { initDust } from '../assets/workbench_effects/dust.js'
 import { initLightFlicker } from '../assets/workbench_effects/light_manager.js'
 
@@ -9,6 +9,9 @@ import nightOnly from '../assets/night/night_onlylight3.png'
 import nightNo from '../assets/night/night_nolight3.png'
 import { getCombinaison } from '@/repositories/CraftingRepository.js'
 import Resource from '@/viewmodels/Resource.js'
+import ResourceOnTable from '@/components/ResourceOnTable.vue'
+import ResourceInList from '@/components/ResourceInList.vue'
+import { fuse, PRESETS } from '@/assets/fusion_lib_v3.js'
 
 const hour = new Date().getHours()
 const isDay = ref(hour >= 7 && hour <= 18)
@@ -22,6 +25,17 @@ const resources = ref({
   5: { type: 'basic', name: 'Tornade', emoji: '🌪️', crafter: null },
 })
 
+const elements = new Map()
+
+function getElement(instance) {
+  return elements.get(instance.uid)
+}
+
+function setElement(uid, component) {
+  if (component) elements.set(uid, component.$el)
+  else elements.delete(uid)
+}
+
 // Exemplaires posés sur l'établi : uid = l'exemplaire, id = la ressource
 let nextUid = 0
 function createInstance(id, x, y) {
@@ -31,12 +45,10 @@ function createInstance(id, x, y) {
 const visibleResources = ref([createInstance(5, 10, 10), createInstance(1, 120, 10)])
 const grabbed = ref(null)
 const errorMessage = ref('')
-let grabbedElement = null
 let offset = { x: 0, y: 0 }
 
 function grabResource(instance, event) {
   if (event.button !== 0 || instance.pending) return
-  grabbedElement = event.currentTarget
   offset = {
     x: event.clientX - instance.position.x,
     y: event.clientY - instance.position.y,
@@ -48,15 +60,25 @@ function moveResource(event) {
   if (!grabbed.value) return
   grabbed.value.position.x = event.clientX - offset.x
   grabbed.value.position.y = event.clientY - offset.y
+  grabbed.value.danger = isInSidebar(getElement(grabbed.value))
+}
+
+function isInSidebar(el){
+  return el.getBoundingClientRect().left > window.innerWidth - 300
 }
 
 function releaseResource() {
   if (!grabbed.value) return
   const source = grabbed.value
-  const target = findOverlapping(grabbedElement)
+  const target = findOverlapping(getElement(source))
   grabbed.value = null
-  grabbedElement = null
-  if (target) fuseResources(source, target)
+  if (target) {
+    fuseResources(source, target)
+  } else {
+    if (isInSidebar(getElement(source))){
+      visibleResources.value = visibleResources.value.filter(e => e !== source)
+    }
+  }
 }
 
 function findOverlapping(element) {
@@ -76,6 +98,24 @@ function toViewModel(id) {
   return new Resource({ ...resources.value[id], id })
 }
 
+function detach(instance) {
+  const element = getElement(instance)
+  const rect = element.getBoundingClientRect()
+  const clone = element.cloneNode(true)
+  clone.classList.remove('resource', 'grabbed', 'animate-pulse', 'opacity-50')
+  clone.removeAttribute('data-uid')
+  Object.assign(clone.style, {
+    position: 'fixed',
+    left: `${rect.left}px`,
+    top: `${rect.top}px`,
+    transform: 'none',
+    zIndex: 30,
+  })
+  document.body.appendChild(clone)
+  visibleResources.value = visibleResources.value.filter((r) => r.uid !== instance.uid)
+  return clone
+}
+
 async function fuseResources(source, target) {
   source.pending = true
   target.pending = true
@@ -91,15 +131,18 @@ async function fuseResources(source, target) {
     resources.value[result.id] = {
       type: result.type,
       name: result.name,
-      emoji: result.emoji ?? result.emojie,
+      emoji: result.emoji,
       crafter: result.crafter,
     }
+    const a = detach(source)
+    const b = detach(target)
+    await fuse(a, b, (x, y) => createResource(result.id, x, y), PRESETS.spiral)
 
     // Remplace les deux ingrédients par le résultat, à la place de la cible
-    visibleResources.value = visibleResources.value.filter(
-      (r) => r.uid !== source.uid && r.uid !== target.uid,
-    )
-    visibleResources.value.push(createInstance(result.id, target.position.x, target.position.y))
+    // visibleResources.value = visibleResources.value.filter(
+    //   (r) => r.uid !== source.uid && r.uid !== target.uid,
+    // )
+    // visibleResources.value.push(createInstance(result.id, target.position.x, target.position.y))
   } catch (error) {
     console.error(error)
     errorMessage.value = 'La fusion a échoué : ' + error.message
@@ -108,10 +151,27 @@ async function fuseResources(source, target) {
   }
 }
 
+
 // Clic dans le panneau : pose un nouvel exemplaire sur l'établi
-function spawnResource(id) {
-  const shift = (nextUid % 8) * 30
-  visibleResources.value.push(createInstance(id, 200 + shift, 200 + shift))
+function spawnResource(id, event) {
+  offset = { x: 20, y: 20 }
+  grabbed.value = addResource(id, event.clientX - offset.x, event.clientY - offset.y)
+}
+
+function addResource(id, x, y) {
+  visibleResources.value.push(createInstance(id, x, y))
+  return visibleResources.value.at(-1)
+}
+
+
+async function createResource(id, x, y) {
+  const instance = addResource(id, x, y)
+  await nextTick()
+  const element = getElement(instance)
+  instance.position.x = x - element.offsetWidth / 2
+  instance.position.y = y - element.offsetHeight / 2
+  await nextTick()
+  return element.firstElementChild
 }
 
 const onlyLightSrc = computed(() => (isDay.value ? dayOnly : nightOnly))
@@ -140,21 +200,16 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div
-    v-for="instance in visibleResources"
+  <ResourceOnTable :ref="(component) => setElement(instance.uid, component)"
+  v-for="instance in visibleResources"
     :key="instance.uid"
     :data-uid="instance.uid"
-    class="resource absolute left-0 top-0 flex flex-col items-center text-white select-none will-change-transform"
-    :class="[
-      grabbed?.uid === instance.uid ? 'z-30 cursor-grabbing brightness-200' : 'z-20 cursor-grab',
-      { 'animate-pulse opacity-50': instance.pending },
-    ]"
-    :style="{ transform: `translate3d(${instance.position.x}px, ${instance.position.y}px, 0)` }"
-    @mousedown.prevent="grabResource(instance, $event)"
-  >
-    <span class="text-5xl">{{ resources[instance.id].emoji }}</span>
-    <span class="text-2xl">{{ resources[instance.id].name }}</span>
-  </div>
+    :grabbed="grabbed" 
+    :instance="instance" 
+    :grab-resource="grabResource"
+    :resources="resources"
+    >
+  </ResourceOnTable>
 
   <div class="fixed inset-0 w-screen h-screen isolate">
     <img ref="onlyLightEl" :src="onlyLightSrc" class="layer-img mix-blend-screen">
@@ -163,16 +218,10 @@ onUnmounted(() => {
 
   <div class="h-screen absolute right-0 w-100 top-0 drop-shadow-xl bg-side-effect bg-cover bg-no-repeat">
     <div class="flex flex-col ml-40">
-      <button
+    <ResourceInList
         v-for="(resource, id) in resources"
-        :key="id"
-        type="button"
-        class="text-left text-white p-5 text-2xl cursor-pointer"
-        @click="spawnResource(id)"
-      >
-        <span>{{ resource.emoji }}</span>
-        <span>{{ resource.name }}</span>
-      </button>
+        :key="id" :emoji="resource.emoji" :name="resource.name" :spawn-resource="spawnResource" :ressource-id="id">
+    </ResourceInList>
     </div>
   </div>
 
@@ -188,5 +237,8 @@ onUnmounted(() => {
 
 .layer-img {
   @apply absolute inset-0 w-full h-full object-cover select-none pointer-events-none;
+}
+.grabbed {
+  @apply cursor-grabbing -translate-y-3;
 }
 </style>
