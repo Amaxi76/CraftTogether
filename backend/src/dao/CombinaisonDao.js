@@ -80,7 +80,7 @@ export default class CombinaisonDao extends Dao {
      * @param {number} resource2Id
      * @returns {Promise<Combinaison | null>}
      */
-    async findByIngredient(resource1Id, resource2Id) {
+    async findByIngredients(resource1Id, resource2Id) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
                 SELECT ${COLUMNS.join(", ")}

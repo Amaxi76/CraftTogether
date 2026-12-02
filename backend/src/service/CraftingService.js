@@ -28,11 +28,14 @@ export default class CraftingService {
     }
     
     /** 
-     * @param {number} resource1Id
-     * @param {number} resource2Id
+     * @param {number} combinaison
+     * @return {Promise<Combinaison | null>}
      */
-    async getCombinaison(resource1Id, resource2Id) {
-        return await this.combinaisonDao.findByIngredient(resource1Id, resource2Id)
+    async getCombinaison(combinaison) {
+        return await this.combinaisonDao.findByIngredients(
+            combinaison.resource1.id,
+            combinaison.resource2.id,
+        )
     }
 
     /**

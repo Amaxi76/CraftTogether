@@ -3,6 +3,41 @@ import Dao from "./Dao.js"
 import Resource from "../models/Resource.js"
 import Crafter from "../models/Crafter.js"
 
+const COLUMNS = [
+    "resource_id",
+    "resource_type",
+    "resource_name",
+    "resource_emoji",
+    "crafter_id",
+    "crafter_role",
+    "crafter_nickname"
+]
+
+/**
+ * @param {object} data
+ * @param {number} data.resource_id
+ * @param {string} data.resource_type
+ * @param {string} data.resource_name
+ * @param {string} data.resource_emoji
+ * @param {number} data.crafter_id
+ * @param {"user" | "admin"} data.crafter_role
+ * @param {string} data.crafter_nickname
+ * @returns 
+ */
+function toResource(data) {
+    return new Resource({
+        id: data.resource_id,
+        type: data.resource_type,
+        name: data.resource_name,
+        emoji: data.resource_emoji,
+        crafter: data.crafter_id === null ? null : new Crafter({
+            id: data.crafter_id, 
+            role: data.crafter_role, 
+            nickname: data.crafter_nickname
+        })
+    })
+}
+
 /**
  * @extends {Dao<Resource>}
  */
@@ -22,20 +57,36 @@ export default class ResourceDao extends Dao {
     }
 
     /**
+     * @param {string} name
+     * @returns {Promise<Resource | null>}
+     */
+    async findByName(name) {
+        return new Promise((resolve, reject) => {
+            const statement = this.connection.prepare(`
+                SELECT ${COLUMNS.join(", ")}
+                FROM joined_resource
+                WHERE resource_name = ?
+            `)
+            statement.get([name], (err, data) => {
+                if (err) {
+                    return reject(err)
+                }
+                if (data) {
+                    return resolve(toResource(data))
+                }
+                return resolve(null)
+            })
+        })
+    }
+
+    /**
      * @param {number} id
      * @returns {Promise<Resource | null>}
      */
     async findById(id) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
-                SELECT 
-                    resource_id,
-                    resource_type,
-                    resource_name,
-                    resource_emoji,
-                    crafter_id,
-                    crafter_role,
-                    crafter_nickname
+                SELECT ${COLUMNS.join(", ")}
                 FROM joined_resource
                 WHERE resource_id = ?
             `)
@@ -44,17 +95,7 @@ export default class ResourceDao extends Dao {
                     return reject(err)
                 }
                 if (data) {
-                    return resolve(new Resource({
-                        id: data.resource_id,
-                        type: data.resource_type,
-                        name: data.resource_name,
-                        emoji: data.resource_emoji,
-                        crafter: data.crafter_id === null ? null : new Crafter({
-                            id: data.crafter_id, 
-                            role: data.crafter_role, 
-                            nickname: data.crafter_nickname
-                        })
-                    }))
+                    return resolve(toResource(data))
                 }
                 return resolve(null)
             })
@@ -67,33 +108,14 @@ export default class ResourceDao extends Dao {
     async findAll() {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
-                SELECT 
-                    resource_id, 
-                    resource_type, 
-                    resource_name, 
-                    resource_emoji, 
-                    crafter_id, 
-                    crafter_role,
-                    crafter_nickname
+                SELECT ${COLUMNS.join(", ")}
                 FROM joined_resource
             `)
             statement.all((err, data) => {
                 if (err) {
                     return reject(err)
                 }
-                resolve(data.map((data) => {
-                    return new Resource({
-                        id: data.resource_id,
-                        type: data.resource_type,
-                        name: data.resource_name,
-                        emoji: data.resource_emoji,
-                        crafter: data.crafter_id === null ? null : new Crafter({
-                            id: data.crafter_id, 
-                            role: data.crafter_role, 
-                            nickname: data.crafter_nickname
-                        })
-                    })
-                }))
+                resolve(data.map(toResource))
             })
         })
     }

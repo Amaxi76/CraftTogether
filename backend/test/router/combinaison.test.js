@@ -14,7 +14,7 @@ describe("combinaison", () => {
     test("GET /combinaison", async () => {
         const response = await request(app)
             .get("/combinaison")
-            .query({ resource1: 1, resource2: 2 })
+            .query({ resource1Id: 1, resource2Id: 2 })
 
         assert.equal(response.status, 200)
         assert.deepEqual(response.body, {
