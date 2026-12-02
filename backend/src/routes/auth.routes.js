@@ -1,23 +1,14 @@
 import express from "express";
-import AuthController from "../controllers/auth.controller.js";
-import requireAuth from "../middlewares/auth.middleware.js"
+import { authController, requireAuth } from "../../container.js";
 
-const router = express.Router();
+export function createAuthRouter() {
+    return express.Router()
+	.get("/me", requireAuth, authController.me)
 
-// GET routes
-router.get("/me", requireAuth, AuthController.me)
-
-// POST routes
-router.post("/signup", AuthController.signup)
-
-router.post("/signin", AuthController.signin)
-
-router.post("/signout", AuthController.signout)
-
-router.post("/forgot-password", AuthController.forgotPassword)
-
-router.post("/reset-password", AuthController.resetPassword)
-
-router.post("/change-password", requireAuth, AuthController.changePassword)
-
-export default router;
+	.post("/signup", authController.signup)
+	.post("/signin", authController.signin)
+	.post("/signout", authController.signout)
+	.post("/forgot-password", authController.forgotPassword)
+	.post("/reset-password", authController.resetPassword)
+	.post("/change-password", requireAuth, authController.changePassword)
+}
