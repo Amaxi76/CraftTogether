@@ -80,6 +80,29 @@ export default class ResourceDao extends Dao {
     }
 
     /**
+     * @param {string} name
+     * @returns {Promise<Resource[]>}
+     */
+    async findAllByName(name) {
+        return new Promise((resolve, reject) => {
+            const statement = this.connection.prepare(`
+                SELECT ${COLUMNS.join(", ")}
+                FROM joined_resource
+                WHERE LOWER(resource_name) LIKE ?
+            `)
+            statement.all([`%${name.toLocaleLowerCase()}%`], (err, data) => {
+                if (err) {
+                    return reject(err)
+                }
+                if (data.length === 0) {
+                    return resolve([])
+                }
+                return resolve(data.map(toResource))
+            })
+        })
+    }
+
+    /**
      * @param {number} id
      * @returns {Promise<Resource | null>}
      */

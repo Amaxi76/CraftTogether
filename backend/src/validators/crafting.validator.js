@@ -1,3 +1,4 @@
+import createError from "http-errors"
 import Combinaison from "../models/Combinaison.js"
 import Crafter from "../models/Crafter.js"
 import Resource from "../models/Resource.js"
@@ -7,139 +8,119 @@ const ID_REGEX = /^\d+$/
 
 /**
  * @param {object} query
- * @returns {Combinaison | null}
+ * @returns {Combinaison}
  */
 const validateExistingCombinaison = (query) => {
     const resource1 = validateResourceId(query.resource1Id)
     const resource2 = validateResourceId(query.resource2Id)
-
-    if (someVoid([resource1, resource2])) {
-        return null
-    }
     return new Combinaison({ resource1, resource2 })
 }
 
 /**
  * @param {object} body
- * @returns {Combinaison | null}
+ * @returns {Combinaison}
  */
-const validateNewCombinaison = (body) => {
+const validateNewCombinaisonWithExistingResult = (body) => {
     const resource1 = validateResourceId(body.resource1Id)
     const resource2 = validateResourceId(body.resource2Id)
-    const newResult = validateNewResource(body.result)
-    const existingResult = validateResourceId(body.resultId)
+    const result = validateResourceId(body.resultId)
     const crafter = validateCrafterId(body.crafterId)
+    return new Combinaison({ resource1, resource2, result, crafter })
+}
 
-    if (someVoid([crafter, resource1, resource2]) && allVoid([newResult, existingResult])) {
-        return null
-    }
-    const result = newResult || existingResult
+/**
+ * @param {object} body
+ * @returns {Combinaison}
+ */
+const validateNewCombinaisonWithNewResult = (body) => {
+    const resource1 = validateResourceId(body.resource1Id)
+    const resource2 = validateResourceId(body.resource2Id)
+    const result = validateNewResource(body.result)
+    const crafter = validateCrafterId(body.crafterId)
     return new Combinaison({ resource1, resource2, result, crafter })
 }
 
 /**
  * @param {any} crafterId
- * @returns {Crafter | null}
+ * @returns {Crafter}
  */
 const validateCrafterId = (crafterId) => {
-    const id = validateId(crafterId)
-
-    if (id === null) {
-        return null
-    }
-    return new Crafter({ id })
+    return new Crafter({ id: validateId(crafterId) })
 }
 
 /**
  * @param {any} resourceId
- * @returns {number | null}
+ * @returns {number}
  */
 const validateResourceId = (resourceId) => {
-    const id = validateId(resourceId)
-
-    if (id === null) {
-        return null
-    }
-    return new Resource({ id })
+    return new Resource({ id: validateId(resourceId) })
 }
 
 /**
  * @param {any} id
- * @returns {number | null}
+ * @returns {number}
  */
 const validateId = (id) => {
     if (ID_REGEX.test(id)) {
         return Number.parseInt(id)
     }
     if (!Number.isInteger(id) || id <= 0) {
-        return null
+        throw createError(400, `L'id '${id}' est invalide`)
     }
     return id
 }
 
 /**
  * @param {any} resource
- * @returns {Resource | null}
+ * @returns {Resource}
  */
 const validateNewResource = (resource) => {
     if (typeof resource !== "object") {
-        return null
+        throw createError(400, "Une ressource doit être un objet")
     }
-    const name = validateResourceName(resource.name)
-    const emoji = validateResourceEmoji(resource.emoji)
-
-    if (name === null || emoji === null) {
-        return null
-    }
-    return new Resource({ name, emoji })
-}
-
-/**
- * @param {any} emoji
- * @returns {string | null}
- */
-const validateResourceEmoji = (emoji) => {
-    if (typeof emoji !== "string") {
-        return null
-    }
-    const trimmedEmoji = emoji.trim()
-
-    if (!EMOJI_REGEX.test(trimmedEmoji)) {
-        return null
-    }
-    return trimmedEmoji
+    return new Resource({
+        name: validateResourceName(resource.name),
+        emoji: validateResourceEmoji(resource.emoji),
+    })
 }
 
 /**
  * @param {any} name
- * @returns {string | null}
+ * @returns {string}
  */
 const validateResourceName = (name) => {
     if (typeof name !== "string") {
-        return null
+        throw createError(400, "Un nom de ressource doit être une chaîne de caractère")
     }
     const trimmedName = name.trim()
 
     if (trimmedName.length === 0) {
-        return null
+        throw createError(400, "Un nom de ressource ne peut pas être un chaîne vide")
     }
     return trimmedName
 }
 
 /**
- * @param {any[]} args
- * @returns {boolean}
+ * @param {any} emoji
+ * @returns {string}
  */
-const someVoid = (args) => {
-    return args.some((arg) => !arg)
+const validateResourceEmoji = (emoji) => {
+    if (typeof emoji !== "string") {
+        throw createError(400, "Un émoji doit être une chaîne de caractère")
+    }
+    const trimmedEmoji = emoji.trim()
+
+    if (!EMOJI_REGEX.test(trimmedEmoji)) {
+        throw createError(400, "Un émoji doit être une chaîne contenant uniquement des émojis")
+    }
+    return trimmedEmoji
 }
 
-/**
- * @param {any[]} args
- * @returns {boolean}
- */
-const allVoid = (args) => {
-    return args.every((arg) => !arg)
+export {
+    validateNewCombinaisonWithExistingResult,
+    validateCrafterId,
+    validateResourceId,
+    validateResourceName,
+    validateNewCombinaisonWithNewResult,
+    validateExistingCombinaison,
 }
-
-export { validateNewCombinaison, validateExistingCombinaison }
