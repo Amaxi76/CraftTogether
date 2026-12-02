@@ -5,22 +5,30 @@ export default class Crafter extends Model {
 
     /**
      * @param {object} data
-     * @param {number} data.id
+     * @param {number | null} [data.id=null]
      * @param {string} data.email
-     * @param {string | null} [data.password_hash=null]
-     * @param {"user" | "admin"} [data.role='user']
+     * @param {string | null} [data.passwordHash=null]
+     * @param {"user" | "admin"} [data.role="user"]
      * @param {string} data.nickname
-     * @param {string | null} [data.created_at=null]
-     * @param {string | null} [data.updated_at=null]
+     * @param {string | null} [data.createdAt=null]
+     * @param {string | null} [data.updatedAt=null]
      */
-    constructor({ id, email, password_hash = null, role="user", nickname, created_at = null, updated_at = null }) {
-        super({ id })
-        this.email = email
-        this.passwordHash = password_hash
-        this.role = role
-        this.nickname = nickname
-        this.createdAt = created_at
-        this.updatedAt = updated_at
+    constructor({
+        id = null,
+        email,
+        passwordHash = null,
+        role = "user",
+        nickname,
+        createdAt = null,
+        updatedAt = null,
+    }) {
+        super({ id });
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.role = role;
+        this.nickname = nickname;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
     }
 
     /**
@@ -38,14 +46,14 @@ export default class Crafter extends Model {
      */
     clone() {
         return new Crafter({
-            id: this.id, 
+            id: this.id,
             email: this.email,
-            password_hash: this.passwordHash,
-            role: this.role, 
+            passwordHash: this.passwordHash,
+            role: this.role,
             nickname: this.nickname,
-            created_at: this.createdAt,
-            updated_at: this.updatedAt
-        })
+            createdAt: this.createdAt,
+            updatedAt: this.updatedAt,
+        });
     }
 
     /**

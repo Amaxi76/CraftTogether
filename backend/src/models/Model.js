@@ -3,9 +3,9 @@ export default class Model {
     
     /**
      * @param {object} data
-     * @param {number} data.id
+     * @param {number | null} [data.id]
      */
-    constructor({ id }) {
+    constructor({ id = null}) {
         if (new.target === Model) {
             throw new Error("Model is an abstract class")
         }
