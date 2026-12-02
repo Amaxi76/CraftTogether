@@ -32,9 +32,9 @@ export function createCombinaisonRouter(connection) {
 
     /**
      * @openapi
-     * /combinaison:
+     * /combinaison/new:
      *   post:
-     *     summary: Ajouter une nouvelle combinaison de ressource
+     *     summary: Ajouter une nouvelle combinaison de ressource avec une nouvelle ressource
      *     requestBody:
      *       required: true
      *       content:
@@ -53,6 +53,43 @@ export function createCombinaisonRouter(connection) {
      *                 example: 1
      *               result:
      *                 $ref: '#/components/schemas/Resource'
+     *     responses:
+     *       200:
+     *         description: La combinaison trouvée
+     *         content:
+     *           application/json:
+     *             schema:
+     *               $ref: '#/components/schemas/Advancement'
+     *       400:
+     *         description: |
+     *           - Au moins une des ressources n'existe pas
+     *           - Le crafter n'existe pas
+     *           - La combinaison existe déjà
+     *           - La combinaison ne peut pas être façonné par le même crafter qui a façonné les ingrédients
+     */
+    router.post("/new", controller.addCombinaisonWithNewResult)
+
+    /**
+     * @openapi
+     * /combinaison/existing:
+     *   post:
+     *     summary: Ajouter une nouvelle combinaison de ressource avec une ressource existante
+     *     requestBody:
+     *       required: true
+     *       content:
+     *         application/json:
+     *           schema:
+     *             type: object
+     *             properties:
+     *               crafterId:
+     *                 type: number
+     *                 example: 2
+     *               resource1Id:
+     *                 type: number
+     *                 example: 1
+     *               resource2Id:
+     *                 type: number
+     *                 example: 1
      *               resultId:
      *                 type: number
      *                 example: 1
@@ -62,7 +99,7 @@ export function createCombinaisonRouter(connection) {
      *         content:
      *           application/json:
      *             schema:
-     *               $ref: '#/components/schemas/Combinaison'
+     *               $ref: '#/components/schemas/Advancement'
      *       400:
      *         description: |
      *           - Au moins une des ressources n'existe pas
@@ -70,6 +107,6 @@ export function createCombinaisonRouter(connection) {
      *           - La combinaison existe déjà
      *           - La combinaison ne peut pas être façonné par le même crafter qui a façonné les ingrédients
      */
-    router.post("/", controller.addCombinaison)
+    router.post("/existing", controller.addCombinaisonWithExistingResult)
     return router
 }

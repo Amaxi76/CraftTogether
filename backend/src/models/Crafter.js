@@ -20,10 +20,6 @@ import Model from "./Model.js"
 *           type: string
 *           description: Le pseudo du crafter
 *           example: "morgan"
-*         password:
-*           type: string
-*           description: Le mot de passe du crafter
-*           example: "1234"
 */
 export default class Crafter extends Model {
 

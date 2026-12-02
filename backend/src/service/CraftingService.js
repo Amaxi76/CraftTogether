@@ -21,10 +21,11 @@ export default class CraftingService {
     }
     
     /** 
-     * @param {number} crafterId
+     * @param {Crafter} crafter
+     * @returns {Promise<Crafter | null>}
      */
-    async getCrafter(crafterId) {
-        return await this.crafterDao.findById(crafterId)
+    async getCrafter(crafter) {
+        return await this.crafterDao.findById(crafter.id)
     }
     
     /** 
@@ -46,53 +47,74 @@ export default class CraftingService {
     }
 
     /**
-     * @param {number} id
+     * @param {Resource} resource
      * @returns {Promise<Resource | null>}
      */
-    async getResource(id) {
-        return await this.resourceDao.findById(id)
+    async getResource(resource) {
+        return await this.resourceDao.findById(resource.id)
     }
 
     /**
-     * @param {number} crafterId
-     * @param {number} resource1Id
-     * @param {number} resource2Id
+     * @param {Resource} resource
+     * @returns {Promise<Resource | null>}
+     */
+    async getResourceByName(resource) {
+        return await this.resourceDao.findByName(resource.name)
+    }
+
+    /**
+     * @param {string} resource
+     * @returns {Promise<Resource[]>}
+     */
+    async getResourcesByName(name) {
+        return await this.resourceDao.findAllByName(name)
+    }
+
+    /**
+     * @param {Crafter} crafter
+     * @param {Resource} resource1
+     * @param {Resource} resource2
      * @param {Resource} result
      */
-    async addCombinaison(crafterId, resource1Id, resource2Id, result) {
-        return await this.combinaisonDao.insert(new Combinaison({
-            resource1: new Resource({ id: resource1Id }),
-            resource2: new Resource({ id: resource2Id }),
-            result: new Resource({ ...result, crafter: new Crafter({ id: crafterId })}),
-        }))
+    async addCombinaison(combinaison) {
+        return await this.combinaisonDao.insert(combinaison)
     }
 
     /**
-     * @param {Resource} resource 
+     * @param {Combinaison} combinaison 
      * @returns {Promise<Resource | null>}
      */
-    async addResource(resource, crafter) {
-        return await this.resourceDao.findById(resource.id).then((m) => {
-            if (m === null) {
-                return this.resourceDao.insert(new Resource({ ...resource, crafter }))
-            }
-            return Promise.resolve(m)
-        })
+    async addCombinaisonResult(combinaison) {
+        const result = await this.resourceDao.insert(new Resource({
+            ...combinaison.result,
+            crafter: combinaison.crafter
+        }))
+        return new Combinaison({ ...combinaison.clone(), result })
     }
 
     /**
-     * @param {number} crafterId
-     * @param {Resource} resource
+     * @param {Combinaison} combinaison
+     * @returns {Promise<Advancement | null>}
      */
-    async addAdvancement(crafterId, resource) {
-        const advancement = await this.advancementDao.findByCrafterAndResource(crafterId, resource.id)
-
+    async addAdvancement(combinaison) {
+        const advancement = await this.advancementDao.findByCrafterAndResource(
+            combinaison.crafter.id,
+            combinaison.result.id,
+        )
         if (advancement !== null) {
             return advancement
         }
         return await this.advancementDao.insert(new Advancement({
-            crafter: new Crafter({ id: crafterId }),
-            resource,
-        }))
+            crafter: combinaison.crafter,
+            resource: combinaison.result,
+         }))
+    }
+
+    /**
+     * @param {Crafter} crafter
+     * @returns {Promise<Advancement[]>}
+     */
+    getAdvancements(crafter) {
+        return this.advancementDao.findAllByCrafterId(crafter.id)
     }
 }
