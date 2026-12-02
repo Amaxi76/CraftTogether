@@ -1,22 +1,28 @@
-const createRequireAuth = (crafterRepository) => async (req, res, next) => {
-	if (!req.session?.crafterId) {
-		return res.status(401).json({ error: "Vous n'êtes pas connecté." });
-	}
+import CrafterRepository from "../repositories/crafter.repository.js";
 
-	let crafter;
-	try {
-		crafter = await crafterRepository.findById(req.session.crafterId);
-	} catch (error) {
-		return next(error);
-	}
+const createRequireAuth = (connection) => {
+	const crafterRepository = new CrafterRepository(connection);
 
-	if (!crafter) {
-		req.session.destroy(() => {});
-		return res.status(401).json({ error: "Session invalide." });
-	}
+	return async (req, res, next) => {
+		if (!req.session?.crafterId) {
+			return res.status(401).json({ error: "Vous n'êtes pas connecté." });
+		}
 
-	req.crafter = crafter;
-	return next();
+		let crafter;
+		try {
+			crafter = await crafterRepository.findById(req.session.crafterId);
+		} catch (error) {
+			return next(error);
+		}
+
+		if (!crafter) {
+			req.session.destroy(() => {});
+			return res.status(401).json({ error: "Session invalide." });
+		}
+
+		req.crafter = crafter;
+		return next();
+	};
 };
 
 export default createRequireAuth;
