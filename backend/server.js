@@ -2,6 +2,8 @@ import "dotenv/config"
 import express from "express"
 import { createRouter } from "./src/router/index.js"
 import Database from "./src/database/Database.js"
+import cors from "cors";
+
 
 const SERVER_HOSTNAME = process.env.SERVER_HOSTNAME
 const SERVER_PORT = process.env.SERVER_PORT
@@ -23,6 +25,7 @@ export async function createDatabase() {
 
 export function createApp(connection) {
     const app = express()
+    app.use(cors({ origin: "http://localhost:5173" }));
     app.set("view engine", "ejs")
     app.use(express.json());
     app.use("/", createRouter(connection))

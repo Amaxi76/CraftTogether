@@ -1,25 +1,32 @@
 // @ts-check
 
-import "dotenv/config";
 import Combinaison from "../viewmodels/Combinaison";
 import Resource from "@/viewmodels/Resource";
 
-const BACKEND_URL = process.env.BACKEND_URL;
+const BACKEND_URL = "http://localhost:3000";
 
 async function getData() {}
 
 /**
  *
- * @param {Resource} resource1
- * @param {Resource} resource2
+ * @param {Resource} _resource1
+ * @param {Resource} _resource2
  * @returns {Promise<Combinaison>}
  */
-export async function getCombinaison(resource1, resource2) {
+export async function getCombinaison(_resource1, _resource2) {
+  let resource1,resource2;
+  if (_resource1 > _resource2) {
+    resource1 = _resource2;
+    resource2 = _resource1;
+  }else {
+    resource1 = _resource1;
+    resource2 = _resource2;
+  }
   const url =
     `${BACKEND_URL}/api/combinaison?` +
     new URLSearchParams({
-      resource1: resource1.id.toString(),
-      resource2: resource2.id.toString(),
+      resource1Id: resource1.id.toString(),
+      resource2Id: resource2.id.toString(),
     }).toString();
 
   return fetch(url, {
@@ -82,8 +89,9 @@ export async function addCombinaisonExistingResult(resource1_id,resource2_id,com
     method: "POST",
     headers: {"Content-Type": "application/json"},
     body: JSON.stringify({
-      resource1: resource1_id.toString(),
-      resource2: resource2_id.toString(),
+      crafterId: 2,
+      resource1Id: resource1_id.toString(),
+      resource2Id: resource2_id.toString(),
       result: combinaison_result_id.toString(),
     })
   })
@@ -113,8 +121,9 @@ export async function addCombinaisonCustomResult(resource1_id, resource2_id, com
     method: "POST",
     headers: {"Content-Type": "application/json"},
     body: JSON.stringify({
-      resource1: resource1_id.toString(),
-      resource2: resource2_id.toString(),
+      crafterId: 2,
+      resource1Id: resource1_id.toString(),
+      resource2Id: resource2_id.toString(),
       result: JSON.stringify(combinaison_result),
     })
   })
