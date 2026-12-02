@@ -129,11 +129,11 @@
   "paths": {
     "/combinaison": {
       "get": {
-        "summary": "Recherche une combinaison de ressources",
+        "summary": "Rechercher une combinaison de ressource",
         "parameters": [
           {
             "in": "query",
-            "name": "resource1",
+            "name": "resource1Id",
             "required": true,
             "schema": {
               "type": "integer"
@@ -141,7 +141,7 @@
           },
           {
             "in": "query",
-            "name": "resource2",
+            "name": "resource2Id",
             "required": true,
             "schema": {
               "type": "integer"
@@ -165,7 +165,7 @@
         }
       },
       "post": {
-        "summary": "Ajoute une nouvelle combinaison de ressource",
+        "summary": "Ajouter une nouvelle combinaison de ressource",
         "requestBody": {
           "required": true,
           "content": {
@@ -187,6 +187,10 @@
                   },
                   "result": {
                     "$ref": "#/components/schemas/Resource"
+                  },
+                  "resultId": {
+                    "type": "number",
+                    "example": 1
                   }
                 }
               }
@@ -205,10 +209,7 @@
             }
           },
           "400": {
-            "description": "- Au moins une des ressources n'existe pas\n- Le crafter n'existe pas\n"
-          },
-          "403": {
-            "description": "- La combinaison existe déjà\n- Les ingrédients de la combinaison ne peuvent pas être façonnés par le même crafter que la ressource résultante\n"
+            "description": "- Au moins une des ressources n'existe pas\n- Le crafter n'existe pas\n- La combinaison existe déjà\n- La combinaison ne peut pas être façonné par le même crafter qui a façonné les ingrédients\n"
           }
         }
       }

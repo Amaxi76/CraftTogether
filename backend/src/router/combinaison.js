@@ -8,14 +8,14 @@ export function createCombinaisonRouter(connection) {
      * @openapi
      * /combinaison:
      *   get:
-     *     summary: Recherche une combinaison de ressources
+     *     summary: Rechercher une combinaison de ressource
      *     parameters:
      *       - in: query
-     *         name: resource1
+     *         name: resource1Id
      *         required: true
      *         schema: { type: integer }
      *       - in: query
-     *         name: resource2
+     *         name: resource2Id
      *         required: true
      *         schema: { type: integer }
      *     responses:
@@ -34,7 +34,7 @@ export function createCombinaisonRouter(connection) {
      * @openapi
      * /combinaison:
      *   post:
-     *     summary: Ajoute une nouvelle combinaison de ressource
+     *     summary: Ajouter une nouvelle combinaison de ressource
      *     requestBody:
      *       required: true
      *       content:
@@ -53,6 +53,9 @@ export function createCombinaisonRouter(connection) {
      *                 example: 1
      *               result:
      *                 $ref: '#/components/schemas/Resource'
+     *               resultId:
+     *                 type: number
+     *                 example: 1
      *     responses:
      *       200:
      *         description: La combinaison trouvée

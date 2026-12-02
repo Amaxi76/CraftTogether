@@ -1,9 +1,9 @@
-import { Database } from "sqlite3";
+import sqlite3 from "sqlite3";
 
 class Controller {
 
     /**
-     * @param {Database} connection 
+     * @param {sqlite3.Database} connection 
      */
     constructor(connection) {
         if (new.target === Controller) {

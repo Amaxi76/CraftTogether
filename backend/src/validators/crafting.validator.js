@@ -1,6 +1,6 @@
-import Combinaison from "../models/Combinaison"
-import Crafter from "../models/Crafter"
-import Resource from "../models/Resource"
+import Combinaison from "../models/Combinaison.js"
+import Crafter from "../models/Crafter.js"
+import Resource from "../models/Resource.js"
 
 const EMOJI_REGEX = /^\p{Emoji}+$/u
 const ID_REGEX = /^\d+$/
