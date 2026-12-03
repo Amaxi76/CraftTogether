@@ -1,13 +1,20 @@
 @startuml package-backend
 
 package backend {
-    package model
+    package routes
+    package controllers
+    package validators
+    package services
     package dao
-    package service
+    package models
     package database
 
-    service --> dao
-    dao --> model
+    routes --> controllers
+    controllers --> validators
+    controllers --> services
+    validators --> models
+    services --> dao
+    dao --> models
     dao --> database
 }
 

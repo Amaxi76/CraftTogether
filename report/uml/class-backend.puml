@@ -1,7 +1,91 @@
 @startuml class-backend
 
 package backend {
-    package model {
+    package routes {
+        class index {
+            + createAdvancementRouter(sqlite3.Database): Express.Router
+            + createCombinaisonRouter(sqlite3.Database): Express.Router
+            + createSwaggerRouter(sqlite3.Database): Express.Router
+            + createNetworkRouter(sqlite3.Database): Express.Router
+            + createResourceRouter(sqlite3.Database): Express.Router
+        }
+    }
+    package controllers {
+        class CraftingController {
+            - service: CraftingService
+            ----
+            + constructor(sqlite3.Database)
+            .. routes ..
+            + getResourceById(Request, Response, Function)
+            + getResourcesByName(Request, Response, Function)
+            + getCombinaison(Request, Response, Function)
+            + addCombinaisonWithNewResult(Request, Response, Function)
+            + addCombinaisonWithExistingResult(Request, Response, Function)
+            + getAdvancements(Request, Response, Function)
+            .. checkers ..
+            - checkExistingCombinaison(Object)
+            - checkNewCombinaison(Object)
+            - checkCombinaisonWithNewResource(Object)
+            - checkCombinaisonWithExistingResource(Object)
+            - checkDifferentCrafter(Object)
+        }
+        class AuthController {}
+    }
+    package services {
+        class AuthService {
+            - crafterDao: CrafterDao
+            + login(String, String): Crafter
+            + signup(String, String): Crafter
+            + updateNickname(Crafter, String)
+            + updatePassword(Crafter, String)
+        }
+        class CraftingService {
+            - resourceDao: ResourceDao
+            - combinaisonDao: CombinaisonDao
+            - advancementDao: AdvancementDao
+        }
+    }
+    package validators {
+        class CraftingValidator {
+            + {static} validateExistingCombinaison(Any): Combinaison
+            + {static} validateNewCombinaisonWithExistingResult(Any): Combinaison
+            + {static} validateNewCombinaisonWithNewResult(Any): Combinaison
+            + {static} validateCrafterId(Any): Crafter
+            + {static} validateResourceId(Any): Resource
+            + {static} validateResourceName(Any): String
+            + {static} validateResourceEmoji(Any): String
+            - validateId(Any): Number
+            - validateNewResource(Any): Resource
+        }
+        class AuthValidator
+    }
+    package dao {
+        abstract class Dao<T> {
+            - connection: sqlite3.Database
+            + constructor(sqlite3.Database)
+            + {abstract} count(): Promise<Number>
+            + find(T): Promise<T>
+            + {abstract} findById(Number): Promise<T>
+            + {abstract} findAll(): Promise<T[]>
+            + exists(T): Promise<Boolean>
+            + {abstract} insert(T): Promise<T>
+            + save(T): Promise<T>
+            + upsert(T): Promise<T>
+            + {abstract} update(T): Promise<T>
+            + delete(T): Promise<T>
+            + {abstract} deleteById(Number): Promise<T>
+        }
+        class CrafterDao
+        class ResourceDao
+        class CombinaisonDao
+        class AdvancementDao
+
+        Dao <|-- CrafterDao
+        Dao <|-- ResourceDao
+        Dao <|-- CombinaisonDao
+        Dao <|-- AdvancementDao
+    }
+    package models {
         abstract class Model {
             {abstract} + toJson(): String
         }
@@ -22,7 +106,7 @@ package backend {
         }
         class Advancement {
             + id: Number
-            + resource: Resource
+            + combinaison: Combinaison
             + discoveredAt: Date
             + toJson(): String
         }
@@ -34,66 +118,30 @@ package backend {
             + toJson(): String
         }
 
-        Model <|-- Crafter
-        Model <|-- Advancement
-        Model <|-- Resource
-        Model <|-- Combinaison
+        ' Model <|-- Crafter
+        ' Model <|-- Advancement
+        ' Model <|-- Resource
+        ' Model <|-- Combinaison
 
-        Combinaison "0..n" *--> "1" Resource
-        Combinaison "0..n" *--> "1" Resource
-        Combinaison "0..n" *--> "1" Resource
+        Combinaison "0..n" *--> "3" Resource
         Combinaison "0..n" *--> "1" Crafter
 
         Resource "0..n" *--> "1" Crafter
-        Advancement "0..n" *--> "1" Resource
+        Advancement "0..n" *--> "1" Combinaison
         Crafter "1" o--> "0..n" Advancement
     }
-    package dao {
-        abstract class Dao {
-            + {abstract} get(Number): Model
-            + {abstract} getAll(FilterBy, SortBy): Model[]
-            + {abstract} insert(Model): Boolean
-            + {abstract} update(Model): Boolean
-            + {abstract} remove(Model): Boolean
-        }
-        class CrafterDao
-        class ResourceDao
-        class CombinaisonDao
-        class AdvancementDao
-
-        Dao <|-- CrafterDao
-        Dao <|-- ResourceDao
-        Dao <|-- CombinaisonDao
-        Dao <|-- AdvancementDao
-    }
-
-    package service {
-        class Authentification {
-            - crafterDao: CrafterDao
-            + login(String, String): Crafter
-            + signup(String, String): Crafter
-            + updateNickname(Crafter, String)
-            + updatePassword(Crafter, String)
-        }
-        class Crafting {
-            - resourceDao: ResourceDao
-            - advancementDao: AdvancementDao
-            + createResource(Crafter, Resource, Resource)
-            - discoverAdvancement(Crafter, Resource)
-            - createAdvancement(Crafter, Resource, Date)
-            + updateResource(Resource)
-            + removeResource(Resource)
-        }
-    }
     package database {
-        class DatabaseConnection {
-            + {static} init(): Promise<sqlite3.Database>
-            + {static} getInstance(): sqlite3.Database
+        class Database {
+            + init(Boolean): Promise<sqlite3.Database>
+            - insertAdmin()
+            + exists(): Promise<Boolean>
+            - executeFile(String)
+            - exec(String)
+            - getConnection(): sqlite3.Database
+            + drop()
+            + close(): Promise
         }
     }
-
-    database -[hidden]down- service
-    service -[hidden]down- dao
 }
 
 @enduml

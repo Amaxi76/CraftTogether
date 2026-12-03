@@ -34,8 +34,8 @@ CREATE TABLE combinaison (
 CREATE TABLE advancement (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     crafter_id INTEGER NOT NULL REFERENCES crafter (id) ON DELETE CASCADE,
-    resource_id INTEGER NOT NULL REFERENCES resource (id) ON DELETE CASCADE,
+    combinaison_id INTEGER NOT NULL REFERENCES combinaison (id) ON DELETE CASCADE,
     discovered_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    UNIQUE (crafter_id, resource_id)
+    UNIQUE (crafter_id, combinaison_id)
 );

@@ -26,7 +26,7 @@ export default class Crafter extends Model {
     /**
      * @param {object} data
      * @param {number} data.id
-     * @param {"user" | "admin"} data.role
+     * @param {string} data.role
      * @param {string} data.nickname
      * @param {string} [data.password]
      */

@@ -29,7 +29,7 @@ describe("combinaison", () => {
                 resource2Id: 6,
                 result: { name: "Tsunami", emoji: "🌊" },
             })
-
+        
         assert.equal(response.status, 200)
         assert.equal(response.body.id, 16)
         assert.deepEqual(response.body.crafter, {
@@ -37,12 +37,7 @@ describe("combinaison", () => {
             role: "user",
             nickname: "morgan",
         })
-        assert.deepEqual(response.body.resource, {
-            id: 15,
-            type: "custom",
-            name: "Tsunami",
-            emoji: "🌊",
-        })
+        expect(response.body.combinaison.id).toBe(11)
     })
     test("POST /combinaison/existing - with existing combinaison", async () => {
         const response = await request(app)
