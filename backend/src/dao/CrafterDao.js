@@ -3,6 +3,12 @@ import Dao from "./Dao.js"
 import Crafter from "../models/Crafter.js"
 import sqlite3 from "sqlite3"
 
+const COLUMNS = [
+    "id AS crafter_id",
+    "role AS crafter_role",
+    "nickname AS crafter_nickname",
+]
+
 /**
  * @extends {Dao<Crafter>}
  */
@@ -35,7 +41,7 @@ export default class CrafterDao extends Dao {
     async findById(id) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
-                SELECT id, role, nickname
+                SELECT ${COLUMNS.join(", ")}
                 FROM crafter
                 WHERE id = ?
             `)
@@ -44,8 +50,7 @@ export default class CrafterDao extends Dao {
                     return reject(err)
                 }
                 if (data) {
-                    const { id, role, nickname } = data
-                    return resolve(new Crafter({ id, role, nickname }))
+                    return resolve(toCrafter(data))
                 }
                 return resolve(null)
             })
@@ -58,14 +63,14 @@ export default class CrafterDao extends Dao {
     async findAll() {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
-                SELECT id, role, nickname
+                SELECT ${COLUMNS.join(", ")}
                 FROM crafter
             `)
             statement.all((err, data) => {
                 if (err) {
                     return reject(err)
                 }
-                resolve(data.map((data) => new Crafter(data)))
+                resolve(data.map(toCrafter))
             })
         })
     }
@@ -128,4 +133,19 @@ export default class CrafterDao extends Dao {
             })
         })
     }
+}
+
+/**
+ * @param {object} data
+ * @param {number} data.crafter_id
+ * @param {string} data.crafter_role
+ * @param {string} data.crafter_nickname
+ * @returns {Crafter}
+ */
+export function toCrafter(data) {
+    return new Crafter({
+        id: data.crafter_id, 
+        role: data.crafter_role, 
+        nickname: data.crafter_nickname,
+    })
 }

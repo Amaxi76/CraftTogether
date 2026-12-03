@@ -93,21 +93,19 @@ export default class CraftingService {
     }
 
     /**
+     * @param {Crafter} crafter
      * @param {Combinaison} combinaison
      * @returns {Promise<Advancement | null>}
      */
-    async addAdvancement(combinaison) {
-        const advancement = await this.advancementDao.findByCrafterAndResource(
-            combinaison.crafter.id,
-            combinaison.result.id,
+    async addAdvancement(crafter, combinaison) {
+        const advancement = await this.advancementDao.findByCrafterAndCombinaison(
+            crafter?.id,
+            combinaison?.id,
         )
         if (advancement !== null) {
             return advancement
         }
-        return await this.advancementDao.insert(new Advancement({
-            crafter: combinaison.crafter,
-            resource: combinaison.result,
-         }))
+        return await this.advancementDao.insert(new Advancement({ crafter, combinaison }))
     }
 
     /**

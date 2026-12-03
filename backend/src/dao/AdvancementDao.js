@@ -1,41 +1,46 @@
+// @ts-check
 import Dao from "./Dao.js"
 import Advancement from "../models/Advancement.js"
-import Crafter from "../models/Crafter.js"
-import Resource from "../models/Resource.js"
+import { toCombinaison } from "./CombinaisonDao.js"
+import { toCrafter } from "./CrafterDao.js"
 
 const COLUMNS = [
     "advancement_id", "advancement_discovered_at",
     "crafter_id", "crafter_role", "crafter_nickname",
-    "resource_id", "resource_type", "resource_name", "resource_emoji",
+    "combinaison_id", "json",
+    "resource1_id", "resource1_type", "resource1_name", "resource1_emoji",
+    "resource2_id", "resource2_type", "resource2_name", "resource2_emoji",
+    "result_id", "result_type", "result_name", "result_emoji",
 ]
 
 /**
  * @param {object} data
  * @param {number} data.advancement_id
+ * @param {string} data.advancement_discovered_at
  * @param {number} data.crafter_id
  * @param {string} data.crafter_role
  * @param {string} data.crafter_nickname
- * @param {number} data.resource_id
- * @param {string} data.resource_type
- * @param {string} data.resource_name
- * @param {string} data.resource_emoji
- * @param {string} data.advancement_discovered_at
+ * @param {number} data.combinaison_id
+ * @param {string} data.json
+ * @param {number} data.resource1_id
+ * @param {string} data.resource1_type
+ * @param {string} data.resource1_name
+ * @param {string} data.resource1_emoji
+ * @param {number} data.resource2_id
+ * @param {string} data.resource2_type
+ * @param {string} data.resource2_name
+ * @param {string} data.resource2_emoji
+ * @param {number} data.result_id
+ * @param {string} data.result_type
+ * @param {string} data.result_name
+ * @param {string} data.result_emoji
  * @returns {Advancement}
  */
 function toAdvancement(data) {
     return new Advancement({
         id: data.advancement_id,
-        crafter: new Crafter({
-            id: data.crafter_id, 
-            role: data.crafter_role, 
-            nickname: data.crafter_nickname
-        }),
-        resource: new Resource({
-            id: data.resource_id,
-            type: data.resource_type,
-            name: data.resource_name,
-            emoji: data.resource_emoji,
-        }),
+        crafter: toCrafter(data),
+        combinaison: toCombinaison(data),
         discoveredAt: new Date(data.advancement_discovered_at),
     })
 }
@@ -65,16 +70,7 @@ export default class AdvancementDao extends Dao {
     async findById(id) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
-                SELECT
-                    advancement_id,
-                    advancement_discovered_at,
-                    crafter_id,
-                    crafter_role,
-                    crafter_nickname,
-                    resource_id,
-                    resource_type,
-                    resource_name,
-                    resource_emoji
+                SELECT ${COLUMNS.join(", ")}
                 FROM joined_advancement
                 WHERE advancement_id = ?
             `)
@@ -93,17 +89,17 @@ export default class AdvancementDao extends Dao {
 
     /**
      * @param {number} crafterId
-     * @param {number} resourceId
+     * @param {number} combinaisonId
      * @returns {Promise<Advancement | null>}
      */
-    async findByCrafterAndResource(crafterId, resourceId) {
+    async findByCrafterAndCombinaison(crafterId, combinaisonId) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_advancement
-                WHERE crafter_id = ? AND resource_id = ?
+                WHERE crafter_id = ? AND combinaison_id = ?
             `)
-            statement.get([crafterId, resourceId], (err, data) => {
+            statement.get([crafterId, combinaisonId], (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -163,12 +159,12 @@ export default class AdvancementDao extends Dao {
     async insert(advancement) {
         return new Promise((resolve, reject) => {
             const statement = this.connection.prepare(`
-                INSERT INTO advancement (crafter_id, resource_id)
+                INSERT INTO advancement (crafter_id, combinaison_id)
                 VALUES (?, ?)
             `)
             statement.run([
                 advancement.crafter.id,
-                advancement.resource.id,
+                advancement.combinaison.id,
             ], function (err) {
                 return err ? reject(err) : resolve({ id: this.lastID })
             })
@@ -185,13 +181,13 @@ export default class AdvancementDao extends Dao {
                 UPDATE advancement
                 SET
                     crafter_id = ?,
-                    resource_id = ?,
+                    combinaison_id = ?,
                     discovered_at = DATETIME('NOW')
                 WHERE id = ?
             `)
             statement.run([
                 advancement.crafter.id,
-                advancement.resource.id,
+                advancement.combinaison.id,
                 advancement.id,
             ], (err) => err ? reject(err) : resolve(null))
         }).then(() => this.find(advancement))

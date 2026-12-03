@@ -1,5 +1,4 @@
 import createError from "http-errors"
-import sqlite3 from "sqlite3"
 import CraftingService from "../service/CraftingService.js"
 import Controller from "./controller.js"
 import {
@@ -60,7 +59,7 @@ class CraftingController extends Controller {
         combinaison = await this.checkCombinaisonWithNewResource(combinaison)
         combinaison = await this.service.addCombinaisonResult(combinaison)
         combinaison = await this.service.addCombinaison(combinaison)
-        const advancement = await this.service.addAdvancement(combinaison)
+        const advancement = await this.service.addAdvancement(combinaison.crafter, combinaison)
         return res.send(advancement)
     }
 

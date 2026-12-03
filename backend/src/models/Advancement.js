@@ -1,7 +1,7 @@
 // @ts-check
 import Crafter from "./Crafter.js"
 import Model from "./Model.js"
-import Resource from "./Resource.js"
+import Combinaison from "./Combinaison.js"
 
 /**
 * @openapi
@@ -16,9 +16,9 @@ import Resource from "./Resource.js"
 *         crafter:
 *           $ref: '#/components/schemas/Crafter'
 *           description: Le crafter de la progression
-*         resource:
-*           $ref: '#/components/schemas/Resource'
-*           description: La ressource de la progression
+*         combinaison:
+*           $ref: '#/components/schemas/Combinaison'
+*           description: La combinaison de ressource de la progression
 *         discoveredAt:
 *           type: string
 *           description: L'heure et la date de la progression
@@ -29,13 +29,13 @@ export default class Advancement extends Model {
      * @param {object} data
      * @param {number} data.id
      * @param {Crafter} data.crafter
-     * @param {Resource} data.resource
+     * @param {Combinaison} data.combinaison
      * @param {Date} data.discoveredAt
      */
-    constructor({ id, crafter, resource, discoveredAt }) {
+    constructor({ id, crafter, combinaison, discoveredAt }) {
         super({ id })
         this.crafter = crafter
-        this.resource = resource
+        this.combinaison = combinaison
         this.discoveredAt = discoveredAt
     }
 
@@ -46,7 +46,7 @@ export default class Advancement extends Model {
     equals(other) {
         return super.equals(other)
             && this.crafter.equals(other.crafter)
-            && this.resource.equals(other.resource)
+            && this.combinaison.equals(other.combinaison)
     }
 
     /**
@@ -56,7 +56,7 @@ export default class Advancement extends Model {
         return new Advancement({
             id: this.id,
             crafter: this.crafter.clone(),
-            resource: this.resource.clone(),
+            combinaison: this.combinaison.clone(),
             discoveredAt: this.discoveredAt,
         })
     }

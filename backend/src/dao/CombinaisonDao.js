@@ -1,7 +1,7 @@
 import Dao from "./Dao.js"
 import Combinaison from "../models/Combinaison.js"
-import Crafter from "../models/Crafter.js"
 import Resource from "../models/Resource.js"
+import { toCrafter } from "./CrafterDao.js"
 
 const COLUMNS = [
     "combinaison_id",
@@ -14,7 +14,7 @@ const COLUMNS = [
 
 /**
  * @param {object} data 
- * @param {number} data.id,
+ * @param {number} data.combinaison_id,
  * @param {number} data.resource1_id,
  * @param {string} data.resource1_type,
  * @param {string} data.resource1_name,
@@ -28,12 +28,12 @@ const COLUMNS = [
  * @param {string} data.result_name,
  * @param {string} data.result_emoji,
  * @param {number} data.crafter_id,
- * @param {'user' | 'admin'} data.crafter_role,
+ * @param {string} data.crafter_role,
  * @param {string} data.crafter_nickname,
- * @param {object} data.json
+ * @param {string} data.json
  * @returns 
  */
-function toCombinaison(data) {
+export function toCombinaison(data) {
     const resources = {}
 
     for (const key of ["resource1", "resource2", "result"]) {
@@ -44,15 +44,10 @@ function toCombinaison(data) {
             emoji: data[`${key}_emoji`],
         })
     }
-    // @ts-ignore
     return new Combinaison({
         id: data.combinaison_id,
         ...resources,
-        crafter: data.crafter_id === null ? null : new Crafter({
-            id: data.crafter_id, 
-            role: data.crafter_role, 
-            nickname: data.crafter_nickname,
-        }),
+        crafter: data.crafter_id === null ? null : toCrafter(data),
         json: data.json ? JSON.parse(data.json) : null,
     })
 }

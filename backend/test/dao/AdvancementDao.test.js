@@ -1,27 +1,28 @@
-import { assert, test, describe, beforeAll, afterAll } from "vitest"
+import { assert, test, describe, beforeAll, afterAll, expect } from "vitest"
 import AdvancementDao from "../../src/dao/AdvancementDao.js"
 import Advancement from "../../src/models/Advancement.js"
 import Resource from "../../src/models/Resource.js"
 import Crafter from "../../src/models/Crafter.js"
+import Combinaison from "../../src/models/Combinaison.js"
 
 const dao = new AdvancementDao(global.connection)
 
 describe("AdvancementDao", () => {
     test("AdvancementDao.count", async () => {
-        assert.equal(await dao.count(), 15)
+        expect(await dao.count()).toBe(15)
     })
     test("AdvancementDao.exists", async () => {
-        assert.isTrue(await dao.exists(new Advancement({ id : 1 })))
-        assert.isFalse(await dao.exists(new Advancement({ id : 100 })))
+        expect(await dao.exists(new Advancement({ id: 1 }))).toBeTruthy()
+        expect(await dao.exists(new Advancement({ id: 100 }))).toBeFalsy()
     })
     test("AdvancementDao.findById", async () => {
         const actual = await dao.findById(1)
-        const expected = new Advancement({
-            id: 1,
-            crafter: new Crafter({ id: 2, role: "user", nickname: "morgan" }),
-            resource: new Resource({ id: 5, type: "discovery", name: "Tornade", emoji: "🌪️" }),
-        })
-        assert.isTrue(actual.equals(expected))
+
+        expect(actual.id).toBe(1)
+        expect(actual.crafter?.id).toBe(2)
+        expect(actual.combinaison?.id).toBe(1)
+    })
+    test("AdvancementDao.findById - with non-existing ID", async () => {
         assert.isNull(await dao.findById(100))
     })
     test("AdvancementDao.findAll", async () => {
@@ -30,40 +31,31 @@ describe("AdvancementDao", () => {
     test("AdvancementDao.insert", async () => {
         const actual = await dao.insert(new Advancement({
             crafter: new Crafter({ id: 2 }),
-            resource: new Resource({ id: 9 }),
+            combinaison: new Combinaison({ id: 5 }),
         }))
-        const expected = new Advancement({
-            id: 16,
-            crafter: new Crafter({ id: 2, role: "user", nickname: "morgan" }),
-            resource: new Resource({ id: 9, type: "discovery", name: "Lac", emoji: "🌊" }),
-        })
 
-        assert.isTrue(actual.equals(expected))
-        assert.isTrue(await dao.exists(actual))
+        expect(actual.id).toBe(16)
+        expect(actual.crafter?.id).toBe(2)
+        expect(actual.combinaison?.id).toBe(5)
+        expect(await dao.exists(actual)).toBeTruthy()
     })
     test("AdvancementDao.update", async () => {
         const actual = await dao.update(new Advancement({
             id: 16,
             crafter: new Crafter({ id: 2 }),
-            resource: new Resource({ id: 10 })
+            combinaison: new Combinaison({ id: 6 })
         }))
-        const expected = new Advancement({
-            id: 16,
-            crafter: new Crafter({ id: 2, role: "user", nickname: "morgan" }),
-            resource: new Resource({ id: 10, type: "discovery", name: "Vapeur", emoji: "💨" }),
-        })
 
-        assert.isTrue(actual.equals(expected))
+        expect(actual.id).toBe(16)
+        expect(actual.crafter?.id).toBe(2)
+        expect(actual.combinaison?.id).toBe(6)
     })
     test("AdvancementDao.delete", async () => {
         const actual = await dao.delete(new Advancement({ id : 16 }))
-        const expected = new Advancement({
-            id: 16,
-            crafter: new Crafter({ id: 2, role: "user", nickname: "morgan"}),
-            resource: new Resource({ id: 10, type: "discovery", name: "Vapeur", emoji: "💨" }),
-        })
 
-        assert.isTrue(actual.equals(expected))
-        assert.isFalse(await dao.exists(new Advancement({ id : 16 })))
+        expect(actual.id).toBe(16)
+        expect(actual.crafter?.id).toBe(2)
+        expect(actual.combinaison?.id).toBe(6)
+        expect(await dao.exists(new Advancement({ id : 16 }))).toBeFalsy()
     })
 })

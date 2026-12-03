@@ -4,7 +4,7 @@ entity Advancement {
   * id: INTEGER
   --
   # crafter_id: INTEGER
-  # resource_id: INTEGER
+  # combinaison_id: INTEGER
     discovered_at: DATETIME
 }
 
@@ -38,7 +38,7 @@ entity Resource {
 
 Resource "0..n" -- "1" Crafter
 Advancement "0..n" -- "1" Crafter
-Advancement "0..n" -- "1" Resource
+Advancement "0..n" -- "1" Combinaison
 Combinaison "0..n" -- "1" Resource
 Combinaison "0..n" -- "1" Resource
 Combinaison "0..n" -- "1" Resource
