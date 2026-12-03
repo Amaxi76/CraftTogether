@@ -1,11 +1,28 @@
+// @ts-check
+
 import Dao from "../dao/Dao.js";
 import PasswordResetToken from "../models/PasswordResetToken.js";
-import { Database } from "sqlite3";
 
+/**
+ * @param {any} row
+ * @returns {PasswordResetToken}
+ */
+const toPasswordResetToken = (row) =>
+	new PasswordResetToken({
+		id: row.id,
+		crafterId: row.crafter_id,
+		tokenHash: row.token_hash,
+		expireAt: row.expire_at,
+		usedAt: row.used_at ?? null,
+	});
+
+/**
+ * @extends {Dao<PasswordResetToken>}
+ */
 class PasswordResetTokenRepository extends Dao {
 
 	/**
-	 * @param {Database} connection 
+	 * @param {import("sqlite3").Database} connection
 	 */
 	constructor(connection) {
 		super(connection);
@@ -17,30 +34,21 @@ class PasswordResetTokenRepository extends Dao {
 	 */
 	async findById(id) {
 		return new Promise((resolve, reject) => {
-			const statement = this.connection.prepare(`
-				SELECT id, crafter_id, token_hash, expire_at, used_at
+			this.connection.get(
+				`SELECT id, crafter_id, token_hash, expire_at, used_at
 				FROM password_reset_token
-				WHERE id = ?`);
-
-			statement.get([id], (err, data) => {
-				if (err) {
-					return reject(err);
+				WHERE id = ?`,
+				[id],
+				(err, data) => {
+					if (err) {
+						return reject(err);
+					}
+					return resolve(data ? toPasswordResetToken(data) : null);
 				}
-
-				if (!data) {
-					return resolve(null);
-				}
-
-				return resolve(new PasswordResetToken({
-					id: data.id,
-					crafterId: data.crafter_id,
-					tokenHash: data.token_hash,
-					expireAt: data.expire_at,
-					usedAt: data.used_at
-				}));
-			});
+			);
 		});
 	}
+
 
 	/**
 	 * @param {string} tokenHash
@@ -48,29 +56,19 @@ class PasswordResetTokenRepository extends Dao {
 	 */
 	async findByTokenHash(tokenHash) {
 		return new Promise((resolve, reject) => {
-			const statement = this.connection.prepare(`
-				SELECT id, crafter_id, token_hash, expire_at, used_at
+			this.connection.get(
+				`SELECT id, crafter_id, token_hash, expire_at, used_at
 				FROM password_reset_token
-				WHERE token_hash = ?`);
-			
-			statement.get([tokenHash], (err, data) => {
-				if (err) {
-					return reject(err);
+				WHERE token_hash = ?`,
+				[tokenHash],
+				(err, data) => {
+					if (err) {
+						return reject(err);
+					}
+					return resolve(data ? toPasswordResetToken(data) : null);
 				}
-
-				if (!data) {
-					return resolve(null);
-				}
-
-				return resolve(new PasswordResetToken({
-					id: data.id,
-					crafterId: data.crafter_id,
-					tokenHash: data.token_hash,
-					expireAt: data.expire_at,
-					usedAt: data.used_at
-				}));
-			})
-		})
+			);
+		});
 	}
 
 	/**
@@ -78,16 +76,41 @@ class PasswordResetTokenRepository extends Dao {
 	 * @returns {Promise<PasswordResetToken | null>}
 	 */
 	async insert(passwordResetToken) {
-		return new Promise((resolve, reject) => {
-			const statement = this.connection.prepare(`
-				INSERT INTO password_reset_token (crafter_id, token_hash, expire_at)
-				VALUES (?, ?, ?)`);
-			statement.run([passwordResetToken.crafterId, passwordResetToken.tokenHash, passwordResetToken.expireAt],
+		const id = await new Promise((resolve, reject) => {
+			this.connection.run(
+				`INSERT INTO password_reset_token (crafter_id, token_hash, expire_at)
+				VALUES (?, ?, ?)`,
+				[
+					passwordResetToken.crafterId,
+					passwordResetToken.tokenHash,
+					passwordResetToken.expireAt,
+				],
 				function (err) {
-					return err ? reject(err) : resolve({ id: this.lastID })
+					return err ? reject(err) : resolve(this.lastID);
 				}
-			)
-		}).then(({id}) => this.findById(id));
+			);
+		});
+		return this.findById(id);
+	}
+
+	/**
+	 * @param {number} id
+	 * @returns {Promise<PasswordResetToken | null>} le token supprimé, ou null s'il n'existait pas
+	 */
+	async deleteById(id) {
+		const token = await this.findById(id);
+		if (!token) {
+			return null;
+		}
+
+		return new Promise((resolve, reject) => {
+			this.connection.run(
+				`DELETE FROM password_reset_token
+				WHERE id = ?`,
+				[id],
+				(err) => (err ? reject(err) : resolve(token))
+			);
+		});
 	}
 
 	/**
@@ -96,14 +119,14 @@ class PasswordResetTokenRepository extends Dao {
 	 */
 	async deleteByCrafterId(crafterId) {
 		return new Promise((resolve, reject) => {
-			const statement = this.connection.prepare(`
-				DELETE FROM password_reset_token
-				WHERE crafter_id = ?
-			`);
-
-			statement.run([crafterId], function (err) {
-				return err ? reject(err) : resolve(this.changes);
-			});
+			this.connection.run(
+				`DELETE FROM password_reset_token
+				WHERE crafter_id = ?`,
+				[crafterId],
+				function (err) {
+					return err ? reject(err) : resolve(this.changes);
+				}
+			);
 		});
 	}
 
@@ -112,18 +135,18 @@ class PasswordResetTokenRepository extends Dao {
 	 * @returns {Promise<PasswordResetToken | null>}
 	 */
 	async deleteByTokenHash(tokenHash) {
-		const existingToken = await this.findByTokenHash(tokenHash);
-		if (!existingToken) {
+		const token = await this.findByTokenHash(tokenHash);
+		if (!token) {
 			return null;
 		}
 
 		return new Promise((resolve, reject) => {
-			const statement = this.connection.prepare(`
-				DELETE FROM password_reset_token
-				WHERE token_hash = ?
-			`);
-
-			statement.run([tokenHash], (err) => (err ? reject(err) : resolve(existingToken)));
+			this.connection.run(
+				`DELETE FROM password_reset_token
+				WHERE token_hash = ?`,
+				[tokenHash],
+				(err) => (err ? reject(err) : resolve(token))
+			);
 		});
 	}
 }
