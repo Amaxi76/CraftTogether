@@ -74,16 +74,33 @@ export async function getResource(resource_id) {
   })
 }
 
+
+/**
+ * @param {number} crafter_id
+ * @returns {Promise<Resource[]>}
+ */
+export async function getAdvancements(crafter_id) {
+  const response = await fetch(`${BACKEND_URL}/advancement/${crafter_id}`);
+  if (!response.ok) {
+    throw new Error(`Response status: ${response.status}`);
+  }
+
+  /** @type {Array<{ resource: ConstructorParameters<typeof Resource>[0] }>} */
+  const result = await response.json();
+
+  return result.map((e) => new Resource(e.resource));
+}
+
 /**
  * 
  * @param {Number} resource1_id 
  * @param {Number} resource2_id
  * @param {Number} combinaison_result_id 
- * @returns {Promise<Combinaison>}
+ * @returns {Promise<Resource>} //TODO a modif devrait renvoyer une combinaison
  */
 export async function addCombinaisonExistingResult(resource1_id,resource2_id,combinaison_result_id) {
   const url =
-    `${BACKEND_URL}/combinaison`; 
+    `${BACKEND_URL}/combinaison/existing`; 
 
   return await fetch(url, {
     method: "POST",
@@ -92,7 +109,7 @@ export async function addCombinaisonExistingResult(resource1_id,resource2_id,com
       crafterId: 2,
       resource1Id: resource1_id.toString(),
       resource2Id: resource2_id.toString(),
-      result: combinaison_result_id.toString(),
+      resultId: combinaison_result_id.toString(),
     })
   })
   .then((response) => {
@@ -102,7 +119,7 @@ export async function addCombinaisonExistingResult(resource1_id,resource2_id,com
     return response.json();
   })
   .then((result) => {
-    return Promise.resolve(new Combinaison(result))
+    return Promise.resolve(new Resource(result.resource))
   })
 }
 
@@ -111,12 +128,12 @@ export async function addCombinaisonExistingResult(resource1_id,resource2_id,com
  * @param {Number} resource1_id 
  * @param {Number} resource2_id
  * @param {Resource} combinaison_result 
- * @returns {Promise<Combinaison>}
+ * @returns {Promise<Resource>} //TODO a modif devrait renvoyer une combinaison
  */
 export async function addCombinaisonCustomResult(resource1_id, resource2_id, combinaison_result){
   const url =
-    `${BACKEND_URL}/combinaison`; 
-
+    `${BACKEND_URL}/combinaison/new`; 
+  console.log(JSON.stringify(combinaison_result))
   return await fetch(url, {
     method: "POST",
     headers: {"Content-Type": "application/json"},
@@ -124,7 +141,7 @@ export async function addCombinaisonCustomResult(resource1_id, resource2_id, com
       crafterId: 2,
       resource1Id: resource1_id.toString(),
       resource2Id: resource2_id.toString(),
-      result: JSON.stringify(combinaison_result),
+      result: combinaison_result,
     })
   })
   .then((response) => {
@@ -134,6 +151,6 @@ export async function addCombinaisonCustomResult(resource1_id, resource2_id, com
     return response.json();
   })
   .then((result) => {
-    return Promise.resolve(new Combinaison(result))
+    return Promise.resolve(new Resource(result.resource))
   })
 }

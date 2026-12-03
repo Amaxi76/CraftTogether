@@ -7,11 +7,13 @@ import dayOnly from '../assets/day/day_onlylight3.png'
 import dayNo from '../assets/day/day_nolight3.png'
 import nightOnly from '../assets/night/night_onlylight3.png'
 import nightNo from '../assets/night/night_nolight3.png'
-import { getCombinaison } from '@/repositories/CraftingRepository.js'
+import { getAdvancements, getCombinaison } from '@/repositories/CraftingRepository.js'
 import Resource from '@/viewmodels/Resource.js'
 import ResourceOnTable from '@/components/ResourceOnTable.vue'
 import ResourceInList from '@/components/ResourceInList.vue'
+import NewCombinaisonModal from '@/components/NewCombinaisonModal.vue'
 import { fuse, PRESETS } from '@/assets/fusion_lib_v3.js'
+import Combinaison from '@/viewmodels/Combinaison.js'
 
 const hour = new Date().getHours()
 const isDay = ref(hour >= 7 && hour <= 18)
@@ -24,6 +26,17 @@ const resources = ref({
   4: { type: 'basic', name: 'Terre', emoji: '🌍', crafter: null },
   5: { type: 'basic', name: 'Tornade', emoji: '🌪️', crafter: null },
 })
+
+async function refreshResources(){
+  resources.value = {}
+
+  const newResources = await getAdvancements(2)
+  for (const resource of newResources) {
+    resources.value[resource.id] = {name: resource.name, emoji: resource.emoji,crafter: resource.crafter}
+  }
+}
+
+refreshResources()
 
 const elements = new Map()
 
@@ -42,13 +55,15 @@ function createInstance(id, x, y) {
   return { uid: ++nextUid, id: Number(id), position: { x, y }, pending: false }
 }
 
-const visibleResources = ref([createInstance(5, 10, 10), createInstance(1, 120, 10)])
+const visibleResources = ref([])
 const grabbed = ref(null)
 const errorMessage = ref('')
+// Paire sans combinaison connue : { source, target } tant que la fenêtre est ouverte
+const unknownPair = ref(null)
 let offset = { x: 0, y: 0 }
 
 function grabResource(instance, event) {
-  if (event.button !== 0 || instance.pending) return
+  if (event.button !== 0 || instance.pending || unknownPair.value) return
   offset = {
     x: event.clientX - instance.position.x,
     y: event.clientY - instance.position.y,
@@ -123,32 +138,55 @@ async function fuseResources(source, target) {
 
   try {
     const combinaison = await getCombinaison(toViewModel(source.id), toViewModel(target.id))
-    const result = combinaison.result
-    if (!result?.id || !result.name) {
-      throw new Error('Résultat de combinaison incomplet')
-    }
-
-    resources.value[result.id] = {
-      type: result.type,
-      name: result.name,
-      emoji: result.emoji,
-      crafter: result.crafter,
-    }
-    const a = detach(source)
-    const b = detach(target)
-    await fuse(a, b, (x, y) => createResource(result.id, x, y), PRESETS.spiral)
-
-    // Remplace les deux ingrédients par le résultat, à la place de la cible
-    // visibleResources.value = visibleResources.value.filter(
-    //   (r) => r.uid !== source.uid && r.uid !== target.uid,
-    // )
-    // visibleResources.value.push(createInstance(result.id, target.position.x, target.position.y))
+    await applyCombinaison(source, target, combinaison)
   } catch (error) {
-    console.error(error)
-    errorMessage.value = 'La fusion a échoué : ' + error.message
-    source.pending = false
-    target.pending = false
+    // 404 = la combinaison n'existe pas encore dans la base
+    if (error.message.includes('404') && !unknownPair.value) {
+      unknownPair.value = { source, target }
+    } else {
+      failFusion(source, target, error)
+    }
   }
+}
+
+async function applyCombinaison(source, target, combinaison) {
+  const result = combinaison
+  if (!result?.id || !result.name) {
+    throw new Error('Résultat de combinaison incomplet')
+  }
+
+  resources.value[result.id] = {
+    type: result.type,
+    name: result.name,
+    emoji: result.emoji,
+    crafter: result.crafter,
+  }
+  const a = detach(source)
+  const b = detach(target)
+  await fuse(a, b, (x, y) => createResource(result.id, x, y), PRESETS.spiral)
+}
+
+function failFusion(source, target, error) {
+  console.error(error)
+  errorMessage.value = 'La fusion a échoué : ' + error.message
+  source.pending = false
+  target.pending = false
+}
+
+async function onCombinaisonCreated(combinaison) {
+  const { source, target } = unknownPair.value
+  unknownPair.value = null
+  try {
+    await applyCombinaison(source, target,  combinaison)
+  } catch (error) {
+    failFusion(source, target, error)
+  }
+}
+
+function cancelCombinaison() {
+  unknownPair.value.source.pending = false
+  unknownPair.value.target.pending = false
+  unknownPair.value = null
 }
 
 
@@ -216,14 +254,23 @@ onUnmounted(() => {
     <img :src="noLightSrc" class="layer-img -z-10">
   </div>
 
-  <div class="h-screen absolute right-0 w-100 top-0 drop-shadow-xl bg-side-effect bg-cover bg-no-repeat">
-    <div class="flex flex-col ml-40">
+  <div class="h-screen absolute right-0 w-100 top-0 bottom-0 drop-shadow-xl bg-side-effect bg-cover bg-no-repeat">
+    <div class="flex flex-col ml-40 overflow-y-scroll h-full">
     <ResourceInList
         v-for="(resource, id) in resources"
         :key="id" :emoji="resource.emoji" :name="resource.name" :spawn-resource="spawnResource" :ressource-id="id">
     </ResourceInList>
     </div>
   </div>
+
+  <NewCombinaisonModal
+    v-if="unknownPair"
+    :resource1="toViewModel(unknownPair.source.id)"
+    :resource2="toViewModel(unknownPair.target.id)"
+    :resources="resources"
+    @created="onCombinaisonCreated"
+    @cancel="cancelCombinaison"
+  />
 
   <p v-if="errorMessage" class="fixed bottom-4 left-4 z-40 rounded bg-red-900 p-3 text-white">
     {{ errorMessage }}
