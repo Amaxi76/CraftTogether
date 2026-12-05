@@ -21,7 +21,7 @@ class CraftingController extends Controller {
         this.getCombinaison = this.getCombinaison.bind(this)
         this.addCombinaisonWithNewResult = this.addCombinaisonWithNewResult.bind(this)
         this.addCombinaisonWithExistingResult = this.addCombinaisonWithExistingResult.bind(this)
-        this.getAdvancements = this.getAdvancements.bind(this)
+        this.getInventory = this.getInventory.bind(this)
     }
 
     async getResourceById(req, res, next) {
@@ -136,10 +136,10 @@ class CraftingController extends Controller {
         }
     }
 
-    async getAdvancements(req, res, next) {
+    async getInventory(req, res, next) {
         const validatedCrafter = validateCrafterId(req.params.crafterId)
         const checkedCrafter = await this.checkExistingCrafter(validatedCrafter)
-        res.send(await this.service.getAdvancements(checkedCrafter))
+        res.send(await this.service.getInventory(checkedCrafter))
     }
 }
 

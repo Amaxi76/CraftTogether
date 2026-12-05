@@ -94,8 +94,24 @@ export default class ResourceDao extends Dao {
                 if (err) {
                     return reject(err)
                 }
-                if (data.length === 0) {
-                    return resolve([])
+                return resolve(data.map(toResource))
+            })
+        })
+    }
+
+    /**
+     * @return {Promise<Resource[]>}
+     */
+    async findAllBasics() {
+        return new Promise((resolve, reject) => {
+            const statement = this.connection.prepare(`
+                SELECT ${COLUMNS.join(", ")}
+                FROM joined_resource
+                WHERE resource_type = 'basic'
+            `)
+            statement.all((err, data) => {
+                if (err) {
+                    return reject(err)
                 }
                 return resolve(data.map(toResource))
             })
