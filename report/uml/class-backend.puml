@@ -21,7 +21,7 @@ package backend {
             + getCombinaison(Request, Response, Function)
             + addCombinaisonWithNewResult(Request, Response, Function)
             + addCombinaisonWithExistingResult(Request, Response, Function)
-            + getAdvancements(Request, Response, Function)
+            + getInventory(Request, Response, Function)
             .. checkers ..
             - checkExistingCombinaison(Object)
             - checkNewCombinaison(Object)
@@ -40,6 +40,7 @@ package backend {
             + updatePassword(Crafter, String)
         }
         class CraftingService {
+            - crafterDao: CrafterDao
             - resourceDao: ResourceDao
             - combinaisonDao: CombinaisonDao
             - advancementDao: AdvancementDao

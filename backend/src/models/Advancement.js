@@ -13,6 +13,7 @@ import Combinaison from "./Combinaison.js"
 *         id:
 *           type: number
 *           description: L'identifiant de la progression
+*           default: 1
 *         crafter:
 *           $ref: '#/components/schemas/Crafter'
 *           description: Le crafter de la progression
