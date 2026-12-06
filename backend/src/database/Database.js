@@ -1,12 +1,13 @@
 import "dotenv/config"
 import sqlite3 from "sqlite3"
 import fs from "fs/promises"
+import { logger } from "../logger.js"
 
 export default class Database {
 
     constructor({ name, adminNickname, adminPassword, encoding = "utf-8" }) {
         this.name = name
-        this.pathname = `./data/${name}.db`
+        this.pathname = `./data/${name}.sqlite`
         this.adminNickname = adminNickname
         this.adminPassword = adminPassword
         this.encoding = encoding
@@ -21,17 +22,19 @@ export default class Database {
             await this.executeFile(`./data/triggers.sql`)
             await this.insertAdmin(this.adminNickname, this.adminPassword)
             await this.executeFile(`./data/tuples.sql`)
+            logger.info(`Database created at '${this.pathname}'`)
+        } else {
+            logger.info(`Database connected at '${this.pathname}'`)
         }
         return this.getConnection()
     }
 
     async insertAdmin(nickname, password) {
         return new Promise((resolve, reject) => {
-            const statement = this.getConnection().prepare(`
+            this.getConnection().run(`
                 INSERT INTO crafter (role, nickname, password)
                 VALUES ('admin', ?, ?)
-            `)
-            statement.run([nickname, password], (err) => err ? reject(err) : resolve())
+            `, [nickname, password], (err) => err ? reject(err) : resolve())
         })
     }
 

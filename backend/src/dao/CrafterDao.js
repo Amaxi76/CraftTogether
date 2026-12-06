@@ -26,11 +26,10 @@ export default class CrafterDao extends Dao {
      */
     async count() {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.get(`
                 SELECT COUNT(*) AS count
                 FROM crafter
-            `)
-            statement.get((err, { count }) => err ? reject(err) : resolve(count))
+            `, (err, { count }) => err ? reject(err) : resolve(count))
         })
     }
 
@@ -40,12 +39,11 @@ export default class CrafterDao extends Dao {
      */
     async findById(id) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.get(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM crafter
                 WHERE id = ?
-            `)
-            statement.get([id], (err, data) => {
+            `, [id], (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -62,11 +60,10 @@ export default class CrafterDao extends Dao {
      */
     async findAll() {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.all(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM crafter
-            `)
-            statement.all((err, data) => {
+            `, (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -81,12 +78,10 @@ export default class CrafterDao extends Dao {
      */
     async insert(crafter) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.run(`
                 INSERT INTO crafter (role, nickname, password)
                 VALUES (?, ?, ?)
-            `)
-            statement.run(
-                [crafter.role, crafter.nickname, crafter.password],
+            `, [crafter.role, crafter.nickname, crafter.password],
                 function (err) {
                     return err ? reject(err) : resolve({ id: this.lastID })
                 }
@@ -100,13 +95,11 @@ export default class CrafterDao extends Dao {
      */
     async update(crafter) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.run(`
                 UPDATE crafter
                 SET role = ?, nickname = ?
                 WHERE id = ?
-            `)
-            statement.run(
-                [crafter.role, crafter.nickname,crafter.id],
+            `, [crafter.role, crafter.nickname,crafter.id],
                 (err) => err ? reject(err) : resolve(null)
             )
         }).then(() => this.find(crafter))
@@ -122,12 +115,10 @@ export default class CrafterDao extends Dao {
                 return Promise.resolve(null)
             }
             return new Promise((resolve, reject) => {
-                const statement = this.connection.prepare(`
+                this.connection.run(`
                     DELETE FROM crafter
                     WHERE id = ?
-                `)
-                statement.run(
-                    [crafter.id],
+                `, [crafter.id],
                     (err) => err ? reject(err) : resolve(crafter)
                 )
             })

@@ -13,17 +13,39 @@ const DB_ADMIN_PASSWORD = process.env.DB_ADMIN_PASSWORD
 const DB_ENCODING = process.env.DB_ENCODING
 const DB_RESET = process.env.DB_RESET === "true"
 
-export async function createDatabase() {
-    const db = new Database({
-        name: DB_NAME,
-        adminNickname: DB_ADMIN_NICKNAME,
-        adminPassword: DB_ADMIN_PASSWORD,
-        encoding: DB_ENCODING,
+/**
+ * Démarre le serveur.
+ * @param {import("sqlite3").Database} connection
+ * @returns {Promise<import("http").Server>}
+ */
+const startServer = (connection) => {
+    return new Promise((resolve, reject) => {
+        const app = createApp(connection)
+        const server = app.listen(SERVER_PORT, SERVER_HOSTNAME, () => resolve(server))
+        server.once("error", reject)
+        logger.info(`Server started at http://${SERVER_HOSTNAME}:${SERVER_PORT}/`)
     })
-    return await db.init(DB_RESET)
 }
 
-export function createApp(connection) {
+/**
+ * Arrête le serveur.
+ * @param {import("http").Server} server
+ * @param {Database} connection
+ */
+const stopServer = async (server, connection) => {
+    await new Promise((resolve) => server.close(resolve))
+    logger.info("Server stopped")
+    await connection.close()
+    logger.info("Database closed")
+    process.exit(0)
+}
+
+/**
+ * Crée l'application.
+ * @param {import("sqlite3").Database} connection
+ * @returns {express.Express}
+ */
+export const createApp = (connection) => {
     return express()
         .set("view engine", "ejs")
         .use(express.json())
@@ -32,14 +54,15 @@ export function createApp(connection) {
 }
 
 if (import.meta.main) {
-    createDatabase().then((connection) => {
-        const app = createApp(connection)
-    
-        app.listen(SERVER_PORT, SERVER_HOSTNAME, (err) => {
-            if (err) {
-                return logger.fatal(err.message)
-            }
-            logger.info(`Server started at http://${SERVER_HOSTNAME}:${SERVER_PORT}/`)
-        })
-    }).catch(logger.fatal)
+    const database = new Database({
+        name: DB_NAME,
+        adminNickname: DB_ADMIN_NICKNAME,
+        adminPassword: DB_ADMIN_PASSWORD,
+        encoding: DB_ENCODING,
+    })
+
+    database.init(DB_RESET)
+        .then((connection) => startServer(connection))
+        .then((server) => process.on("SIGINT", () => stopServer(server, database)))
+        .catch(logger.fatal)
 }

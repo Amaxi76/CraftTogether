@@ -80,11 +80,10 @@ export default class CombinaisonDao extends Dao {
      */
     async count() {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.get(`
                 SELECT COUNT(*) AS count
                 FROM combinaison
-            `)
-            statement.get((err, { count }) => err ? reject(err) : resolve(count))
+            `, (err, { count }) => err ? reject(err) : resolve(count))
         })
     }
 
@@ -95,13 +94,12 @@ export default class CombinaisonDao extends Dao {
      */
     async findByIngredients(resource1Id, resource2Id) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.get(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_combinaison
                 WHERE (resource1_id = ? AND resource2_id = ?)
                    OR (resource2_id = ? AND resource1_id = ?)
-            `)
-            statement.get([
+            `, [
                 resource1Id,
                 resource2Id,
                 resource1Id,
@@ -124,12 +122,11 @@ export default class CombinaisonDao extends Dao {
      */
     async findById(id) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.get(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_combinaison
                 WHERE combinaison_id = ?
-            `)
-            statement.get([id], (err, data) => {
+            `, [id], (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -146,11 +143,10 @@ export default class CombinaisonDao extends Dao {
      */
     async findAll() {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.all(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_combinaison
-            `)
-            statement.all((err, data) => {
+            `, (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -165,11 +161,10 @@ export default class CombinaisonDao extends Dao {
      */
     async insert(combinaison) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.run(`
                 INSERT INTO combinaison (resource1_id, resource2_id, result_id, crafter_id, json)
                 VALUES (?, ?, ?, ?, ?)
-            `)
-            statement.run([
+            `, [
                 combinaison.resource1.id,
                 combinaison.resource2.id,
                 combinaison.result.id,
@@ -187,7 +182,7 @@ export default class CombinaisonDao extends Dao {
      */
     async update(combinaison) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.run(`
                 UPDATE combinaison
                 SET
                     resource1_id = ?,
@@ -196,8 +191,7 @@ export default class CombinaisonDao extends Dao {
                     crafter_id = ?,
                     json = ?
                 WHERE id = ?
-            `)
-            statement.run([
+            `, [
                 combinaison.resource1.id,
                 combinaison.resource2.id,
                 combinaison.result.id,
@@ -218,12 +212,10 @@ export default class CombinaisonDao extends Dao {
                 return Promise.resolve(null)
             }
             return new Promise((resolve, reject) => {
-                const statement = this.connection.prepare(`
+                this.connection.run(`
                     DELETE FROM combinaison
                     WHERE id = ?
-                `)
-                statement.run(
-                    [combinaison.id],
+                `, [combinaison.id],
                     (err) => err ? reject(err) : resolve(combinaison)
                 )
             })

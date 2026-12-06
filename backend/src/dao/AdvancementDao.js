@@ -67,11 +67,10 @@ export default class AdvancementDao extends Dao {
      */
     async count() {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
-                SELECT COUNT(*) AS count
-                FROM advancement
-            `)
-            statement.get((err, { count }) => err ? reject(err) : resolve(count))
+            this.connection.get(
+                "SELECT COUNT(*) AS count FROM advancement",
+                (err, { count }) => err ? reject(err) : resolve(count)
+            )
         })
     }
 
@@ -81,12 +80,11 @@ export default class AdvancementDao extends Dao {
      */
     async findById(id) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.get(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_advancement
                 WHERE advancement_id = ?
-            `)
-            statement.get([id], (err, data) => {
+            `, [id], (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -106,12 +104,11 @@ export default class AdvancementDao extends Dao {
      */
     async findByCrafterAndCombinaison(crafterId, combinaisonId) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.get(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_advancement
                 WHERE crafter_id = ? AND combinaison_id = ?
-            `)
-            statement.get([crafterId, combinaisonId], (err, data) => {
+            `, [crafterId, combinaisonId], (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -128,11 +125,10 @@ export default class AdvancementDao extends Dao {
      */
     async findAll() {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.all(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_advancement
-            `)
-            statement.all((err, data) => {
+            `, (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -147,12 +143,11 @@ export default class AdvancementDao extends Dao {
      */
     async findAllByCrafterId(id) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.all(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_advancement
                 WHERE crafter_id = ?
-            `)
-            statement.all([id], (err, data) => {
+            `, [id], (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -170,11 +165,10 @@ export default class AdvancementDao extends Dao {
      */
     async insert(advancement) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.run(`
                 INSERT INTO advancement (crafter_id, combinaison_id)
                 VALUES (?, ?)
-            `)
-            statement.run([
+            `, [
                 advancement.crafter.id,
                 advancement.combinaison.id,
             ], function (err) {
@@ -189,15 +183,14 @@ export default class AdvancementDao extends Dao {
      */
     async update(advancement) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.run(`
                 UPDATE advancement
                 SET
                     crafter_id = ?,
                     combinaison_id = ?,
                     discovered_at = DATETIME('NOW')
                 WHERE id = ?
-            `)
-            statement.run([
+            `, [
                 advancement.crafter.id,
                 advancement.combinaison.id,
                 advancement.id,
@@ -215,12 +208,10 @@ export default class AdvancementDao extends Dao {
                 return Promise.resolve(null)
             }
             return new Promise((resolve, reject) => {
-                const statement = this.connection.prepare(`
+                this.connection.run(`
                     DELETE FROM advancement
                     WHERE id = ?
-                `)
-                statement.run(
-                    [advancement.id],
+                `, [advancement.id],
                     (err) => err ? reject(err) : resolve(advancement)
                 )
             })

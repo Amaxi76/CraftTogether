@@ -48,11 +48,10 @@ export default class ResourceDao extends Dao {
      */
     async count() {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.get(`
                 SELECT COUNT(*) AS count
                 FROM resource
-            `)
-            statement.get((err, { count }) => err ? reject(err) : resolve(count))
+            `, (err, { count }) => err ? reject(err) : resolve(count))
         })
     }
 
@@ -62,12 +61,11 @@ export default class ResourceDao extends Dao {
      */
     async findByName(name) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.get(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_resource
                 WHERE resource_name = ?
-            `)
-            statement.get([name], (err, data) => {
+            `, [name], (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -85,12 +83,11 @@ export default class ResourceDao extends Dao {
      */
     async findAllByName(name) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.all(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_resource
                 WHERE LOWER(resource_name) LIKE ?
-            `)
-            statement.all([`%${name.toLocaleLowerCase()}%`], (err, data) => {
+            `, [`%${name.toLocaleLowerCase()}%`], (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -104,12 +101,11 @@ export default class ResourceDao extends Dao {
      */
     async findAllBasics() {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.all(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_resource
                 WHERE resource_type = 'basic'
-            `)
-            statement.all((err, data) => {
+            `, (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -124,12 +120,11 @@ export default class ResourceDao extends Dao {
      */
     async findById(id) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.get(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_resource
                 WHERE resource_id = ?
-            `)
-            statement.get([id], (err, data) => {
+            `, [id], (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -146,11 +141,10 @@ export default class ResourceDao extends Dao {
      */
     async findAll() {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.all(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_resource
-            `)
-            statement.all((err, data) => {
+            `, (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -165,12 +159,10 @@ export default class ResourceDao extends Dao {
      */
     async insert(resource) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.run(`
                 INSERT INTO resource (name, emoji, crafter_id)
                 VALUES (?, ?, ?)
-            `)
-            statement.run(
-                [resource.name, resource.emoji, resource.crafter?.id],
+            `, [resource.name, resource.emoji, resource.crafter?.id],
                 function (err) {
                     return err ? reject(err) : resolve({ id: this.lastID })
                 }
@@ -184,12 +176,11 @@ export default class ResourceDao extends Dao {
      */
     async update(resource) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.run(`
                 UPDATE resource
                 SET type = ?, name = ?, emoji = ?, crafter_id = ?
                 WHERE id = ?
-            `)
-            statement.run([
+            `, [
                 resource.type,
                 resource.name,
                 resource.emoji,
@@ -209,12 +200,10 @@ export default class ResourceDao extends Dao {
                 return Promise.resolve(null)
             }
             return new Promise((resolve, reject) => {
-                const statement = this.connection.prepare(`
+                this.connection.run(`
                     DELETE FROM resource
                     WHERE id = ?
-                `)
-                statement.run(
-                    [resource.id],
+                `, [resource.id],
                     (err) => err ? reject(err) : resolve(resource)
                 )
             })
