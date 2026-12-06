@@ -12,13 +12,15 @@ export default class Combinaison extends ViewModel {
      * @param {Resource} model.resource2
      * @param {Resource} model.result
      * @param {Crafter} model.crafter
+     * @param {String} model.discoveredAt
      */
-    constructor({ id, resource1, resource2, result, crafter }) {
+    constructor({ id, resource1, resource2, result, crafter, discoveredAt }) {
         super({ id });
 
         this.resource1 = resource1;
         this.resource2 = resource2;
         this.result = result;
         this.crafter = crafter;
+        this.discoveredAt = discoveredAt
     }
 }

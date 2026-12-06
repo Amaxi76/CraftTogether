@@ -4,7 +4,7 @@ import Combinaison from '@/viewmodels/Combinaison.js'
 import Crafter from '@/viewmodels/Crafter'
 import Resource from '@/viewmodels/Resource.js'
 
-const BACKEND_URL = 'http://localhost:3000'
+const BACKEND_URL = '/api'
 const CRAFTER_ID = 2
 
 /**
@@ -72,8 +72,9 @@ export async function getCombinaison(a, b) {
     resource1Id: String(first),
     resource2Id: String(second),
   })
+  const response = await request(`/combinaison/${CRAFTER_ID}?${params}`);
 
-  return new Combinaison(await request(`/combinaison?${params}`))
+  return new Combinaison({...response.combinaison, discoveredAt:response.discoveredAt} )
 }
 
 /**

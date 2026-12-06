@@ -61,26 +61,6 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onPointerDownOut
         @spawn="(resourceId, event) => emit('spawn', resourceId, event)"
         @open-info="(resourceId) => emit('open-info', resourceId)"
       />
-      <ResourceInList
-        v-for="id in resourceVisibleSearch"
-        :key="id"
-        :emoji="props.resources[id].emoji"
-        :name="props.resources[id].name"
-        :type="props.resources[id].type"
-        :resource-id="id"
-        @spawn="(resourceId, event) => emit('spawn', resourceId, event)"
-        @open-info="(resourceId) => emit('open-info', resourceId)"
-      />
-      <ResourceInList
-        v-for="id in resourceVisibleSearch"
-        :key="id"
-        :emoji="props.resources[id].emoji"
-        :name="props.resources[id].name"
-        :type="props.resources[id].type"
-        :resource-id="id"
-        @spawn="(resourceId, event) => emit('spawn', resourceId, event)"
-        @open-info="(resourceId) => emit('open-info', resourceId)"
-      />
     </RulerScroll>
 
     <div class="absolute bottom-0 flex ml-25 mb-2 items-center gap-2">
