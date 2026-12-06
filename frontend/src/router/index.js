@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Workbench from '../views/Workbench.vue'
+import WorkbenchScreen from '../views/WorkbenchScreen.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -7,7 +7,7 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: Workbench,
+      component: WorkbenchScreen,
     },
     {
       path: '/about',

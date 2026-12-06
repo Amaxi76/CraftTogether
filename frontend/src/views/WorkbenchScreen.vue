@@ -1,6 +1,5 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
-import { initDust } from '../assets/workbench_effects/dust.js'
 import { initLightFlicker } from '../assets/workbench_effects/light_manager.js'
 
 import dayOnly from '../assets/day/day_onlylight3.png'
@@ -20,7 +19,6 @@ import gsap from 'gsap'
 const hour = new Date().getHours()
 const isDay = ref(hour >= 7 && hour <= 18)
 
-// Catalogue des ressources découvertes, indexé par id
 const resources = ref({})
 
 const combinaisons = ref({})
@@ -39,6 +37,12 @@ async function refreshResources() {
       type: resource.type,
     }
   }
+  for (const [id, list] of Object.entries(result.combinaisons)) {
+    const dates = list.map((c) => c.discoveredAt).filter(Boolean).sort()
+    if (resources.value[id] && dates.length) {
+      resources.value[id].discoveredAt = dates[0]
+    }
+  }
 }
 
 refreshResources()
@@ -54,7 +58,6 @@ function setElement(uid, component) {
   else elements.delete(uid)
 }
 
-// Exemplaires posés sur l'établi : uid = l'exemplaire, id = la ressource
 let nextUid = 0
 function createInstance(id, x, y) {
   return { uid: ++nextUid, id: Number(id), position: { x, y }, pending: false }
@@ -63,14 +66,14 @@ function createInstance(id, x, y) {
 const visibleResources = ref([])
 const grabbed = ref(null)
 const errorMessage = ref('')
-// Paire sans combinaison connue : { source, target } tant que la fenêtre est ouverte
+
 const unknownPair = ref(null)
 const showModal = ref(false)
 let offset = { x: 0, y: 0 }
 const resourceLookedUp = ref(null)
 
 function grabResource(instance, event) {
-  if (event.button !== 0 || instance.pending ) return
+  if (event.button !== 0 || instance.pending) return
   offset = {
     x: event.clientX - instance.position.x,
     y: event.clientY - instance.position.y,
@@ -85,7 +88,7 @@ function moveResource(event) {
   grabbed.value.danger = isInSidebar(getElement(grabbed.value))
 }
 
-function isInSidebar(el){
+function isInSidebar(el) {
   return el.getBoundingClientRect().left > window.innerWidth - 400
 }
 
@@ -97,7 +100,7 @@ function releaseResource() {
   if (target) {
     fuseResources(source, target)
   } else {
-    if (isInSidebar(getElement(source))){
+    if (isInSidebar(getElement(source))) {
       visibleResources.value = visibleResources.value.filter(e => e !== source)
     }
   }
@@ -223,6 +226,7 @@ async function applyCombinaison(source, target, combinaison) {
     name: result.name,
     emoji: result.emoji,
     crafter: result.crafter,
+    discoveredAt: resources.value[result.id]?.discoveredAt ?? new Date().toISOString(),
   }
   registerCombinaison(combinaison)
 
@@ -289,7 +293,7 @@ const noLightSrc = computed(() => (isDay.value ? dayNo : nightNo))
 
 const onlyLightEl = ref(null)
 const dustCanvas = ref(null)
-let flicker, stopDust
+let flicker
 
 function openResourceInfo(resourceId) {
   resourceLookedUp.value = Number(resourceId)
@@ -299,7 +303,6 @@ onMounted(() => {
   flicker = initLightFlicker((v) => {
     onlyLightEl.value.style.opacity = v
   })
-  // stopDust = initDust(dustCanvas.value)
 
   window.addEventListener('mousemove', moveResource)
   window.addEventListener('mouseup', releaseResource)
@@ -307,7 +310,6 @@ onMounted(() => {
 
 onUnmounted(() => {
   flicker?.stop()
-  stopDust?.()
   window.removeEventListener('mousemove', moveResource)
   window.removeEventListener('mouseup', releaseResource)
 })
@@ -315,16 +317,10 @@ onUnmounted(() => {
 
 <template>
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
-  <ResourceOnTable :ref="(component) => setElement(instance.uid, component)"
-  v-for="instance in visibleResources"
-    :key="instance.uid"
-    :data-uid="instance.uid"
-    :grabbed="grabbed" 
-    :instance="instance" 
-    :resources="resources"
-    @grab="grabResource"
-    >
-  </ResourceOnTable>
+    <ResourceOnTable :ref="(component) => setElement(instance.uid, component)" v-for="instance in visibleResources"
+      :key="instance.uid" :data-uid="instance.uid" :grabbed="grabbed" :instance="instance" :resources="resources"
+      @grab="grabResource">
+    </ResourceOnTable>
   </div>
 
   <div class="fixed inset-0 w-screen h-screen isolate">
@@ -333,37 +329,21 @@ onUnmounted(() => {
   </div>
 
   <ResourceList :resources="resources" @spawn="spawnResource" @open-info="openResourceInfo">
-  
+
   </ResourceList>
 
   <Transition name="pop">
-    <NewCombinaisonPrompt
-      v-if="unknownPair && !showModal"
-      :key="`${unknownPair.source.uid}-${unknownPair.target.uid}`"
-      :x="unknownPair.x"
-      :y="unknownPair.y"
-      @confirm="showModal = true"
-      @cancel="cancelCombinaison"
-    />
+    <NewCombinaisonPrompt v-if="unknownPair && !showModal" :key="`${unknownPair.source.uid}-${unknownPair.target.uid}`"
+      :x="unknownPair.x" :y="unknownPair.y" @confirm="showModal = true" @cancel="cancelCombinaison" />
   </Transition>
 
-  <NewCombinaisonModal
-    v-if="unknownPair && showModal"
-    :resource1="toViewModel(unknownPair.source.id)"
-    :resource2="toViewModel(unknownPair.target.id)"
-    :resources="resources"
-    @created="onCombinaisonCreated"
-    @cancel="cancelCombinaison"
-  />
+  <NewCombinaisonModal v-if="unknownPair && showModal" :resource1="toViewModel(unknownPair.source.id)"
+    :resource2="toViewModel(unknownPair.target.id)" :resources="resources" @created="onCombinaisonCreated"
+    @cancel="cancelCombinaison" />
 
-  <ResourceInfo
-  v-if="resourceLookedUp"
-  :combinaisons="combinaisons"
-  :resources="resources"
-  :resource-id="resourceLookedUp"
-  @close="resourceLookedUp = undefined"
-  >
-  
+  <ResourceInfo v-if="resourceLookedUp" :combinaisons="combinaisons" :resources="resources"
+    :resource-id="resourceLookedUp" @close="resourceLookedUp = undefined">
+
   </ResourceInfo>
 
   <p v-if="errorMessage" class="fixed bottom-4 left-4 z-40 rounded bg-red-900 p-3 text-white">

@@ -1,8 +1,13 @@
 <script setup>
 import { computed } from 'vue';
 
+
 const props = defineProps(['grabbed', 'instance', 'resources'])
 const emit = defineEmits(['grab'])
+
+const isGrabbed = computed(()=>{
+    return props.grabbed?.uid === props.instance.uid
+})
 
 </script>
 
@@ -16,15 +21,15 @@ const emit = defineEmits(['grab'])
     :class="{
         danger: instance.danger,
         'animate-pulse opacity-50': instance.pending,
-        'cursor-grabbing -translate-y-3':grabbed?.uid === instance.uid
+        'cursor-grabbing -translate-y-3':isGrabbed
         }"
     @mousedown.prevent="emit('grab',instance, $event)"
     >
-        <span class="text-5xl">{{ resources[instance.id].emoji }}</span>
-        <span class="text-2xl">{{ resources[instance.id].name }}</span>
+        <span class="text-5xl">{{ props.resources[props.instance.id].emoji }}</span>
+        <span class="text-2xl">{{ props.resources[props.instance.id].name }}</span>
     </div>
     <div class="absolute bg-black/80 w-full h-5 blur-md"
-    :class="{'blur-lg bg-black/20': grabbed?.uid === instance.uid}"></div>
+    :class="{'blur-lg bg-black/20': isGrabbed}"></div>
   </div>
 
 </template>

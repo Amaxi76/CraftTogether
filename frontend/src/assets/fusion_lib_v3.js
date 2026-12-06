@@ -310,27 +310,6 @@ function trajectory_boomerang(curve = 0.35) {
   return fn;
 }
 
-/** Confettis DOM (sans canvas-confetti) : freinés par l'air, retombent. `spin` = rotation en degrés (0 = aucune). */
-function trajectory_confetti(duration = 1500, gravity = 500, spin = 0) {
-  const T = duration / 1000;
-  const fn = function (dx, dy) {
-    const dir = pick([-1, 1]);
-    const my_spin = spin * rand(0.5, 1.2);
-    return (k) => {
-      const e = 1 - Math.pow(1 - k, 3); // décélération (frottements)
-      const t = k * T;
-      return {
-        x: dx * e,
-        y: dy * e + gravity * t * t,
-        rotation: dir * my_spin * k,
-        opacity: k < 0.7 ? 1 : (1 - k) / 0.3,
-      };
-    };
-  };
-  fn.ease = "none";
-  return fn;
-}
-
 /* ------------------------------------------------------------------ */
 /*  Effets sur les éléments  fn(el, duration, ctx) -> tween            */
 /*  ctx = { mx, my } : point de fusion                                 */
@@ -509,26 +488,7 @@ function confetti_fx(opts = {}) {
     ...opts,
   };
   return function (mx, my, duration = 800) {
-    if (typeof confetti === "function") {
-      confetti({
-        particleCount: o.count,
-        spread: o.spread,
-        startVelocity: o.velocity,
-        decay: o.decay,
-        gravity: o.gravity,
-        ticks: o.ticks,
-        scalar: o.scalar,
-        shapes: o.shapes,
-        colors: o.colors,
-        flat: o.flat,
-        origin: { x: mx / window.innerWidth, y: my / window.innerHeight },
-        zIndex: 20,
-        disableForReducedMotion: false,
-      });
-    } else {
-      // repli si canvas-confetti n'est pas chargé
-      burst(o.count, o.velocity * 8, 4, 7, o.colors, 0.0, trajectory_gravity(duration, 400))(mx, my, duration);
-    }
+    burst(o.count, o.velocity * 8, 4, 7, o.colors, 0.0, trajectory_gravity(duration, 400))(mx, my, duration);
   };
 }
 

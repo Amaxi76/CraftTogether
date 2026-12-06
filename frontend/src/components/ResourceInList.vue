@@ -21,10 +21,10 @@ const colors = {
     <button
       type="button"
       class="flex-1 flex items-center text-left p-5 cursor-pointer"
-      @mousedown.left.prevent="emit('spawn', resourceId, $event)"
+      @mousedown.left.prevent="emit('spawn', props.resourceId, $event)"
     >
-      <span class="text-5xl">{{ emoji }}</span>
-      <span :class="colors[type]">{{ name }}</span>
+      <span class="text-5xl">{{ props.emoji }}</span>
+      <span :class="colors[props.type]">{{ props.name }}</span>
     </button>
 
     <!-- 3 points -->
