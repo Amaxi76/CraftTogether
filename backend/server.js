@@ -2,10 +2,11 @@ import "dotenv/config"
 import express from "express"
 import { createRouter } from "./src/router/index.js"
 import Database from "./src/database/Database.js"
+import { logger } from "./src/logger.js"
+import { pinoHttp } from "pino-http"
 
 const SERVER_HOSTNAME = process.env.SERVER_HOSTNAME
 const SERVER_PORT = process.env.SERVER_PORT
-const SERVER_LOGS = process.env.SERVER_LOGS === "true"
 const DB_NAME = process.env.DB_NAME
 const DB_ADMIN_NICKNAME = process.env.DB_ADMIN_NICKNAME
 const DB_ADMIN_PASSWORD = process.env.DB_ADMIN_PASSWORD
@@ -22,19 +23,23 @@ export async function createDatabase() {
     return await db.init(DB_RESET)
 }
 
-export function createApp(connection, options = { logs: true }) {
-    const app = express()
-    app.set("view engine", "ejs")
-    app.use(express.json());
-    app.use("/", createRouter(connection, options))
-    app.listen(SERVER_PORT, SERVER_HOSTNAME, (err) => {
-        if (options.logs) {
-            console.log(`Server started at http://${SERVER_HOSTNAME}:${SERVER_PORT}/`)
-        }
-    })
-    return app
+export function createApp(connection) {
+    return express()
+        .set("view engine", "ejs")
+        .use(express.json())
+        .use(pinoHttp({ logger, autoLogging: false }))
+        .use("/", createRouter(connection))
 }
 
 if (import.meta.main) {
-    createApp(await createDatabase(), { logs: SERVER_LOGS })
+    createDatabase().then((connection) => {
+        const app = createApp(connection)
+    
+        app.listen(SERVER_PORT, SERVER_HOSTNAME, (err) => {
+            if (err) {
+                return logger.fatal(err.message)
+            }
+            logger.info(`Server started at http://${SERVER_HOSTNAME}:${SERVER_PORT}/`)
+        })
+    }).catch(logger.fatal)
 }
