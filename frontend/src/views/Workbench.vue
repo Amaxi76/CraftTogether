@@ -10,11 +10,11 @@ import nightNo from '../assets/night/night_nolight3.png'
 import { getInventory, getCombinaison } from '@/repositories/CraftingRepository.js'
 import Resource from '@/viewmodels/Resource.js'
 import ResourceOnTable from '@/components/ResourceOnTable.vue'
-import ResourceInList from '@/components/ResourceInList.vue'
 import NewCombinaisonModal from '@/components/NewCombinaisonModal.vue'
 import { fuse, PRESETS } from '@/assets/fusion_lib_v3.js'
 import ResourceInfo from '@/components/ResourceInfo.vue'
 import NewCombinaisonPrompt from '@/components/NewCombinaisonPrompt.vue'
+import ResourceList from '@/components/ResourceList.vue'
 
 const hour = new Date().getHours()
 const isDay = ref(hour >= 7 && hour <= 18)
@@ -24,18 +24,6 @@ const resources = ref({})
 
 const combinaisons = ref({})
 
-const resourceSearch = ref('')
-
-
-const resourceVisibleSearch = computed(()=>{
-  const temp = []
-  for ( const [ id, resource] of Object.entries(resources.value)) {
-    if (resource.name.toLowerCase().includes(resourceSearch.value.toLowerCase())){
-      temp.push(id)
-    }
-  }
-  return temp
-})
 
 async function refreshResources() {
   resources.value = {}
@@ -177,7 +165,6 @@ async function fuseResources(source, target) {
   try {
     const combinaison = await getCombinaison(toViewModel(source.id), toViewModel(target.id))
     await applyCombinaison(source, target, combinaison)
-    registerCombinaison(combinaison)
   } catch (error) {
     // 404 = la combinaison n'existe pas encore dans la base
     if (error.message.includes('404')) {
@@ -244,7 +231,6 @@ async function onCombinaisonCreated(combinaison) {
   unknownPair.value = null
   try {
     await applyCombinaison(source, target, combinaison)
-    registerCombinaison(combinaison)
   } catch (error) {
     failFusion(source, target, error)
   }
@@ -293,7 +279,6 @@ function openResourceInfo(resourceId) {
 }
 
 onMounted(() => {
-  console.log(resources.value)
   flicker = initLightFlicker((v) => {
     onlyLightEl.value.style.opacity = v
   })
@@ -330,24 +315,9 @@ onUnmounted(() => {
     <img :src="noLightSrc" class="layer-img -z-10">
   </div>
 
-  <div class="h-screen absolute right-0 w-100 top-0 bottom-0 drop-shadow-[0_0_10px_rgba(0_0_0/1.0)] bg-side-effect bg-cover bg-no-repeat">
-    <div class="flex flex-col ml-20 overflow-y-scroll h-full pb-20">
-    <ResourceInList
-    v-for="id in resourceVisibleSearch"
-      :key="id" 
-      :emoji="resources[id].emoji" 
-      :name="resources[id].name"
-      :type="resources[id].type"
-      :resource-id="id"
-      @spawn="spawnResource"
-      @open-info="openResourceInfo"
-      >
-    </ResourceInList>
-    </div>
-    <input v-model="resourceSearch" type="text" placeholder="Recherche" 
-      class="absolute bottom-0 backdrop-blur-2xl p-3 border border-white text-white border-dashed ml-20 mr-10 mb-2 focus:outline-none"
-      />
-  </div>
+  <ResourceList :resources="resources" @spawn="spawnResource" @open-info="openResourceInfo">
+  
+  </ResourceList>
 
   <Transition name="pop">
     <NewCombinaisonPrompt

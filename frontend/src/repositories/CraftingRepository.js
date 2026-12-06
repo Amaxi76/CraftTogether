@@ -93,8 +93,6 @@ export async function getInventory(crafterId) {
   /** @type {InventoryResponse} */
   const { basics, advancements } = await request(`/inventory/${crafterId}`)
 
-  console.log(advancements)
-
   const resources = [
     ...basics.map((data) => new Resource(data)),
     ...advancements.map((a) => new Resource(a.combinaison.result)),

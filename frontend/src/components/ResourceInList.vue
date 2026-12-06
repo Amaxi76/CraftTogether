@@ -7,6 +7,7 @@ const colors = {
   '':'text-white',
   'discovery': 'text-amber-300',
   'basic': 'text-white text-shadow-[0_0_10px_rgba(255_255_255_/_0.75)] ',
+  'custom': 'text-pink-300 text-shadow-[0_0_10px_rgba(255_100_255_/_0.5)]'
 }
 
 </script>

@@ -120,7 +120,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
                   <li
                     v-for="(recipe, index) in recipes"
                     :key="recipe.key"
-                    class="border border-dashed border-white/50 bg-blue-950/30 p-3 transition-colors hover:bg-white/10"
+                    class="border border-dashed border-white/50 bg-blue-950/30 p-3 transition-colors"
                   >
                     <p class="mb-2 text-xs text-white/60">PLAN N°{{ index + 1 }}</p>
 
