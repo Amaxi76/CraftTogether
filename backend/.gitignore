@@ -144,7 +144,7 @@ dist
 # End of https://www.toptal.com/developers/gitignore/api/node
 
 # Sqlite3
-data/*.db
-data/*.db-journal
-data/*.db-wal
-data/*.db-shm
+data/*.sqlite
+data/*.sqlite-journal
+data/*.sqlite-wal
+data/*.sqlite-shm

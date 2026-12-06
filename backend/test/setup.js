@@ -15,7 +15,7 @@ global.db = new Database({
     adminPassword: DB_ADMIN_PASSWORD,
     encoding: DB_ENCODING,
 })
-global.connection = await db.init(DB_RESET)
+global.connection = await global.db.init(DB_RESET)
 
 afterAll(async () => {
     await global.db.drop()

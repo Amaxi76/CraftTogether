@@ -18,7 +18,7 @@ class CraftingController extends Controller {
         this.service = new CraftingService(connection)
         this.getResourceById = this.getResourceById.bind(this)
         this.getResourcesByName = this.getResourcesByName.bind(this)
-        this.getCombinaison = this.getCombinaison.bind(this)
+        this.tryCombinaison = this.tryCombinaison.bind(this)
         this.addCombinaisonWithNewResult = this.addCombinaisonWithNewResult.bind(this)
         this.addCombinaisonWithExistingResult = this.addCombinaisonWithExistingResult.bind(this)
         this.getInventory = this.getInventory.bind(this)
@@ -38,10 +38,38 @@ class CraftingController extends Controller {
         res.send(await this.service.getResourcesByName(name))
     }
 
-    async getCombinaison(req, res, next) {
-        const data = validateExistingCombinaison(req.query)
-        const combinaison = await this.checkExistingCombinaison(data)
-        res.send(combinaison)
+    async tryCombinaison(req, res, next) {
+        let crafter = validateCrafterId(req.params.crafterId)
+        crafter = await this.checkExistingCrafter(crafter)
+
+        let combinaison = validateExistingCombinaison(req.query)
+        combinaison = await this.checkExistingCombinaison(combinaison)
+
+        const advancement = await this.service.addAdvancement(crafter, combinaison)
+        res.send(advancement)
+    }
+
+    async addCombinaisonWithNewResult(req, res, next) {
+        let combinaison = validateNewCombinaisonWithNewResult(req.body)
+        combinaison = await this.checkNewCombinaison(combinaison)
+        combinaison = await this.checkCombinaisonWithNewResource(combinaison)
+        combinaison = await this.service.addCombinaisonResult(combinaison)
+        combinaison = await this.service.addCombinaison(combinaison)
+        return res.send(await this.service.addAdvancement(combinaison.crafter, combinaison))
+    }
+
+    async addCombinaisonWithExistingResult(req, res, next) {
+        let combinaison = validateNewCombinaisonWithExistingResult(req.body)
+        combinaison = await this.checkNewCombinaison(combinaison)
+        combinaison = await this.checkCombinaisonWithExistingResource(combinaison)
+        combinaison = await this.service.addCombinaison(combinaison)
+        return res.send(await this.service.addAdvancement(combinaison.crafter, combinaison))
+    }
+
+    async getInventory(req, res, next) {
+        let crafter = validateCrafterId(req.params.crafterId)
+        crafter = await this.checkExistingCrafter(crafter)
+        res.send(await this.service.getInventory(crafter))
     }
 
     async checkExistingCombinaison(data) {
@@ -53,30 +81,11 @@ class CraftingController extends Controller {
         return combinaison
     }
 
-    async addCombinaisonWithNewResult(req, res, next) {
-        let combinaison = validateNewCombinaisonWithNewResult(req.body)
-        combinaison = await this.checkNewCombinaison(combinaison)
-        combinaison = await this.checkCombinaisonWithNewResource(combinaison)
-        combinaison = await this.service.addCombinaisonResult(combinaison)
-        combinaison = await this.service.addCombinaison(combinaison)
-        const advancement = await this.service.addAdvancement(combinaison.crafter, combinaison)
-        return res.send(advancement)
-    }
-
     async checkNewCombinaison(combinaison) {
         if (await this.service.getCombinaison(combinaison) !== null) {
             throw createError(400, "Cette combinaison de ressource existe déjà")
         }
         return combinaison
-    }
-
-    async addCombinaisonWithExistingResult(req, res, next) {
-        let combinaison = validateNewCombinaisonWithExistingResult(req.body)
-        combinaison = await this.checkNewCombinaison(combinaison)
-        combinaison = await this.checkCombinaisonWithExistingResource(combinaison)
-        combinaison = await this.service.addCombinaison(combinaison)
-        const advancement = await this.service.addAdvancement(combinaison)
-        return res.send(advancement)
     }
 
     async checkCombinaisonWithNewResource(combinaison) {
@@ -134,12 +143,6 @@ class CraftingController extends Controller {
         if (resource.crafter?.id === crafter.id) {
             throw createError(400, "La combinaison ne peut pas être façonnée par le même crafter qui a façonné les ingrédients")
         }
-    }
-
-    async getInventory(req, res, next) {
-        const validatedCrafter = validateCrafterId(req.params.crafterId)
-        const checkedCrafter = await this.checkExistingCrafter(validatedCrafter)
-        res.send(await this.service.getInventory(checkedCrafter))
     }
 }
 

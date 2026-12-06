@@ -9,8 +9,11 @@ const COLUMNS = [
     "crafter_id", "crafter_role", "crafter_nickname",
     "combinaison_id", "json",
     "resource1_id", "resource1_type", "resource1_name", "resource1_emoji",
+    "resource1_crafter_id", "resource1_crafter_role", "resource1_crafter_nickname",
     "resource2_id", "resource2_type", "resource2_name", "resource2_emoji",
+    "resource2_crafter_id", "resource2_crafter_role", "resource2_crafter_nickname",
     "result_id", "result_type", "result_name", "result_emoji",
+    "result_crafter_id", "result_crafter_role", "result_crafter_nickname",
 ]
 
 /**
@@ -26,14 +29,23 @@ const COLUMNS = [
  * @param {string} data.resource1_type
  * @param {string} data.resource1_name
  * @param {string} data.resource1_emoji
+ * @param {number} data.resource1_crafter_id
+ * @param {string} data.resource1_crafter_role
+ * @param {string} data.resource1_crafter_nickname
  * @param {number} data.resource2_id
  * @param {string} data.resource2_type
  * @param {string} data.resource2_name
  * @param {string} data.resource2_emoji
+ * @param {number} data.resource2_crafter_id
+ * @param {string} data.resource2_crafter_role
+ * @param {string} data.resource2_crafter_nickname
  * @param {number} data.result_id
  * @param {string} data.result_type
  * @param {string} data.result_name
  * @param {string} data.result_emoji
+ * @param {number} data.result_crafter_id
+ * @param {string} data.result_crafter_role
+ * @param {string} data.result_crafter_nickname
  * @returns {Advancement}
  */
 function toAdvancement(data) {
@@ -55,11 +67,10 @@ export default class AdvancementDao extends Dao {
      */
     async count() {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
-                SELECT COUNT(*) AS count
-                FROM advancement
-            `)
-            statement.get((err, { count }) => err ? reject(err) : resolve(count))
+            this.connection.get(
+                "SELECT COUNT(*) AS count FROM advancement",
+                (err, { count }) => err ? reject(err) : resolve(count)
+            )
         })
     }
 
@@ -69,12 +80,11 @@ export default class AdvancementDao extends Dao {
      */
     async findById(id) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.get(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_advancement
                 WHERE advancement_id = ?
-            `)
-            statement.get([id], (err, data) => {
+            `, [id], (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -94,12 +104,11 @@ export default class AdvancementDao extends Dao {
      */
     async findByCrafterAndCombinaison(crafterId, combinaisonId) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.get(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_advancement
                 WHERE crafter_id = ? AND combinaison_id = ?
-            `)
-            statement.get([crafterId, combinaisonId], (err, data) => {
+            `, [crafterId, combinaisonId], (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -116,11 +125,10 @@ export default class AdvancementDao extends Dao {
      */
     async findAll() {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.all(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_advancement
-            `)
-            statement.all((err, data) => {
+            `, (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -135,12 +143,11 @@ export default class AdvancementDao extends Dao {
      */
     async findAllByCrafterId(id) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.all(`
                 SELECT ${COLUMNS.join(", ")}
                 FROM joined_advancement
                 WHERE crafter_id = ?
-            `)
-            statement.all([id], (err, data) => {
+            `, [id], (err, data) => {
                 if (err) {
                     return reject(err)
                 }
@@ -158,11 +165,10 @@ export default class AdvancementDao extends Dao {
      */
     async insert(advancement) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.run(`
                 INSERT INTO advancement (crafter_id, combinaison_id)
                 VALUES (?, ?)
-            `)
-            statement.run([
+            `, [
                 advancement.crafter.id,
                 advancement.combinaison.id,
             ], function (err) {
@@ -177,15 +183,14 @@ export default class AdvancementDao extends Dao {
      */
     async update(advancement) {
         return new Promise((resolve, reject) => {
-            const statement = this.connection.prepare(`
+            this.connection.run(`
                 UPDATE advancement
                 SET
                     crafter_id = ?,
                     combinaison_id = ?,
                     discovered_at = DATETIME('NOW')
                 WHERE id = ?
-            `)
-            statement.run([
+            `, [
                 advancement.crafter.id,
                 advancement.combinaison.id,
                 advancement.id,
@@ -203,12 +208,10 @@ export default class AdvancementDao extends Dao {
                 return Promise.resolve(null)
             }
             return new Promise((resolve, reject) => {
-                const statement = this.connection.prepare(`
+                this.connection.run(`
                     DELETE FROM advancement
                     WHERE id = ?
-                `)
-                statement.run(
-                    [advancement.id],
+                `, [advancement.id],
                     (err) => err ? reject(err) : resolve(advancement)
                 )
             })

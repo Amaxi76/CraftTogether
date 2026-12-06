@@ -6,29 +6,36 @@ export function createCombinaisonRouter(connection) {
     const router = express.Router()
     /**
      * @openapi
-     * /combinaison:
+     * /combinaison/{crafterId}:
      *   get:
-     *     summary: Rechercher une combinaison de ressource
+     *     summary: Essaie une combinaison de ressource
      *     parameters:
+     *       - in: path
+     *         name: crafterId
+     *         required: true
+     *         schema:
+     *           type: integer
      *       - in: query
      *         name: resource1Id
      *         required: true
-     *         schema: { type: integer }
+     *         schema:
+     *           type: integer
      *       - in: query
      *         name: resource2Id
      *         required: true
-     *         schema: { type: integer }
+     *         schema:
+     *           type: integer
      *     responses:
      *       200:
-     *         description: La combinaison trouvée
+     *         description: La progression trouvée
      *         content:
      *           application/json:
      *             schema:
-     *               $ref: '#/components/schemas/Combinaison'
+     *               $ref: '#/components/schemas/Advancement'
      *       404:
      *         description: Aucune combinaison pour ces ressources
      */
-    router.get("/", controller.getCombinaison)
+    router.get("/:crafterId", controller.tryCombinaison)
 
     /**
      * @openapi
@@ -55,7 +62,7 @@ export function createCombinaisonRouter(connection) {
      *                 $ref: '#/components/schemas/Resource'
      *     responses:
      *       200:
-     *         description: La combinaison trouvée
+     *         description: La progression trouvée
      *         content:
      *           application/json:
      *             schema:
@@ -95,7 +102,7 @@ export function createCombinaisonRouter(connection) {
      *                 example: 1
      *     responses:
      *       200:
-     *         description: La combinaison trouvée
+     *         description: La progression trouvée
      *         content:
      *           application/json:
      *             schema:

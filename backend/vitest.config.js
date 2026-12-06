@@ -5,12 +5,13 @@ export default defineConfig({
         env: {
             SERVER_HOSTNAME: "127.0.0.1",
             SERVER_PORT: "8080",
+            LOG_LEVEL: "error",
             DB_NAME: "database-test",
             DB_ADMIN_NICKNAME: "admin",
             DB_ADMIN_PASSWORD: "admin",
             DB_ENCODING: "utf-8",
             DB_RESET: "true",
         },
-        setupFiles: ["./test/setup.js"],
+        setupFiles: ["./test/setup.js", "./test/router/setup.js"],
     },
 })
