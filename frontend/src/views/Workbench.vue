@@ -15,6 +15,7 @@ import { fuse, PRESETS } from '@/assets/fusion_lib_v3.js'
 import ResourceInfo from '@/components/ResourceInfo.vue'
 import NewCombinaisonPrompt from '@/components/NewCombinaisonPrompt.vue'
 import ResourceList from '@/components/ResourceList.vue'
+import gsap from 'gsap'
 
 const hour = new Date().getHours()
 const isDay = ref(hour >= 7 && hour <= 18)
@@ -123,8 +124,20 @@ function detach(instance) {
   const element = getElement(instance)
   const rect = element.getBoundingClientRect()
   const clone = element.cloneNode(true)
-  clone.classList.remove('resource', 'grabbed', 'animate-pulse', 'opacity-50')
+
+  clone.classList.remove(
+    'resource', 'grabbed',
+    'perspective-dramatic', 'transform-3d', 'will-change-transform',
+  )
   clone.removeAttribute('data-uid')
+
+  const inner = clone.firstElementChild
+  inner?.classList.remove(
+    'animate-pulse', 'opacity-50', 'danger',
+    'cursor-grab', 'cursor-grabbing', '-translate-y-3',
+    'transition-transform', 'duration-50', 'will-change-transform',
+  )
+
   Object.assign(clone.style, {
     position: 'fixed',
     left: `${rect.left}px`,
@@ -215,7 +228,7 @@ async function applyCombinaison(source, target, combinaison) {
 
   const a = detach(source)
   const b = detach(target)
-  await fuse(a, b, (x, y) => createResource(result.id, x, y), PRESETS.spiral)
+  await fuse(a, b, (x, y) => createResource(result.id, x, y), PRESETS.default)
 }
 
 function failFusion(source, target, error) {
@@ -257,14 +270,18 @@ function addResource(id, x, y) {
 }
 
 
+
 async function createResource(id, x, y) {
   const instance = addResource(id, x, y)
   await nextTick()
   const element = getElement(instance)
+  const inner = element.firstElementChild
+  gsap.set(inner, { scale: 0 })
+
   instance.position.x = x - element.offsetWidth / 2
   instance.position.y = y - element.offsetHeight / 2
   await nextTick()
-  return element.firstElementChild
+  return inner
 }
 
 const onlyLightSrc = computed(() => (isDay.value ? dayOnly : nightOnly))

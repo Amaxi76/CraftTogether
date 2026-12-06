@@ -8,7 +8,7 @@ const emit = defineEmits(['grab'])
 
 <template>
     <div 
-        class="prompt resource absolute left-0 top-0 text-white select-none will-change-transform z-20 perspective-dramatic transform-3d"
+        class="marker-font resource absolute left-0 top-0 text-white select-none will-change-transform z-20 perspective-dramatic transform-3d"
             :style="{ transform: `translate3d(${instance.position.x}px, ${instance.position.y}px, ${instance.position.y}px)` }"
             
         >
