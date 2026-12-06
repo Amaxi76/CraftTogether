@@ -1,133 +1,98 @@
 import AuthService from "../services/auth.service.js";
 import { validateSignIn, validateSignUp, validateForgotPassword, validateResetPassword, validateChangePassword } from "../validators/auth.validator.js"
 
+const SESSION_COOKIE_NAME = "connect.sid";
+
+const sessionAction = (session, action) =>
+	new Promise((resolve, reject) => {
+		session[action]((err) => (err ? reject(err) : resolve()));
+	});
+
+
 class AuthController {
+
+	/**
+	 * @param {import("sqlite3").Database} connection
+	 */
+	constructor(connection) {
+		this.authService = new AuthService(connection);
+	}
 
 	me = (req, res) => {
 		return res.status(200).json({crafter : req.crafter});
 	}
 
 	signup = async (req, res, next) => {
-		const data = validateSignUp(req.body);
-
-		if (!data) {
-			return res.status(400).json({error: "Données invalide"});
-		}
-
 		try {
-			const crafter = await AuthService.signup(data.email, data.nickname, data.password);
-			return res.status(201).json({crafter: crafter});
-		} catch (err) {
-			if (err.message === 'EMAIL_EXISTS' || err.status === 409) {
-				return res.status(409).json({error: "Cet email est déjà utilisé."});
-			}
-			return next(err);
+			const { email, nickname, password } = validateSignUp(req.body);
+			const crafter = await this.authService.signup(email, nickname, password);
+			
+			return res.status(201).json({ crafter });
+		} catch (error) {
+			return next(error);
 		}
-	}
+	};
 
 	signin = async (req, res, next) => {
-		const data = validateSignIn(req.body);
-
-		if (!data) {
-			return res.status(400).json({error: "Données invalide"});
-		}
-
 		try {
-			const crafter = await AuthService.signin(data.email, data.password);
+			const { email, password } = validateSignIn(req.body);
+			const crafter = await this.authService.signin(email, password);
 
-			if (!crafter) {
-				return res.status(401).json({ error: "Identifiants incorrects." });
-			} 
+			await sessionAction(req.session, "regenerate");
+			req.session.crafterId = crafter.id;
+			await sessionAction(req.session, "save");
 
-			req.session.regenerate((err) => {
-				if (err) {
-					return next(err);
-				}
-
-				req.session.crafterId = crafter.id;
-				req.session.save((err) => {
-					if (err) {
-						return next(err);
-					}
-
-					return res.status(200).json({crafter: crafter});
-				})
-
-			})
+			return res.status(200).json({ crafter });
 		} catch (err) {
 			return next(err);
 		}
-	}
+	};
 
-	signout = (req, res, next) => {
-		if (!req.session) {
-			res.clearCookie("connect.sid");
-			return res.status(200).json({message : "Deconnecté."});
-		}
-
-		req.session.destroy((err) => {
-			if (err) {
-				return next(err);
+	signout = async (req, res, next) => {
+		try {
+			if (req.session) {
+				await sessionAction(req.session, "destroy");
 			}
-			res.clearCookie("connect.sid");
-			return res.status(200).json({message : "Deconnecté."});
-		});
-	}
+
+			res.clearCookie(SESSION_COOKIE_NAME);
+			return res.status(200).json({message : "Déconnecté."});
+		} catch (error) {
+			return next(error);
+		}
+	};
 
 	forgotPassword = async (req, res, next) => {
-		const data = validateForgotPassword(req.body);
-
-		if (!data) {
-			return res.status(400).json({error: "Données invalide"});
-		}
-
 		try {
-			await AuthService.forgotPassword(data.email);
-			return res.status(200).json({message: "Si un compte correspond à cet email, un lien de réinitialisation a été envoyé."});
-		} catch (err) {
-			return next(err);
+			const { email } = validateForgotPassword(req.body);
+			
+			await this.authService.forgotPassword(email);
+			return res.status(200).json({message: "Si un compte correspond à cet email, un lien de réinitialisation a été envoyé."})
+		} catch (error) {
+			return next(error);
 		}
-	}
+	};
 
 	resetPassword = async (req, res, next) => {
-		const data = validateResetPassword(req.body);
-
-		if (!data) {
-			return res.status(400).json({error: "Données invalide"});
-		}
-
 		try {
-			const success = await AuthService.resetPassword(data.token, data.password);
-			
-			if (!success) {
-				return res.status(400).json({error: "Lien de réinitialisation invalide ou expiré."});
-			}
+			const { token, password } = validateResetPassword(req.body);
 
+			await this.authService.resetPassword(token, password);
 			return res.status(200).json({message: "Mot de passe réinitialisé avec succès."});
-		} catch (err) {
-			return next(err);
+		} catch (error) {
+			return next(error);
 		}
-	}
+	};
 
 	changePassword = async (req, res, next) => {
-		const data = validateChangePassword(req.body);
-
-		if (!data) {
-			return res.status(400).json({error: "Données invalide"});
-		}
-
 		try {
-			const success = await AuthService.changePassword(req.crafter.id, data.oldPassword, data.newPassword);
-			
-			if (!success) {
-				return res.status(401).json({ error: "Mot de passe actuel incorrect." });
-			}
+			const { oldPassword, newPassword } = validateChangePassword(req.body);
 
+			await this.authService.changePassword(req.crafter.id, oldPassword, newPassword);
 			return res.status(200).json({message: "Mot de passe modifié avec succès."});
-		} catch (err) {
-			return next(err);
+		} catch (error) {
+			return next(error);;
 		}
 	}
 }
 
-export default new AuthController();
+export default AuthController;

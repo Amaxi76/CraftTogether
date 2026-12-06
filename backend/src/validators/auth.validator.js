@@ -1,124 +1,127 @@
-function isValidEmail(email) {
-	const emailRegex = /^[^\s@]+@[^.\s@]+(?:\.[^.\s@]+)+$/;
-	return emailRegex.test(email);
-}
+import CraftTogetherError from "../errors/CraftTogetherError.js";
 
-const validateSignIn = (body) => {
+const EMAIL_REGEX = /^[^\s@]+@[^.\s@]+(?:\.[^.\s@]+)+$/;
+const PASSWORD_MIN = 12;
+const PASSWORD_MAX = 128;
+const NICKNAME_MIN = 2;
+const NICKNAME_MAX = 32;
+const RESET_TOKEN_REGEX = /^[a-f0-9]{64}$/;
+
+const ensureObject = (body) => {
 	if (!body || typeof body !== 'object') {
+		throw new CraftTogetherError(400, "Données invalides.");
+	}
+};
+
+const throwIfErrors = (errors) => {
+	if (Object.keys(errors).length > 0) {
+		throw new CraftTogetherError(400, "Données invalides.", errors);
+	}
+};
+
+const checkEmail = (email, error) => {
+	if (typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) {
+		error.email = "Adresse email invalide.";
+		return null;
+	}
+	return email.trim();
+};
+
+const checkNickname = (nickname, error) => {
+	if (typeof nickname !== 'string') {
+		error.nickname = "Pseudo requis."
 		return null;
 	}
 
-	if (typeof body.email !== 'string' || typeof body.password !== 'string') {
+	const cleanNickname = nickname.trim();
+	if (cleanNickname.length < NICKNAME_MIN || cleanNickname.length > NICKNAME_MAX) {
+		error.nickname = `Le pseudo doit faire entre ${NICKNAME_MIN} et ${NICKNAME_MAX} caractères.`
 		return null;
 	}
 
-	const email = body.email.trim();
-	const password = body.password;
+	return cleanNickname;
+};
 
-	if (!isValidEmail(email)) {
+const checkRequiredPassword = (value, field, errors) => {
+	if (typeof value !== "string" || value.length === 0) {
+		errors[field] = "Mot de passe requis.";
+		return null;
+	}
+	return value;
+};
+
+const checkNewPassword = (password, field, error) => {
+	if (typeof password !== 'string') {
+		error[field] = "Mot de passe invalide";
 		return null;
 	}
 
-	if (password.length === 0) {
+	if (password.length < PASSWORD_MIN || password.length > PASSWORD_MAX) {
+		error[field] = `Le mot de passe doit faire entre ${PASSWORD_MIN} et ${PASSWORD_MAX} caractères.`;
 		return null;
 	}
 
-	return { email, password };
+	return password;
 };
 
 const validateSignUp = (body) => {
-	if (!body || typeof body !== 'object') {
-		return null;
-	}
+	ensureObject(body);
+	const errors = {};
 
-	if (
-		typeof body.email !== 'string' ||
-		typeof body.password !== 'string' ||
-		typeof body.nickname !== 'string'
-	) {
-		return null;
-	}
+	const email = checkEmail(body.email, errors);
+	const nickname = checkNickname(body.nickname, errors);
+	const password = checkNewPassword(body.password, 'password', errors);
 
-	const email = body.email.trim();
-	const nickname = body.nickname.trim();
-	const password = body.password;
-
-	if (!isValidEmail(email)) {
-		return null;
-	}
-
-	if (nickname.length < 2) {
-		return null;
-	}
-
-	if (password.length < 12) {
-		return null;
-	}
-
+	throwIfErrors(errors);
 	return { email, nickname, password };
 };
 
+const validateSignIn = (body) => {
+	ensureObject(body);
+	const errors = {};
+
+	const email = checkEmail(body.email, errors);
+	const password = checkRequiredPassword(body.password, 'password', errors);
+
+	throwIfErrors(errors);
+	return { email, password };
+};
+
 const validateForgotPassword = (body) => {
-	if (!body || typeof body !== 'object') {
-		return null;
-	}
+	ensureObject(body);
+	const errors = {};
 
-	if (typeof body.email !== 'string') {
-		return null;
-	}
+	const email = checkEmail(body.email, errors);
 
-	const email = body.email.trim();
-
-	if (!isValidEmail(email)) {
-		return null;
-	}
-
+	throwIfErrors(errors);
 	return { email };
 };
 
 const validateResetPassword = (body) => {
-	if (!body || typeof body !== 'object') {
-		return null;
+	ensureObject(body);
+	const errors = {};
+
+	let token = null;
+	if (typeof body.token !== "string" || !RESET_TOKEN_REGEX.test(body.token.trim())) {
+		errors.token = "Lien de réinitialisation invalide.";
+	} else {
+		token = body.token.trim();
 	}
+	const password = checkNewPassword(body.password, "password", errors);
 
-	if (typeof body.token !== 'string' || typeof body.password !== 'string') {
-		return null;
-	}
-
-	const token = body.token.trim();
-	const password = body.password;
-
-	if (token.length === 0) {
-		return null;
-	}
-
-	if (password.length < 12) {
-		return null;
-	}
-
+	throwIfErrors(errors);
 	return { token, password };
 };
 
+
 const validateChangePassword = (body) => {
-	if (!body || typeof body !== 'object') {
-		return null;
-	}
+	ensureObject(body);
+	const errors = {};
 
-	if (typeof body.oldPassword !== 'string' || typeof body.newPassword !== 'string') {
-		return null;
-	}
+	const oldPassword = checkRequiredPassword(body.oldPassword, "oldPassword", errors);
+	const newPassword = checkNewPassword(body.newPassword, "newPassword", errors);
 
-	const oldPassword = body.oldPassword;
-	const newPassword = body.newPassword;
-
-	if (oldPassword.length === 0) {
-		return null;
-	}
-
-	if (newPassword.length < 12) {
-		return null;
-	}
-
+	throwIfErrors(errors);
 	return { oldPassword, newPassword };
 };
 
