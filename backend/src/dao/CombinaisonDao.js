@@ -2,34 +2,47 @@ import Dao from "./Dao.js"
 import Combinaison from "../models/Combinaison.js"
 import Resource from "../models/Resource.js"
 import { toCrafter } from "./CrafterDao.js"
+import Crafter from "../models/Crafter.js"
 
 const COLUMNS = [
     "combinaison_id",
     "resource1_id", "resource1_type", "resource1_name", "resource1_emoji",
+    "resource1_crafter_id", "resource1_crafter_role", "resource1_crafter_nickname",
     "resource2_id", "resource2_type", "resource2_name", "resource2_emoji",
-    "result_id",    "result_type",    "result_name",   "result_emoji",
-    "crafter_id",   "crafter_role",   "crafter_nickname",
+    "resource2_crafter_id", "resource2_crafter_role", "resource2_crafter_nickname",
+    "result_id", "result_type", "result_name", "result_emoji",
+    "result_crafter_id", "result_crafter_role", "result_crafter_nickname",
+    "crafter_id", "crafter_role", "crafter_nickname",
     "json"
 ]
 
 /**
  * @param {object} data 
- * @param {number} data.combinaison_id,
- * @param {number} data.resource1_id,
- * @param {string} data.resource1_type,
- * @param {string} data.resource1_name,
- * @param {string} data.resource1_emoji,
- * @param {number} data.resource2_id,
- * @param {string} data.resource2_type,
- * @param {string} data.resource2_name,
- * @param {string} data.resource2_emoji,
- * @param {number} data.result_id,
- * @param {string} data.result_type,
- * @param {string} data.result_name,
- * @param {string} data.result_emoji,
- * @param {number} data.crafter_id,
- * @param {string} data.crafter_role,
- * @param {string} data.crafter_nickname,
+ * @param {number} data.combinaison_id
+ * @param {number} data.resource1_id
+ * @param {string} data.resource1_type
+ * @param {string} data.resource1_name
+ * @param {string} data.resource1_emoji
+ * @param {number} data.resource1_crafter_id
+ * @param {string} data.resource1_crafter_role
+ * @param {string} data.resource1_crafter_nickname
+ * @param {number} data.resource2_id
+ * @param {string} data.resource2_type
+ * @param {string} data.resource2_name
+ * @param {string} data.resource2_emoji
+ * @param {number} data.resource2_crafter_id
+ * @param {string} data.resource2_crafter_role
+ * @param {string} data.resource2_crafter_nickname
+ * @param {number} data.result_id
+ * @param {string} data.result_type
+ * @param {string} data.result_name
+ * @param {string} data.result_emoji
+ * @param {number} data.result_crafter_id
+ * @param {string} data.result_crafter_role
+ * @param {string} data.result_crafter_nickname
+ * @param {number} data.crafter_id
+ * @param {string} data.crafter_role
+ * @param {string} data.crafter_nickname
  * @param {string} data.json
  * @returns 
  */
@@ -42,6 +55,11 @@ export function toCombinaison(data) {
             type: data[`${key}_type`],
             name: data[`${key}_name`],
             emoji: data[`${key}_emoji`],
+            crafter: data[`${key}_crafter_id`] ? new Crafter({
+                id: data[`${key}_crafter_id`],
+                role: data[`${key}_crafter_role`],
+                nickname: data[`${key}_crafter_nickname`],
+            }) : null
         })
     }
     return new Combinaison({

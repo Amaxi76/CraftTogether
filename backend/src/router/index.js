@@ -5,7 +5,46 @@ import { createInventoryRouter } from "./inventory.route.js"
 import { createNetworkRouter } from "./network.js"
 import { createSwaggerRouter } from "./docs.js"
 
-export function createRouter(connection) {
+/**
+ * @param {sqlite3.Databse} connection
+ * @param {object} options
+ * @param {boolean} options.logs
+ */
+export function createRouter(connection, options) {
+    const logErrors = (err, req, res, next) => {
+        printError(err.stack)
+        next(err)
+    }
+
+    const clientErrorHandler = (err, req, res, next) => {
+        if (req.xhr) {
+            printError(err.stack)
+            res.status(500).send({ error: "Erreur serveur" })
+        } else {
+            next(err)
+        }
+    }
+
+    /**
+     * 
+     * @param {any} err 
+     * @param {import("express").Request} req 
+     * @param {import("express").Response} res 
+     * @param {function} next 
+     */
+    const errorHandler = (err, req, res, next) => {
+        printError(err.stack)
+        res.status(err.status || 500).send({ error: "Erreur serveur" })
+    }
+
+    /**
+     * @param {any} message
+     */
+    const printError = (message) => {
+        if (options.logs) {
+            console.error(`\x1b[31m${message}\x1b[0m`)
+        }
+    }
     return express.Router()
         .get("/", (req, res) => res.send({ ok: true }))
         .use("/resource", createResourceRouter(connection))
@@ -16,28 +55,4 @@ export function createRouter(connection) {
         .use(logErrors)
         .use(clientErrorHandler)
         .use(errorHandler)
-}
-
-function logErrors(err, req, res, next) {
-    console.error(`\x1b[31m${err.stack}\x1b[0m`)
-    next(err)
-}
-
-function clientErrorHandler(err, req, res, next) {
-    if (req.xhr) {
-        res.status(500).send({ error: "Erreur serveur" })
-    } else {
-        next(err)
-    }
-}
-
-/**
- * 
- * @param {any} err 
- * @param {import("express").Request} req 
- * @param {import("express").Response} res 
- * @param {function} next 
- */
-function errorHandler(err, req, res, next) {
-    res.status(err.status || 500).send(err)
 }

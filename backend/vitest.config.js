@@ -11,6 +11,6 @@ export default defineConfig({
             DB_ENCODING: "utf-8",
             DB_RESET: "true",
         },
-        setupFiles: ["./test/setup.js"],
+        setupFiles: ["./test/setup.js", "./test/router/setup.js"],
     },
 })

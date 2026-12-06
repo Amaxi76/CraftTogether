@@ -2,11 +2,9 @@ import { assert, describe, expect, test } from "vitest"
 import { createApp } from "../../server.js"
 import request from "supertest"
 
-const app = createApp(global.connection)
-
 describe("resource", () => {
     test("GET /resource?name=va", async () => {
-        const response = await request(app)
+        const response = await request(global.app)
             .get("/resource")
             .query({ name: "va" })
 
@@ -17,7 +15,7 @@ describe("resource", () => {
         ])
     })
     test("GET /resource/{id}", async () => {
-        const response = await request(app)
+        const response = await request(global.app)
             .get("/resource/1")
 
         assert.equal(response.status, 200)
@@ -30,13 +28,13 @@ describe("resource", () => {
         })
     })
     test("GET /resource/{id} - with invalid ID", async () => {
-        const response = await request(app)
+        const response = await request(global.app)
             .get("/resource/Air")
 
         assert.equal(response.status, 400)
     })
     test("GET /resource/{id} - with non-existing ID", async () => {
-        const response = await request(app)
+        const response = await request(global.app)
             .get("/resource/100")
 
         assert.equal(response.status, 400)
