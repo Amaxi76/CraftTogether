@@ -22,15 +22,33 @@ const isDay = ref(hour >= 7 && hour <= 18)
 // Catalogue des ressources découvertes, indexé par id
 const resources = ref({})
 
-const combinaisons = ref([])
+const combinaisons = ref({})
 
-async function refreshResources(){
+const resourceSearch = ref('')
+
+
+const resourceVisibleSearch = computed(()=>{
+  const temp = []
+  for ( const [ id, resource] of Object.entries(resources.value)) {
+    if (resource.name.toLowerCase().includes(resourceSearch.value.toLowerCase())){
+      temp.push(id)
+    }
+  }
+  return temp
+})
+
+async function refreshResources() {
   resources.value = {}
 
   const result = await getInventory(2)
-  combinaisons.value = result.combinaisons;
+  combinaisons.value = result.combinaisons
   for (const resource of result.resources) {
-    resources.value[resource.id] = {name: resource.name, emoji: resource.emoji,crafter: resource.crafter, type:resource.type, crafter:resource?.crafter?.username}
+    resources.value[resource.id] = {
+      name: resource.name,
+      emoji: resource.emoji,
+      crafter: resource.crafter,
+      type: resource.type,
+    }
   }
 }
 
@@ -131,6 +149,26 @@ function detach(instance) {
   return clone
 }
 
+function registerCombinaison(combinaison) {
+  const resource1Id = combinaison.resource1.id
+  const resource2Id = combinaison.resource2.id
+  const list = (combinaisons.value[combinaison.result.id] ??= [])
+
+  const exists = list.some(
+    (c) =>
+      (c.resource1Id === resource1Id && c.resource2Id === resource2Id) ||
+      (c.resource1Id === resource2Id && c.resource2Id === resource1Id),
+  )
+  if (exists) return
+
+  list.push({
+    resource1Id,
+    resource2Id,
+    crafter: combinaison.crafter,
+    discoveredAt: new Date().toISOString(),
+  })
+}
+
 async function fuseResources(source, target) {
   source.pending = true
   target.pending = true
@@ -139,6 +177,7 @@ async function fuseResources(source, target) {
   try {
     const combinaison = await getCombinaison(toViewModel(source.id), toViewModel(target.id))
     await applyCombinaison(source, target, combinaison)
+    registerCombinaison(combinaison)
   } catch (error) {
     // 404 = la combinaison n'existe pas encore dans la base
     if (error.message.includes('404')) {
@@ -185,6 +224,8 @@ async function applyCombinaison(source, target, combinaison) {
     emoji: result.emoji,
     crafter: result.crafter,
   }
+  registerCombinaison(combinaison)
+
   const a = detach(source)
   const b = detach(target)
   await fuse(a, b, (x, y) => createResource(result.id, x, y), PRESETS.spiral)
@@ -203,6 +244,7 @@ async function onCombinaisonCreated(combinaison) {
   unknownPair.value = null
   try {
     await applyCombinaison(source, target, combinaison)
+    registerCombinaison(combinaison)
   } catch (error) {
     failFusion(source, target, error)
   }
@@ -251,6 +293,7 @@ function openResourceInfo(resourceId) {
 }
 
 onMounted(() => {
+  console.log(resources.value)
   flicker = initLightFlicker((v) => {
     onlyLightEl.value.style.opacity = v
   })
@@ -287,20 +330,23 @@ onUnmounted(() => {
     <img :src="noLightSrc" class="layer-img -z-10">
   </div>
 
-  <div class="h-screen absolute right-0 w-100 top-0 bottom-0 drop-shadow-xl bg-side-effect bg-cover bg-no-repeat">
-    <div class="flex flex-col ml-20 overflow-y-scroll h-full">
+  <div class="h-screen absolute right-0 w-100 top-0 bottom-0 drop-shadow-[0_0_10px_rgba(0_0_0/1.0)] bg-side-effect bg-cover bg-no-repeat">
+    <div class="flex flex-col ml-20 overflow-y-scroll h-full pb-20">
     <ResourceInList
-    v-for="(resource, id) in resources"
+    v-for="id in resourceVisibleSearch"
       :key="id" 
-      :emoji="resource.emoji" 
-      :name="resource.name"
-      :type="resource.type"
+      :emoji="resources[id].emoji" 
+      :name="resources[id].name"
+      :type="resources[id].type"
       :resource-id="id"
       @spawn="spawnResource"
       @open-info="openResourceInfo"
       >
     </ResourceInList>
     </div>
+    <input v-model="resourceSearch" type="text" placeholder="Recherche" 
+      class="absolute bottom-0 backdrop-blur-2xl p-3 border border-white text-white border-dashed ml-20 mr-10 mb-2 focus:outline-none"
+      />
   </div>
 
   <Transition name="pop">

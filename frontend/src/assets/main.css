@@ -2,7 +2,7 @@
 
 @theme {
   --background-image-side-effect: url("./side_effect2.png");
-  --background-image-popup-window: url("./popup_window.png");
+  --background-image-popup-window: url("./popup_window_notear.png");
 }
 
 .danger {

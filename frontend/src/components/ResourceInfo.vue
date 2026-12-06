@@ -17,7 +17,7 @@ function close() {
 }
 
 const resource = computed(
-  () => props.resources[props.resourceId] ?? { emoji: '❔', name: 'Inconnu', type: '' },
+  () => props.resources[props.resourceId] ?? { emoji: '❔', name: 'Inconnu', type: '', crafter: null },
 )
 
 const typeLabels = {
@@ -28,17 +28,25 @@ const typeLabels = {
 
 const typeLabel = computed(() => typeLabels[resource.value.type] ?? 'Élément')
 
+function crafterName(crafter) {
+  return crafter?.nickname ?? ''
+}
+
+function formatDate(iso) {
+  return iso ? new Date(iso).toLocaleDateString('fr-FR') : ''
+}
+
 // TODO : relier le nom du créateur de la ressource (resource.value.crafter)
-const resourceCreator = computed(() => '')
+const resourceCreator = computed(() => crafterName(resource.value.crafter))
 
 const recipes = computed(() =>
-  (props.combinaisons[props.resourceId] ?? []).map((element) => ({
-    key: `${element[0]}-${element[1]}`,
-    ingredients: [element[0], element[1]].map(
+  (props.combinaisons[props.resourceId] ?? []).map((c) => ({
+    key: `${c.resource1Id}-${c.resource2Id}`,
+    ingredients: [c.resource1Id, c.resource2Id].map(
       (id) => props.resources[id] ?? { emoji: '❔', name: 'Inconnu' },
     ),
-    // TODO : relier le nom du créateur de la combinaison
-    creator: '',
+    creator: crafterName(c.crafter),
+    date: formatDate(c.discoveredAt),
   })),
 )
 
@@ -127,7 +135,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
                     </div>
 
                     <p class="mt-2 border-t border-white/30 pt-2 text-right text-xs text-white/80">
-                      Tracé par : {{ recipe.creator || '—' }}
+                      Tracé par : {{ recipe.creator || '—' }}<template v-if="recipe.date"> · Découvert le {{ recipe.date }}</template>
                     </p>
                   </li>
                 </ul>

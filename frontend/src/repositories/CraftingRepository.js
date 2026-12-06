@@ -1,18 +1,19 @@
 // @ts-check
 
 import Combinaison from '@/viewmodels/Combinaison.js'
+import Crafter from '@/viewmodels/Crafter'
 import Resource from '@/viewmodels/Resource.js'
 
 const BACKEND_URL = 'http://localhost:3000'
 const CRAFTER_ID = 2
 
 /**
- * Format des données renvoyées par GET /inventory/:id
- *
  * @typedef {ConstructorParameters<typeof Resource>[0]} ResourceData
  *
  * @typedef {object} Advancement
+ * @property {string} discoveredAt
  * @property {object} combinaison
+ * @property {Crafter} combinaison.crafter
  * @property {{ id: number }} combinaison.resource1
  * @property {{ id: number }} combinaison.resource2
  * @property {ResourceData & { id: number }} combinaison.result
@@ -21,9 +22,15 @@ const CRAFTER_ID = 2
  * @property {ResourceData[]} basics
  * @property {Advancement[]} advancements
  *
+ * @typedef {object} CombinaisonEntry
+ * @property {number} resource1Id
+ * @property {number} resource2Id
+ * @property {Crafter} crafter
+ * @property {string} discoveredAt
+ *
  * @typedef {object} Inventory
  * @property {Resource[]} resources
- * @property {Record<number, [number, number][]>} combinaisons
+ * @property {Record<number, CombinaisonEntry[]>} combinaisons
  */
 
 /**
@@ -86,18 +93,25 @@ export async function getInventory(crafterId) {
   /** @type {InventoryResponse} */
   const { basics, advancements } = await request(`/inventory/${crafterId}`)
 
+  console.log(advancements)
+
   const resources = [
     ...basics.map((data) => new Resource(data)),
     ...advancements.map((a) => new Resource(a.combinaison.result)),
   ]
 
-  /** @type {Record<number, [number, number][]>} */
+  /** @type {Record<number, CombinaisonEntry[]>} */
   const combinaisons = {}
 
-  for (const { combinaison } of advancements) {
+  for (const { combinaison, discoveredAt } of advancements) {
     const resultId = combinaison.result.id
     combinaisons[resultId] ??= []
-    combinaisons[resultId].push([combinaison.resource1.id, combinaison.resource2.id])
+    combinaisons[resultId].push({
+      resource1Id: combinaison.resource1.id,
+      resource2Id: combinaison.resource2.id,
+      crafter: combinaison.crafter,
+      discoveredAt,
+    })
   }
 
   return { resources, combinaisons }
