@@ -1,156 +1,136 @@
 // @ts-check
 
-import Combinaison from "../viewmodels/Combinaison";
-import Resource from "@/viewmodels/Resource";
+import Combinaison from '@/viewmodels/Combinaison.js'
+import Resource from '@/viewmodels/Resource.js'
 
-const BACKEND_URL = "http://localhost:3000";
-
-async function getData() {}
+const BACKEND_URL = 'http://localhost:3000'
+const CRAFTER_ID = 2
 
 /**
+ * Format des données renvoyées par GET /inventory/:id
  *
- * @param {Resource} _resource1
- * @param {Resource} _resource2
+ * @typedef {ConstructorParameters<typeof Resource>[0]} ResourceData
+ *
+ * @typedef {object} Advancement
+ * @property {object} combinaison
+ * @property {{ id: number }} combinaison.resource1
+ * @property {{ id: number }} combinaison.resource2
+ * @property {ResourceData & { id: number }} combinaison.result
+ *
+ * @typedef {object} InventoryResponse
+ * @property {ResourceData[]} basics
+ * @property {Advancement[]} advancements
+ *
+ * @typedef {object} Inventory
+ * @property {Resource[]} resources
+ * @property {Record<number, [number, number][]>} combinaisons
+ */
+
+/**
+ * @param {string} path
+ * @param {RequestInit} [options]
+ * @returns {Promise<any>}
+ */
+async function request(path, options) {
+  const response = await fetch(`${BACKEND_URL}${path}`, options)
+  if (!response.ok) {
+    throw new Error(`Response status: ${response.status}`)
+  }
+  return response.json()
+}
+
+/**
+ * @param {string} path
+ * @param {object} body
+ * @returns {Promise<any>}
+ */
+function post(path, body) {
+  return request(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+}
+
+/**
+ * @param {Resource} a
+ * @param {Resource} b
  * @returns {Promise<Combinaison>}
  */
-export async function getCombinaison(_resource1, _resource2) {
-  let resource1,resource2;
-  if (_resource1 > _resource2) {
-    resource1 = _resource2;
-    resource2 = _resource1;
-  }else {
-    resource1 = _resource1;
-    resource2 = _resource2;
-  }
-  const url =
-    `${BACKEND_URL}/combinaison?` +
-    new URLSearchParams({
-      resource1Id: resource1.id.toString(),
-      resource2Id: resource2.id.toString(),
-    }).toString();
+export async function getCombinaison(a, b) {
+  // Plus petit id en premier
+  const [first, second] = [Number(a.id), Number(b.id)].sort((x, y) => x - y)
 
-  return fetch(url, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-    },
+  const params = new URLSearchParams({
+    resource1Id: String(first),
+    resource2Id: String(second),
   })
-  .then((response) => {
-    if (!response.ok) {
-      return Promise.reject(new Error(`Response status: ${response.status}`));
-    }
-    return response.json();
-  })
-  .then((result) => {
-    return new Combinaison(result);
-  })
+
+  return new Combinaison(await request(`/combinaison?${params}`))
 }
 
-
 /**
- * 
- * @param {Number} resource_id 
+ * @param {number} resourceId
  * @returns {Promise<Resource>}
  */
-export async function getResource(resource_id) {
-  const url =
-    `${BACKEND_URL}/resource?` +
-    new URLSearchParams({
-      resource_id: resource_id.toString(),
-    }).toString();
-
-  return fetch(url, {
-    method: "GET",
-    headers: {"Content-Type": "application/json"},
-  })
-  .then((response) => {
-    if (!response.ok) {
-      return Promise.reject(new Error(`Response status: ${response.status}`));
-    }
-    return response.json();
-  })
-  .then((result) => {
-    return Promise.resolve(new Resource(result))
-  })
+export async function getResource(resourceId) {
+  const params = new URLSearchParams({ resource_id: String(resourceId) })
+  return new Resource(await request(`/resource?${params}`))
 }
 
-
 /**
- * @param {number} crafter_id
- * @returns {Promise<Resource[]>}
+ * @param {number} crafterId
+ * @returns {Promise<Inventory>}
  */
-export async function getAdvancements(crafter_id) {
-  const response = await fetch(`${BACKEND_URL}/advancement/${crafter_id}`);
-  if (!response.ok) {
-    throw new Error(`Response status: ${response.status}`);
+export async function getInventory(crafterId) {
+  /** @type {InventoryResponse} */
+  const { basics, advancements } = await request(`/inventory/${crafterId}`)
+
+  const resources = [
+    ...basics.map((data) => new Resource(data)),
+    ...advancements.map((a) => new Resource(a.combinaison.result)),
+  ]
+
+  /** @type {Record<number, [number, number][]>} */
+  const combinaisons = {}
+
+  for (const { combinaison } of advancements) {
+    const resultId = combinaison.result.id
+    combinaisons[resultId] ??= []
+    combinaisons[resultId].push([combinaison.resource1.id, combinaison.resource2.id])
   }
 
-  /** @type {Array<{ resource: ConstructorParameters<typeof Resource>[0] }>} */
-  const result = await response.json();
-
-  return result.map((e) => new Resource(e.resource));
+  return { resources, combinaisons }
 }
 
 /**
- * 
- * @param {Number} resource1_id 
- * @param {Number} resource2_id
- * @param {Number} combinaison_result_id 
- * @returns {Promise<Resource>} //TODO a modif devrait renvoyer une combinaison
+ * @param {number} resource1Id
+ * @param {number} resource2Id
+ * @param {number} resultId
+ * @returns {Promise<Combinaison>}
  */
-export async function addCombinaisonExistingResult(resource1_id,resource2_id,combinaison_result_id) {
-  const url =
-    `${BACKEND_URL}/combinaison/existing`; 
-
-  return await fetch(url, {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({
-      crafterId: 2,
-      resource1Id: resource1_id.toString(),
-      resource2Id: resource2_id.toString(),
-      resultId: combinaison_result_id.toString(),
-    })
+export async function addCombinaisonExistingResult(resource1Id, resource2Id, resultId) {
+  const data = await post('/combinaison/existing', {
+    crafterId: CRAFTER_ID,
+    resource1Id,
+    resource2Id,
+    resultId,
   })
-  .then((response) => {
-    if (!response.ok) {
-      return Promise.reject(new Error(`Response status: ${response.status}`));
-    }
-    return response.json();
-  })
-  .then((result) => {
-    return Promise.resolve(new Resource(result.resource))
-  })
+  return new Combinaison(data.combinaison)
 }
 
 /**
- * 
- * @param {Number} resource1_id 
- * @param {Number} resource2_id
- * @param {Resource} combinaison_result 
- * @returns {Promise<Resource>} //TODO a modif devrait renvoyer une combinaison
+ * @param {number} resource1Id
+ * @param {number} resource2Id
+ * @param {Resource} result
+ * @returns {Promise<Combinaison>}
  */
-export async function addCombinaisonCustomResult(resource1_id, resource2_id, combinaison_result){
-  const url =
-    `${BACKEND_URL}/combinaison/new`; 
-  console.log(JSON.stringify(combinaison_result))
-  return await fetch(url, {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({
-      crafterId: 2,
-      resource1Id: resource1_id.toString(),
-      resource2Id: resource2_id.toString(),
-      result: combinaison_result,
-    })
+export async function addCombinaisonCustomResult(resource1Id, resource2Id, result) {
+  const data = await post('/combinaison/new', {
+    crafterId: CRAFTER_ID,
+    resource1Id,
+    resource2Id,
+    result,
   })
-  .then((response) => {
-    if (!response.ok) {
-      return Promise.reject(new Error(`Response status: ${response.status}`));
-    }
-    return response.json();
-  })
-  .then((result) => {
-    return Promise.resolve(new Resource(result.resource))
-  })
+  return new Combinaison(data.combinaison)
 }

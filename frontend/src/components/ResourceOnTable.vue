@@ -1,22 +1,30 @@
 <script setup>
-const props = defineProps(['grabbed', 'instance', 'grabResource', 'resources'])
+import { computed } from 'vue';
+
+const props = defineProps(['grabbed', 'instance', 'resources'])
+const emit = defineEmits(['grab'])
 
 </script>
 
 <template>
     <div 
-        class="resource absolute left-0 top-0 text-white select-none will-change-transform z-20 cursor-grab"
-            :class="[
-            grabbed?.uid === instance.uid ? 'grabbed' : '',
-            { 'animate-pulse opacity-50': instance.pending },
-            ]"
-            :style="{ transform: `translate3d(${instance.position.x}px, ${instance.position.y}px, 0)` }"
-            @mousedown.prevent="grabResource(instance, $event)"
+        class="prompt resource absolute left-0 top-0 text-white select-none will-change-transform z-20 perspective-dramatic transform-3d"
+            :style="{ transform: `translate3d(${instance.position.x}px, ${instance.position.y}px, ${instance.position.y}px)` }"
+            
         >
-    <div class="flex flex-col items-center" :class="{ danger: instance.danger }">
+    <div class="flex flex-col items-center transition-transform duration-50 will-change-transform cursor-grab" 
+    :class="{
+        danger: instance.danger,
+        'animate-pulse opacity-50': instance.pending,
+        'cursor-grabbing -translate-y-3':grabbed?.uid === instance.uid
+        }"
+    @mousedown.prevent="emit('grab',instance, $event)"
+    >
         <span class="text-5xl">{{ resources[instance.id].emoji }}</span>
         <span class="text-2xl">{{ resources[instance.id].name }}</span>
     </div>
+    <div class="absolute bg-black/80 w-full h-5 blur-md"
+    :class="{'blur-lg bg-black/20': grabbed?.uid === instance.uid}"></div>
   </div>
 
 </template>

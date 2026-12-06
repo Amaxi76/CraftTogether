@@ -7,32 +7,30 @@ import dayOnly from '../assets/day/day_onlylight3.png'
 import dayNo from '../assets/day/day_nolight3.png'
 import nightOnly from '../assets/night/night_onlylight3.png'
 import nightNo from '../assets/night/night_nolight3.png'
-import { getAdvancements, getCombinaison } from '@/repositories/CraftingRepository.js'
+import { getInventory, getCombinaison } from '@/repositories/CraftingRepository.js'
 import Resource from '@/viewmodels/Resource.js'
 import ResourceOnTable from '@/components/ResourceOnTable.vue'
 import ResourceInList from '@/components/ResourceInList.vue'
 import NewCombinaisonModal from '@/components/NewCombinaisonModal.vue'
 import { fuse, PRESETS } from '@/assets/fusion_lib_v3.js'
-import Combinaison from '@/viewmodels/Combinaison.js'
+import ResourceInfo from '@/components/ResourceInfo.vue'
+import NewCombinaisonPrompt from '@/components/NewCombinaisonPrompt.vue'
 
 const hour = new Date().getHours()
 const isDay = ref(hour >= 7 && hour <= 18)
 
 // Catalogue des ressources découvertes, indexé par id
-const resources = ref({
-  1: { type: 'basic', name: 'Air', emoji: '🌬️', crafter: null },
-  2: { type: 'basic', name: 'Eau', emoji: '💧', crafter: null },
-  3: { type: 'basic', name: 'Feu', emoji: '🔥', crafter: null },
-  4: { type: 'basic', name: 'Terre', emoji: '🌍', crafter: null },
-  5: { type: 'basic', name: 'Tornade', emoji: '🌪️', crafter: null },
-})
+const resources = ref({})
+
+const combinaisons = ref([])
 
 async function refreshResources(){
   resources.value = {}
 
-  const newResources = await getAdvancements(2)
-  for (const resource of newResources) {
-    resources.value[resource.id] = {name: resource.name, emoji: resource.emoji,crafter: resource.crafter}
+  const result = await getInventory(2)
+  combinaisons.value = result.combinaisons;
+  for (const resource of result.resources) {
+    resources.value[resource.id] = {name: resource.name, emoji: resource.emoji,crafter: resource.crafter, type:resource.type, crafter:resource?.crafter?.username}
   }
 }
 
@@ -60,10 +58,12 @@ const grabbed = ref(null)
 const errorMessage = ref('')
 // Paire sans combinaison connue : { source, target } tant que la fenêtre est ouverte
 const unknownPair = ref(null)
+const showModal = ref(false)
 let offset = { x: 0, y: 0 }
+const resourceLookedUp = ref(null)
 
 function grabResource(instance, event) {
-  if (event.button !== 0 || instance.pending || unknownPair.value) return
+  if (event.button !== 0 || instance.pending ) return
   offset = {
     x: event.clientX - instance.position.x,
     y: event.clientY - instance.position.y,
@@ -79,7 +79,7 @@ function moveResource(event) {
 }
 
 function isInSidebar(el){
-  return el.getBoundingClientRect().left > window.innerWidth - 300
+  return el.getBoundingClientRect().left > window.innerWidth - 400
 }
 
 function releaseResource() {
@@ -141,16 +141,40 @@ async function fuseResources(source, target) {
     await applyCombinaison(source, target, combinaison)
   } catch (error) {
     // 404 = la combinaison n'existe pas encore dans la base
-    if (error.message.includes('404') && !unknownPair.value) {
-      unknownPair.value = { source, target }
+    if (error.message.includes('404')) {
+      askNewCombinaison(source, target)
     } else {
       failFusion(source, target, error)
     }
   }
 }
 
+function askNewCombinaison(source, target) {
+  // Si la modale est déjà ouverte, on libère simplement la nouvelle paire
+  if (showModal.value) {
+    source.pending = false
+    target.pending = false
+    return
+  }
+  // Une ancienne bulle est remplacée par la nouvelle
+  if (unknownPair.value) cancelCombinaison()
+
+  const a = getElement(source).getBoundingClientRect()
+  const b = getElement(target).getBoundingClientRect()
+  const x = (a.left + a.width / 2 + b.left + b.width / 2) / 2
+  const y = (a.top + a.height / 2 + b.top + b.height / 2) / 2
+
+  unknownPair.value = {
+    source,
+    target,
+    // on évite que la bulle sorte de l'écran
+    x: Math.min(Math.max(x, 180), window.innerWidth - 180),
+    y: Math.min(Math.max(y, 80), window.innerHeight - 80),
+  }
+}
+
 async function applyCombinaison(source, target, combinaison) {
-  const result = combinaison
+  const result = combinaison.result
   if (!result?.id || !result.name) {
     throw new Error('Résultat de combinaison incomplet')
   }
@@ -175,24 +199,27 @@ function failFusion(source, target, error) {
 
 async function onCombinaisonCreated(combinaison) {
   const { source, target } = unknownPair.value
+  showModal.value = false
   unknownPair.value = null
   try {
-    await applyCombinaison(source, target,  combinaison)
+    await applyCombinaison(source, target, combinaison)
   } catch (error) {
     failFusion(source, target, error)
   }
 }
 
 function cancelCombinaison() {
+  if (!unknownPair.value) return
   unknownPair.value.source.pending = false
   unknownPair.value.target.pending = false
   unknownPair.value = null
+  showModal.value = false
 }
 
 
 // Clic dans le panneau : pose un nouvel exemplaire sur l'établi
 function spawnResource(id, event) {
-  offset = { x: 20, y: 20 }
+  offset = { x: 40, y: 20 }
   grabbed.value = addResource(id, event.clientX - offset.x, event.clientY - offset.y)
 }
 
@@ -219,6 +246,10 @@ const onlyLightEl = ref(null)
 const dustCanvas = ref(null)
 let flicker, stopDust
 
+function openResourceInfo(resourceId) {
+  resourceLookedUp.value = Number(resourceId)
+}
+
 onMounted(() => {
   flicker = initLightFlicker((v) => {
     onlyLightEl.value.style.opacity = v
@@ -238,16 +269,18 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
   <ResourceOnTable :ref="(component) => setElement(instance.uid, component)"
   v-for="instance in visibleResources"
     :key="instance.uid"
     :data-uid="instance.uid"
     :grabbed="grabbed" 
     :instance="instance" 
-    :grab-resource="grabResource"
     :resources="resources"
+    @grab="grabResource"
     >
   </ResourceOnTable>
+  </div>
 
   <div class="fixed inset-0 w-screen h-screen isolate">
     <img ref="onlyLightEl" :src="onlyLightSrc" class="layer-img mix-blend-screen">
@@ -255,22 +288,50 @@ onUnmounted(() => {
   </div>
 
   <div class="h-screen absolute right-0 w-100 top-0 bottom-0 drop-shadow-xl bg-side-effect bg-cover bg-no-repeat">
-    <div class="flex flex-col ml-40 overflow-y-scroll h-full">
+    <div class="flex flex-col ml-20 overflow-y-scroll h-full">
     <ResourceInList
-        v-for="(resource, id) in resources"
-        :key="id" :emoji="resource.emoji" :name="resource.name" :spawn-resource="spawnResource" :ressource-id="id">
+    v-for="(resource, id) in resources"
+      :key="id" 
+      :emoji="resource.emoji" 
+      :name="resource.name"
+      :type="resource.type"
+      :resource-id="id"
+      @spawn="spawnResource"
+      @open-info="openResourceInfo"
+      >
     </ResourceInList>
     </div>
   </div>
 
+  <Transition name="pop">
+    <NewCombinaisonPrompt
+      v-if="unknownPair && !showModal"
+      :key="`${unknownPair.source.uid}-${unknownPair.target.uid}`"
+      :x="unknownPair.x"
+      :y="unknownPair.y"
+      @confirm="showModal = true"
+      @cancel="cancelCombinaison"
+    />
+  </Transition>
+
   <NewCombinaisonModal
-    v-if="unknownPair"
+    v-if="unknownPair && showModal"
     :resource1="toViewModel(unknownPair.source.id)"
     :resource2="toViewModel(unknownPair.target.id)"
     :resources="resources"
     @created="onCombinaisonCreated"
     @cancel="cancelCombinaison"
   />
+
+  <ResourceInfo
+  v-if="resourceLookedUp"
+  :combinaisons="combinaisons"
+  :resources="resources"
+  :resource-id="resourceLookedUp"
+  @close="resourceLookedUp = undefined"
+  >
+  
+  </ResourceInfo>
 
   <p v-if="errorMessage" class="fixed bottom-4 left-4 z-40 rounded bg-red-900 p-3 text-white">
     {{ errorMessage }}
@@ -284,8 +345,5 @@ onUnmounted(() => {
 
 .layer-img {
   @apply absolute inset-0 w-full h-full object-cover select-none pointer-events-none;
-}
-.grabbed {
-  @apply cursor-grabbing -translate-y-3;
 }
 </style>
