@@ -80,83 +80,205 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
 <template>
   <Teleport to="body">
-    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" @click.self="cancel">
-      <form
-        role="dialog"
-        aria-modal="true"
-        class="w-full max-w-md max-h-full overflow-y-auto rounded-xl bg-stone-800 p-6 text-white shadow-2xl"
-        @submit.prevent="submit"
-      >
-        <h2 class="mb-4 text-center text-xl font-bold">Nouvelle combinaison</h2>
+    <div
+      class="backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+      @click.self="cancel"
+    >
+      <!-- Feuille : se déroule via la variable --p (0 -> 1) -->
+      <div class="sheet relative flex max-h-full w-full max-w-2xl drop-shadow-2xl">
+        <form
+          role="dialog"
+          aria-modal="true"
+          class="paper max-h-full w-full overflow-y-auto bg-cover px-8 py-7 font-mono text-white sm:px-12"
+          @submit.prevent="submit"
+        >
+          <!-- Titre -->
+          <h3 class="mb-6 flex items-center gap-4 text-lg uppercase tracking-[0.3em]">
+            <span class="h-px flex-1 bg-white/50" />
+            Nouveau plan
+            <span class="h-px flex-1 bg-white/50" />
+          </h3>
 
-        <div class="mb-6 flex items-center justify-center gap-4">
-          <div class="flex w-28 flex-col items-center rounded-lg bg-stone-700 p-3">
-            <span class="text-4xl">{{ resource1.emoji }}</span>
-            <span>{{ resource1.name }}</span>
+          <!-- Recette : A + B -->
+          <div class="mb-6 flex items-center justify-center gap-2 border border-dashed border-white/60 bg-blue-950/25 py-4">
+            <div class="flex w-32 flex-col items-center gap-3 text-center">
+              <div class="flex size-20 items-center justify-center rounded-full border border-dashed border-white/60 bg-white/10">
+                <span class="text-5xl">{{ resource1.emoji }}</span>
+              </div>
+              <span class="text-sm">{{ resource1.name }}</span>
+            </div>
+
+            <!-- "+" fin -->
+            <svg viewBox="0 0 40 40" class="size-10 shrink-0 text-white/90" aria-hidden="true">
+              <path d="M20 4 V36 M4 20 H36" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none" />
+            </svg>
+
+            <div class="flex w-32 flex-col items-center gap-3 text-center">
+              <div class="flex size-20 items-center justify-center rounded-full border border-dashed border-white/60 bg-white/10">
+                <span class="text-5xl">{{ resource2.emoji }}</span>
+              </div>
+              <span class="text-sm">{{ resource2.name }}</span>
+            </div>
           </div>
-          <span class="text-2xl">+</span>
-          <div class="flex w-28 flex-col items-center rounded-lg bg-stone-700 p-3">
-            <span class="text-4xl">{{ resource2.emoji }}</span>
-            <span>{{ resource2.name }}</span>
-          </div>
-        </div>
 
-        <div class="mb-4 grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            class="cursor-pointer rounded p-2"
-            :class="mode === 'new' ? 'bg-amber-600' : 'bg-stone-700'"
-            @click="mode = 'new'"
-          >
-            Nouvel élément
-          </button>
-          <button
-            type="button"
-            class="cursor-pointer rounded p-2"
-            :class="mode === 'existing' ? 'bg-amber-600' : 'bg-stone-700'"
-            @click="mode = 'existing'"
-          >
-            Élément existant
-          </button>
-        </div>
-
-        <div v-if="mode === 'new'" class="flex gap-2">
-          <input v-model="emoji" aria-label="Emoji" placeholder="✨" maxlength="16"
-            class="w-16 rounded bg-stone-700 p-2 text-center text-2xl">
-          <input v-model="name" aria-label="Nom" placeholder="Nom de l'élément" maxlength="50"
-            class="min-w-0 flex-1 rounded bg-stone-700 p-2">
-        </div>
-
-        <div v-else>
-          <input v-model="search" aria-label="Rechercher" placeholder="Rechercher..."
-            class="mb-2 w-full rounded bg-stone-700 p-2">
-          <div class="flex max-h-48 flex-col gap-1 overflow-y-auto">
+          <!-- Choix du mode -->
+          <div class="mb-5 grid grid-cols-2 border border-white/60 text-sm uppercase tracking-widest">
             <button
-              v-for="[id, resource] in filteredResources"
-              :key="id"
               type="button"
-              class="cursor-pointer rounded p-2 text-left"
-              :class="selectedId === id ? 'bg-amber-600' : 'bg-stone-700'"
-              @click="selectedId = id"
+              class="cursor-pointer p-2 transition-colors duration-150"
+              :class="mode === 'new' ? 'bg-white/25 text-amber-200' : 'hover:bg-white/10'"
+              @click="mode = 'new'"
             >
-              {{ resource.emoji }} {{ resource.name }}
+              Nouvel élément
             </button>
-            <p v-if="!filteredResources.length" class="text-stone-400">Aucun résultat</p>
+            <button
+              type="button"
+              class="cursor-pointer border-l border-white/60 p-2 transition-colors duration-150"
+              :class="mode === 'existing' ? 'bg-white/25 text-amber-200' : 'hover:bg-white/10'"
+              @click="mode = 'existing'"
+            >
+              Élément existant
+            </button>
           </div>
-        </div>
 
-        <p v-if="error" class="mt-3 text-red-400">{{ error }}</p>
+          <!-- Nouvel élément -->
+          <div v-if="mode === 'new'" class="flex items-center gap-4">
+            <input
+              v-model="emoji"
+              aria-label="Emoji"
+              placeholder="✨"
+              maxlength="4"
+              class="size-24 shrink-0 rounded-full border border-dashed border-white/70 bg-white/10 text-center text-5xl placeholder:text-white/30 focus:border-amber-200 focus:outline-none"
+            />
+            <input
+              v-model="name"
+              aria-label="Nom"
+              placeholder="Nom de l'élément"
+              maxlength="50"
+              class="min-w-0 flex-1 border-b border-white/70 bg-transparent p-2 text-lg placeholder:text-white/40 focus:border-amber-200 focus:outline-none"
+            />
+          </div>
 
-        <div class="mt-6 flex justify-end gap-2">
-          <button type="button" class="cursor-pointer rounded bg-stone-600 px-4 py-2" :disabled="saving" @click="cancel">
-            Annuler
-          </button>
-          <button type="submit" class="cursor-pointer rounded bg-green-700 px-4 py-2 disabled:cursor-not-allowed disabled:opacity-50"
-            :disabled="!canSubmit">
-            {{ saving ? 'Enregistrement...' : 'Créer' }}
-          </button>
-        </div>
-      </form>
+          <!-- Élément existant -->
+          <div v-else>
+            <input
+              v-model="search"
+              aria-label="Rechercher"
+              placeholder="Rechercher..."
+              class="mb-3 w-full border-b border-white/70 bg-transparent p-2 placeholder:text-white/40 focus:border-amber-200 focus:outline-none"
+            />
+            <div class="flex max-h-48 flex-col gap-1 overflow-y-auto pr-1 scheme-dark">
+              <button
+                v-for="[id, resource] in filteredResources"
+                :key="id"
+                type="button"
+                class="flex cursor-pointer items-center gap-3 border p-2 text-left transition-colors duration-150"
+                :class="
+                  selectedId === id
+                    ? 'border-amber-200 bg-amber-200/15 text-amber-200'
+                    : 'border-transparent hover:bg-white/10'
+                "
+                @click="selectedId = id"
+              >
+                <span class="text-3xl">{{ resource.emoji }}</span>
+                {{ resource.name }}
+              </button>
+              <p v-if="!filteredResources.length" class="text-white/60">Aucun résultat</p>
+            </div>
+          </div>
+
+          <p v-if="error" class="mt-4 border border-red-300/60 bg-red-950/40 p-2 text-sm text-red-200">
+            {{ error }}
+          </p>
+
+          <!-- Actions -->
+          <div class="mt-7 flex justify-center gap-3">
+            <button
+              type="button"
+              class="w-32 cursor-pointer border border-red-300 px-4 py-2 uppercase tracking-widest text-red-200 transition-colors hover:bg-red-300/30"
+              :disabled="saving"
+              @click="cancel"
+            >
+              Annuler
+            </button>
+            <button
+              type="submit"
+              class="w-32 cursor-pointer border border-green-300 px-4 py-2 uppercase tracking-widest text-green-200 transition-colors hover:not-disabled:bg-green-200/30 disabled:cursor-not-allowed disabled:opacity-50"
+              :disabled="!canSubmit"
+            >
+              {{ saving ? 'Envoi...' : 'Créer' }}
+            </button>
+          </div>
+        </form>
+
+        <!-- Rouleau : le dos blanc du papier, au bord de la partie déroulée -->
+        <div class="roll pointer-events-none absolute -inset-x-2" aria-hidden="true" />
+      </div>
     </div>
   </Teleport>
 </template>
+
+<style scoped>
+/* Progression du déroulé, animable grâce à @property */
+@property --p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+.backdrop {
+  animation: fade-in 0.3s ease-out both;
+}
+
+.sheet {
+  animation: unroll 0.95s cubic-bezier(0.45, 0.05, 0.25, 1) both;
+}
+
+/* La feuille se découvre du haut vers le bas */
+.paper {
+  clip-path: inset(0 0 calc((1 - var(--p)) * 100%) 0);
+  background:
+    linear-gradient(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.25)),
+    url('@/assets/popup_window_notear.png') center / cover;
+}
+
+/* Rouleau blanc : un cylindre qui s'amincit en se déroulant */
+.roll {
+  top: calc(var(--p) * 100%);
+  height: calc(64px * (1 - var(--p)) + 8px);
+  transform: translateY(-45%);
+  border-radius: 6px;
+  background: linear-gradient(
+    to bottom,
+    #a9a9a9 0%,
+    #f4f4f4 25%,
+    #ffffff 45%,
+    #dcdcdc 75%,
+    #9d9d9d 100%
+  );
+  box-shadow:
+    0 -6px 12px rgb(0 0 0 / 0.35),
+    0 3px 6px rgb(0 0 0 / 0.3);
+  animation: roll-fade 0.95s linear both;
+}
+
+@keyframes unroll {
+  from { --p: 0; }
+  to { --p: 1; }
+}
+
+@keyframes roll-fade {
+  0%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .backdrop { animation: none; }
+  .roll { display: none; }
+}
+</style>
