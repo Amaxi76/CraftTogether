@@ -1,11 +1,13 @@
 import "dotenv/config";
 import sqlite3 from "sqlite3";
-import fs from "fs/promises";
+import argon2 from "argon2";
+import fs from "node:fs/promises";
 
 export default class Database {
-	constructor({ name, adminNickname, adminPassword, encoding = "utf-8" }) {
+	constructor({ name, adminEmail, adminNickname, adminPassword, encoding = "utf-8" }) {
 		this.name = name;
 		this.pathname = `./data/${name}.db`;
+		this.adminEmail = adminEmail;
 		this.adminNickname = adminNickname;
 		this.adminPassword = adminPassword;
 		this.encoding = encoding;
@@ -19,24 +21,24 @@ export default class Database {
 			await this.executeFile(`./data/views.sql`);
 			await this.executeFile(`./data/triggers.sql`);
 			await this.executeFile(`./data/indexes.sql`);
-			await this.insertAdmin(this.adminNickname, this.adminPassword);
+			await this.insertAdmin(this.adminEmail, this.adminNickname, this.adminPassword);
 			await this.executeFile(`./data/tuples.sql`);
 		}
 		return this.getConnection();
 	}
 
-	async insertAdmin(nickname, password) {
-		return new Promise((resolve, reject) => {
-			const statement = this.getConnection().prepare(`
-                INSERT INTO crafter (role, nickname, password)
-                VALUES ('admin', ?, ?)
-            `);
-			statement.run([nickname, password], (err) => (err ? reject(err) : resolve()));
-		});
+	async insertAdmin(email, nickname, password) {
+		const passwordHash = await argon2.hash(password, { type: argon2.argon2id });
+
+		await this.run(
+			`INSERT INTO crafter (email, role, nickname, password_hash)
+			VALUES (?, 'admin', ?, ?)`,
+			[email.trim().toLowerCase(), nickname, passwordHash],
+		);
 	}
 
 	async exists() {
-		return await doesFileExist(this.pathname);
+		return doesFileExist(this.pathname);
 	}
 
 	async executeFile(filename) {
@@ -45,32 +47,48 @@ export default class Database {
 		}
 	}
 
-	async exec(sql) {
+	exec(sql) {
 		return new Promise((resolve, reject) => {
 			this.getConnection().exec(sql, (err) => (err ? reject(err) : resolve()));
+		});
+	}
+
+	run(sql, params = []) {
+		return new Promise((resolve, reject) => {
+			this.getConnection().run(sql, params, (err) => (err ? reject(err) : resolve()));
 		});
 	}
 
 	getConnection() {
 		if (this.connection === null) {
 			this.connection = new sqlite3.Database(this.pathname, (err) => {
-				if (err) throw err;
-
-				this.connection.run("PRAGMA foreign_keys = ON;", (err) => {
-					if (err) throw err;
-				});
+				if (err) {
+					console.error(`Impossible d'ouvrir ${this.pathname} :`, err.message);
+				}
+			});
+			this.connection.run("PRAGMA foreign_keys = ON;", (err) => {
+				if (err) {
+					console.error("Impossible d'activer les clés étrangères :", err.message);
+				}
 			});
 		}
 		return this.connection;
 	}
 
 	async drop() {
+		await this.close();
 		await fs.rm(this.pathname, { force: true });
 	}
 
 	async close() {
-		return new Promise((resolve, reject) => {
-			this.getConnection().close((err) => (err ? reject(err) : resolve()));
+		if (this.connection === null) {
+			return;
+		}
+
+		const connection = this.connection;
+		this.connection = null;
+		await new Promise((resolve, reject) => {
+			connection.close((err) => (err ? reject(err) : resolve(undefined)));
 		});
 	}
 }

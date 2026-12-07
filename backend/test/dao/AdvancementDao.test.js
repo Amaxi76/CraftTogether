@@ -10,6 +10,7 @@ let db, connection, dao;
 beforeAll(async () => {
 	db = new Database({
 		name: "test-advancement",
+		adminEmail: "admin@crafttogether.fr",
 		adminNickname: "admin",
 		adminPassword: "admin",
 		encoding: "utf-8",

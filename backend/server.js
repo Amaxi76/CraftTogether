@@ -25,6 +25,7 @@ app.get("/network", (req, res) => {
 
 const db = new Database({
 	name: DB_NAME,
+	adminEmail: DB_ADMIN_EMAIL,
 	adminNickname: DB_ADMIN_NICKNAME,
 	adminPassword: DB_ADMIN_PASSWORD,
 	encoding: DB_ENCODING,

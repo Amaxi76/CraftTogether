@@ -9,6 +9,7 @@ let db, connection, dao;
 beforeAll(async () => {
 	db = new Database({
 		name: "test-combinaison",
+		adminEmail: "admin@crafttogether.fr",
 		adminNickname: "admin",
 		adminPassword: "admin",
 		encoding: "utf-8",
@@ -38,7 +39,7 @@ describe("CombinaisonDao", () => {
 		assert.isNull(await dao.findById(100));
 	});
 	test("CombinaisonDao.findAll", async () => {
-		assert.equal((await dao.findAll()).length, 9);
+		assert.equal((await dao.findAll()).length, 10);
 	});
 	test("CombinaisonDao.insert", async () => {
 		const actual = await dao.insert(
