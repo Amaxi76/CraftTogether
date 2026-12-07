@@ -15,9 +15,9 @@ const createRequireAuth = (connection) => {
 			return next(error);
 		}
 
-		if (!crafter) {
+		if (!crafter || crafter.sessionVersion !== req.session.sessionVersion) {
 			req.session.destroy(() => {});
-			return res.status(401).json({ error: "Session invalide." });
+			return res.status(401).json({ error: "Session expirée, veuillez vous reconnecter." });
 		}
 
 		req.crafter = crafter;

@@ -102,7 +102,16 @@ class AuthService {
 			});
 		}
 
-		await this.crafterRepository.updatePassword(crafterId, await hashPassword(newPassword));
+		const updatedCrafter = await this.crafterRepository.updatePassword(
+			crafterId,
+			await hashPassword(newPassword),
+		);
+
+		if (!updatedCrafter) {
+			throw new CraftTogetherError(401, "Session invalide.");
+		}
+
+		return updatedCrafter;
 	};
 }
 

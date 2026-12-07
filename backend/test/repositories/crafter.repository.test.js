@@ -143,6 +143,7 @@ describe("CrafterRepository", () => {
 
 			assert.equal(actual.id, insertedId);
 			assert.isNull(actual.passwordHash);
+			assert.equal(actual.sessionVersion, 1);
 			assert.equal((await dao.findByIdWithPassword(insertedId)).passwordHash, "nouveau-hash");
 		});
 

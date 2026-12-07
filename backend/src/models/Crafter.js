@@ -11,6 +11,7 @@ export default class Crafter extends Model {
 	 * @param {string} data.nickname
 	 * @param {string | null} [data.createdAt=null]
 	 * @param {string | null} [data.updatedAt=null]
+	 * @param {number | null} [data.sessionVersion=null]
 	 */
 	constructor({
 		id = null,
@@ -20,6 +21,7 @@ export default class Crafter extends Model {
 		nickname,
 		createdAt = null,
 		updatedAt = null,
+		sessionVersion = 0,
 	}) {
 		super({ id });
 		this.email = email;
@@ -28,6 +30,7 @@ export default class Crafter extends Model {
 		this.nickname = nickname;
 		this.createdAt = createdAt;
 		this.updatedAt = updatedAt;
+		this.sessionVersion = sessionVersion;
 	}
 
 	/**
@@ -50,6 +53,7 @@ export default class Crafter extends Model {
 			nickname: this.nickname,
 			createdAt: this.createdAt,
 			updatedAt: this.updatedAt,
+			sessionVersion: this.sessionVersion,
 		});
 	}
 

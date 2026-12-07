@@ -13,6 +13,7 @@ const toCrafter = (row) =>
 		passwordHash: row.password_hash ?? null,
 		role: row.role,
 		nickname: row.nickname,
+		sessionVersion: row.session_version ?? 0,
 	});
 
 /**
@@ -33,7 +34,7 @@ export default class CrafterRepository extends Dao {
 	async findByEmail(email) {
 		return new Promise((resolve, reject) => {
 			this.connection.get(
-				`SELECT id, email, password_hash, role, nickname
+				`SELECT id, email, password_hash, role, nickname, session_version
                 FROM crafter
                 WHERE email = ?`,
 				[email],
@@ -72,7 +73,7 @@ export default class CrafterRepository extends Dao {
 	async findById(id) {
 		return new Promise((resolve, reject) => {
 			this.connection.get(
-				`SELECT id, email, role, nickname
+				`SELECT id, email, role, nickname, session_version
                 FROM crafter
                 WHERE id = ?`,
 				[id],
@@ -93,7 +94,7 @@ export default class CrafterRepository extends Dao {
 	async findByIdWithPassword(id) {
 		return new Promise((resolve, reject) => {
 			this.connection.get(
-				`SELECT id, email, password_hash, role, nickname
+				`SELECT id, email, password_hash, role, nickname, session_version
                 FROM crafter
                 WHERE id = ?`,
 				[id],
@@ -113,7 +114,7 @@ export default class CrafterRepository extends Dao {
 	async findAll() {
 		return new Promise((resolve, reject) => {
 			this.connection.all(
-				`SELECT id, email, role, nickname
+				`SELECT id, email, role, nickname, session_version
                 FROM crafter`,
 				(err, rows) => {
 					if (err) {
@@ -169,7 +170,7 @@ export default class CrafterRepository extends Dao {
 		await new Promise((resolve, reject) => {
 			this.connection.run(
 				`UPDATE crafter
-                SET password_hash = ?
+                SET password_hash = ?, session_version = session_version + 1
                 WHERE id = ?`,
 				[newPasswordHash, crafterId],
 				(err) => (err ? reject(err) : resolve(null)),

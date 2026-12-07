@@ -10,7 +10,8 @@ CREATE TABLE IF NOT EXISTS crafter (
     role TEXT NOT NULL DEFAULT 'user' CHECK (role in ('user', 'admin')),
     nickname TEXT UNIQUE NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    session_version INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS password_reset_token (

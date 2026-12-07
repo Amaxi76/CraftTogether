@@ -6,13 +6,19 @@ import {
 	validateResetPassword,
 	validateChangePassword,
 } from "../validators/auth.validator.js";
-
-const SESSION_COOKIE_NAME = "connect.sid";
+import { SESSION_COOKIE_NAME, SESSION_COOKIE_OPTIONS } from "../config/session.js";
 
 const sessionAction = (session, action) =>
 	new Promise((resolve, reject) => {
 		session[action]((err) => (err ? reject(err) : resolve()));
 	});
+
+const openSession = async (req, crafter) => {
+	await sessionAction(req.session, "regenerate");
+	req.session.crafterId = crafter.id;
+	req.session.sessionVersion = crafter.sessionVersion;
+	await sessionAction(req.session, "save");
+};
 
 class AuthController {
 	/**
@@ -42,10 +48,7 @@ class AuthController {
 			const { email, password } = validateSignIn(req.body);
 			const crafter = await this.authService.signin(email, password);
 
-			await sessionAction(req.session, "regenerate");
-			req.session.crafterId = crafter.id;
-			await sessionAction(req.session, "save");
-
+			await openSession(req, crafter);
 			return res.status(200).json({ crafter });
 		} catch (err) {
 			return next(err);
@@ -58,7 +61,7 @@ class AuthController {
 				await sessionAction(req.session, "destroy");
 			}
 
-			res.clearCookie(SESSION_COOKIE_NAME);
+			res.clearCookie(SESSION_COOKIE_NAME, SESSION_COOKIE_OPTIONS);
 			return res.status(200).json({ message: "Déconnecté." });
 		} catch (error) {
 			return next(error);
@@ -70,12 +73,10 @@ class AuthController {
 			const { email } = validateForgotPassword(req.body);
 
 			await this.authService.forgotPassword(email);
-			return res
-				.status(200)
-				.json({
-					message:
-						"Si un compte correspond à cet email, un lien de réinitialisation a été envoyé.",
-				});
+			return res.status(200).json({
+				message:
+					"Si un compte correspond à cet email, un lien de réinitialisation a été envoyé.",
+			});
 		} catch (error) {
 			return next(error);
 		}
@@ -96,7 +97,12 @@ class AuthController {
 		try {
 			const { oldPassword, newPassword } = validateChangePassword(req.body);
 
-			await this.authService.changePassword(req.crafter.id, oldPassword, newPassword);
+			const crafter = await this.authService.changePassword(
+				req.crafter.id,
+				oldPassword,
+				newPassword,
+			);
+			await openSession(req, crafter);
 			return res.status(200).json({ message: "Mot de passe modifié avec succès." });
 		} catch (error) {
 			return next(error);
