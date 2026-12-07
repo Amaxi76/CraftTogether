@@ -139,14 +139,14 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onPointerDownOut
 
 <style scoped>
 .sort-enter-active {
-  transition: transform 0.35s cubic-bezier(0.34, 1.8, 0.64, 1), opacity 0.2s ease-out;
+  transition: transform 0.35s cubic-bezier(0.34, 1.0, 0.64, 1), opacity 0.2s ease-out;
 }
 .sort-leave-active {
   transition: transform 0.15s ease-in, opacity 0.15s ease-in;
 }
 .sort-enter-from,
 .sort-leave-to {
-  transform: scale(0.8);
+  transform: scale(0.95);
   opacity: 0;
 }
 </style>
