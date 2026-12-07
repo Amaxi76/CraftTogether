@@ -1,5 +1,5 @@
 @import "tailwindcss";
 
 @theme {
-  --background-image-side-effect: url("./side_effect2.png");
+	--background-image-side-effect: url("./side_effect2.png");
 }
