@@ -20,7 +20,6 @@ const toPasswordResetToken = (row) =>
  * @extends {Dao<PasswordResetToken>}
  */
 class PasswordResetTokenRepository extends Dao {
-
 	/**
 	 * @param {import("sqlite3").Database} connection
 	 */
@@ -29,7 +28,7 @@ class PasswordResetTokenRepository extends Dao {
 	}
 
 	/**
-	 * @param {number} id 
+	 * @param {number} id
 	 * @returns {Promise<PasswordResetToken | null>}
 	 */
 	async findById(id) {
@@ -44,11 +43,10 @@ class PasswordResetTokenRepository extends Dao {
 						return reject(err);
 					}
 					return resolve(data ? toPasswordResetToken(data) : null);
-				}
+				},
 			);
 		});
 	}
-
 
 	/**
 	 * @param {string} tokenHash
@@ -66,7 +64,7 @@ class PasswordResetTokenRepository extends Dao {
 						return reject(err);
 					}
 					return resolve(data ? toPasswordResetToken(data) : null);
-				}
+				},
 			);
 		});
 	}
@@ -87,7 +85,7 @@ class PasswordResetTokenRepository extends Dao {
 				],
 				function (err) {
 					return err ? reject(err) : resolve(this.lastID);
-				}
+				},
 			);
 		});
 		return this.findById(id);
@@ -108,7 +106,7 @@ class PasswordResetTokenRepository extends Dao {
 				`DELETE FROM password_reset_token
 				WHERE id = ?`,
 				[id],
-				(err) => (err ? reject(err) : resolve(token))
+				(err) => (err ? reject(err) : resolve(token)),
 			);
 		});
 	}
@@ -125,7 +123,7 @@ class PasswordResetTokenRepository extends Dao {
 				[crafterId],
 				function (err) {
 					return err ? reject(err) : resolve(this.changes);
-				}
+				},
 			);
 		});
 	}
@@ -145,7 +143,7 @@ class PasswordResetTokenRepository extends Dao {
 				`DELETE FROM password_reset_token
 				WHERE token_hash = ?`,
 				[tokenHash],
-				(err) => (err ? reject(err) : resolve(token))
+				(err) => (err ? reject(err) : resolve(token)),
 			);
 		});
 	}

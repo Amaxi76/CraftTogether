@@ -1,7 +1,6 @@
 class CraftTogetherError extends Error {
-	
 	/**
-	 * 
+	 *
 	 * @param {number} status
 	 * @param {string} message
 	 * @param {Record<string, string>} detail

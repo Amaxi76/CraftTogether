@@ -15,11 +15,11 @@ const errorHandler = (err, req, res, next) => {
 	}
 
 	if (err.type === "entity.parse.failed") {
-		return res.status(400).json({error: "JSON invalide."});
+		return res.status(400).json({ error: "JSON invalide." });
 	}
 
 	console.error(err);
-	return res.status(500).json({error: "Erreur serveur."});
+	return res.status(500).json({ error: "Erreur serveur." });
 };
 
 export default errorHandler;

@@ -8,7 +8,7 @@ const NICKNAME_MAX = 32;
 const RESET_TOKEN_REGEX = /^[a-f0-9]{64}$/;
 
 const ensureObject = (body) => {
-	if (!body || typeof body !== 'object') {
+	if (!body || typeof body !== "object") {
 		throw new CraftTogetherError(400, "Données invalides.");
 	}
 };
@@ -19,23 +19,23 @@ const throwIfErrors = (errors) => {
 	}
 };
 
-const checkEmail = (email, error) => {
-	if (typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) {
-		error.email = "Adresse email invalide.";
+const checkEmail = (email, errors) => {
+	if (typeof email !== "string" || !EMAIL_REGEX.test(email.trim())) {
+		errors.email = "Adresse email invalide.";
 		return null;
 	}
 	return email.trim();
 };
 
-const checkNickname = (nickname, error) => {
-	if (typeof nickname !== 'string') {
-		error.nickname = "Pseudo requis."
+const checkNickname = (nickname, errors) => {
+	if (typeof nickname !== "string") {
+		errors.nickname = "Pseudo requis.";
 		return null;
 	}
 
 	const cleanNickname = nickname.trim();
 	if (cleanNickname.length < NICKNAME_MIN || cleanNickname.length > NICKNAME_MAX) {
-		error.nickname = `Le pseudo doit faire entre ${NICKNAME_MIN} et ${NICKNAME_MAX} caractères.`
+		errors.nickname = `Le pseudo doit faire entre ${NICKNAME_MIN} et ${NICKNAME_MAX} caractères.`;
 		return null;
 	}
 
@@ -50,14 +50,15 @@ const checkRequiredPassword = (value, field, errors) => {
 	return value;
 };
 
-const checkNewPassword = (password, field, error) => {
-	if (typeof password !== 'string') {
-		error[field] = "Mot de passe invalide";
+const checkNewPassword = (password, field, errors) => {
+	if (typeof password !== "string") {
+		errors[field] = "Mot de passe invalide";
 		return null;
 	}
 
 	if (password.length < PASSWORD_MIN || password.length > PASSWORD_MAX) {
-		error[field] = `Le mot de passe doit faire entre ${PASSWORD_MIN} et ${PASSWORD_MAX} caractères.`;
+		errors[field] =
+			`Le mot de passe doit faire entre ${PASSWORD_MIN} et ${PASSWORD_MAX} caractères.`;
 		return null;
 	}
 
@@ -70,7 +71,7 @@ const validateSignUp = (body) => {
 
 	const email = checkEmail(body.email, errors);
 	const nickname = checkNickname(body.nickname, errors);
-	const password = checkNewPassword(body.password, 'password', errors);
+	const password = checkNewPassword(body.password, "password", errors);
 
 	throwIfErrors(errors);
 	return { email, nickname, password };
@@ -81,7 +82,7 @@ const validateSignIn = (body) => {
 	const errors = {};
 
 	const email = checkEmail(body.email, errors);
-	const password = checkRequiredPassword(body.password, 'password', errors);
+	const password = checkRequiredPassword(body.password, "password", errors);
 
 	throwIfErrors(errors);
 	return { email, password };
@@ -113,7 +114,6 @@ const validateResetPassword = (body) => {
 	return { token, password };
 };
 
-
 const validateChangePassword = (body) => {
 	ensureObject(body);
 	const errors = {};
@@ -125,4 +125,10 @@ const validateChangePassword = (body) => {
 	return { oldPassword, newPassword };
 };
 
-export { validateSignIn, validateSignUp, validateForgotPassword, validateResetPassword, validateChangePassword };
+export {
+	validateSignIn,
+	validateSignUp,
+	validateForgotPassword,
+	validateResetPassword,
+	validateChangePassword,
+};

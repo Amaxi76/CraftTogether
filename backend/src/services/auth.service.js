@@ -1,5 +1,5 @@
-import argon2 from "argon2"
-import crypto from "node:crypto"
+import argon2 from "argon2";
+import crypto from "node:crypto";
 
 import Crafter from "../models/Crafter.js";
 import PasswordResetToken from "../models/PasswordResetToken.js";
@@ -14,7 +14,6 @@ const sha256 = (value) => crypto.createHash("sha256").update(value).digest("hex"
 const FAKE_HASH = hashPassword(crypto.randomBytes(32).toString("hex"));
 
 class AuthService {
-
 	constructor(connection) {
 		this.crafterRepository = new CrafterRepository(connection);
 		this.passwordResetTokenRepository = new PasswordResetTokenRepository(connection);
@@ -34,7 +33,7 @@ class AuthService {
 		try {
 			return await this.crafterRepository.insert(newCrafter);
 		} catch (error) {
-			if (error.code == 'SQLITE_CONSTRAINT') {
+			if (error.code === "SQLITE_CONSTRAINT") {
 				throw new CraftTogetherError(409, "Cet email est déjà utilisé.");
 			}
 			throw error;
@@ -68,14 +67,14 @@ class AuthService {
 			new PasswordResetToken({
 				crafterId: crafter.id,
 				tokenHash: sha256(rawToken),
-				expireAt: Date.now() + 15 * 60 * 1000
-			})
+				expireAt: Date.now() + 15 * 60 * 1000,
+			}),
 		);
 
 		// TODO: envoyer le lien par mail
 		console.log(`Reset link: http://localhost:5173/reset-password?token=${rawToken}`);
 	};
-	
+
 	resetPassword = async (token, password) => {
 		const resetToken = await this.passwordResetTokenRepository.findByTokenHash(sha256(token));
 
@@ -83,7 +82,10 @@ class AuthService {
 			throw new CraftTogetherError(400, "Lien de réinitialisation invalide ou expiré.");
 		}
 
-		await this.crafterRepository.updatePassword(resetToken.crafterId, await hashPassword(password));
+		await this.crafterRepository.updatePassword(
+			resetToken.crafterId,
+			await hashPassword(password),
+		);
 		await this.passwordResetTokenRepository.deleteByCrafterId(resetToken.crafterId);
 	};
 
@@ -94,10 +96,10 @@ class AuthService {
 			throw new CraftTogetherError(401, "Session invalide.");
 		}
 
-		if (!await argon2.verify(crafter.passwordHash, oldPassword)) {
+		if (!(await argon2.verify(crafter.passwordHash, oldPassword))) {
 			throw new CraftTogetherError(400, "Mot de passe actuel incorrect.", {
 				oldPassword: "Mot de passe actuel incorrect.",
-			})
+			});
 		}
 
 		await this.crafterRepository.updatePassword(crafterId, await hashPassword(newPassword));

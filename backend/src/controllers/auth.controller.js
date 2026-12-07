@@ -1,5 +1,11 @@
 import AuthService from "../services/auth.service.js";
-import { validateSignIn, validateSignUp, validateForgotPassword, validateResetPassword, validateChangePassword } from "../validators/auth.validator.js"
+import {
+	validateSignIn,
+	validateSignUp,
+	validateForgotPassword,
+	validateResetPassword,
+	validateChangePassword,
+} from "../validators/auth.validator.js";
 
 const SESSION_COOKIE_NAME = "connect.sid";
 
@@ -8,9 +14,7 @@ const sessionAction = (session, action) =>
 		session[action]((err) => (err ? reject(err) : resolve()));
 	});
 
-
 class AuthController {
-
 	/**
 	 * @param {import("sqlite3").Database} connection
 	 */
@@ -19,14 +23,14 @@ class AuthController {
 	}
 
 	me = (req, res) => {
-		return res.status(200).json({crafter : req.crafter});
-	}
+		return res.status(200).json({ crafter: req.crafter });
+	};
 
 	signup = async (req, res, next) => {
 		try {
 			const { email, nickname, password } = validateSignUp(req.body);
 			const crafter = await this.authService.signup(email, nickname, password);
-			
+
 			return res.status(201).json({ crafter });
 		} catch (error) {
 			return next(error);
@@ -55,7 +59,7 @@ class AuthController {
 			}
 
 			res.clearCookie(SESSION_COOKIE_NAME);
-			return res.status(200).json({message : "Déconnecté."});
+			return res.status(200).json({ message: "Déconnecté." });
 		} catch (error) {
 			return next(error);
 		}
@@ -64,9 +68,14 @@ class AuthController {
 	forgotPassword = async (req, res, next) => {
 		try {
 			const { email } = validateForgotPassword(req.body);
-			
+
 			await this.authService.forgotPassword(email);
-			return res.status(200).json({message: "Si un compte correspond à cet email, un lien de réinitialisation a été envoyé."})
+			return res
+				.status(200)
+				.json({
+					message:
+						"Si un compte correspond à cet email, un lien de réinitialisation a été envoyé.",
+				});
 		} catch (error) {
 			return next(error);
 		}
@@ -77,7 +86,7 @@ class AuthController {
 			const { token, password } = validateResetPassword(req.body);
 
 			await this.authService.resetPassword(token, password);
-			return res.status(200).json({message: "Mot de passe réinitialisé avec succès."});
+			return res.status(200).json({ message: "Mot de passe réinitialisé avec succès." });
 		} catch (error) {
 			return next(error);
 		}
@@ -88,11 +97,11 @@ class AuthController {
 			const { oldPassword, newPassword } = validateChangePassword(req.body);
 
 			await this.authService.changePassword(req.crafter.id, oldPassword, newPassword);
-			return res.status(200).json({message: "Mot de passe modifié avec succès."});
+			return res.status(200).json({ message: "Mot de passe modifié avec succès." });
 		} catch (error) {
-			return next(error);;
+			return next(error);
 		}
-	}
+	};
 }
 
 export default AuthController;
