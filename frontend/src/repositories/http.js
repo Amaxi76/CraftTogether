@@ -11,7 +11,7 @@ export class ApiError extends Error {
 		this.status = status;
 		this.detail = detail;
 	}
-};
+}
 
 /**
  * @param {string} method
@@ -21,9 +21,9 @@ export class ApiError extends Error {
  */
 async function request(method, path, body) {
 	const options = { method };
-	
+
 	if (body !== undefined) {
-		options.headers = { "Content-Type" : "application/json" };
+		options.headers = { "Content-Type": "application/json" };
 		options.body = JSON.stringify(body);
 	}
 
@@ -49,4 +49,4 @@ async function request(method, path, body) {
 export const http = {
 	get: (path) => request("GET", path),
 	post: (path, body = {}) => request("POST", path, body),
-} ;
+};
