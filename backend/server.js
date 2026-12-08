@@ -8,11 +8,11 @@ import { pinoHttp } from "pino-http"
 const SERVER_HOSTNAME = process.env.SERVER_HOSTNAME
 const SERVER_PORT = process.env.SERVER_PORT
 
-const DB_NAME = process.env.DB_NAME
+const DB_NAME = process.env.DB_NAMEs
 const DB_ADMIN_NICKNAME = process.env.DB_ADMIN_NICKNAME
 const DB_ADMIN_PASSWORD = process.env.DB_ADMIN_PASSWORD
 const DB_ENCODING = process.env.DB_ENCODING
-const DB_RESET = process.env.DB_RESET === "true"
+const DB_REGEN = process.env.DB_REGEN === "true"
 const DB_LANG = process.env.DB_LANG
 
 /**
@@ -32,12 +32,17 @@ const startServer = (connection) => {
 /**
  * Arrête le serveur.
  * @param {import("http").Server} server
- * @param {Database} connection
+ * @param {Database} database
  */
-const stopServer = async (server, connection) => {
+const stopServer = async (server, database) => {
     await new Promise((resolve) => server.close(resolve))
     logger.info("Server stopped")
-    await connection.close()
+
+    await database.exportResourcesToCsv("./data/csv/resources.backup.csv")
+    await database.exportCombinaisonsToCsv("./data/csv/combinaisons.backup.csv")
+    logger.info("Data exported")
+
+    await database.close()
     logger.info("Database closed")
     process.exit(0)
 }
@@ -63,7 +68,7 @@ if (import.meta.main) {
         encoding: DB_ENCODING,
     })
 
-    database.init({ reset: DB_RESET, lang: DB_LANG })
+    database.init({ regen: DB_REGEN, lang: DB_LANG })
         .then((connection) => startServer(connection))
         .then((server) => process.on("SIGINT", () => stopServer(server, database)))
         .catch((err) => logger.fatal(err))
