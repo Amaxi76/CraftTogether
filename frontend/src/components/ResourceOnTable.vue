@@ -1,12 +1,30 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 
+const MIN_SIZE = 0.8
+const MAX_SIZE = 1.2
+const height = ref(1000)
+
+
+function updateHeight() {
+  height.value = window.innerHeight
+}
 
 const props = defineProps(['grabbed', 'instance', 'resources'])
 const emit = defineEmits(['grab'])
 
 const isGrabbed = computed(()=>{
     return props.grabbed?.uid === props.instance.uid
+})
+
+
+onMounted(() => {
+  updateHeight()
+  window.addEventListener('resize', updateHeight)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', updateHeight)
 })
 
 </script>
@@ -18,6 +36,7 @@ const isGrabbed = computed(()=>{
             
         >
     <div class="flex flex-col items-center transition-transform duration-50 will-change-transform cursor-grab" 
+    :style="{transform: `scale(${(instance.position.y/height)*(MAX_SIZE-MIN_SIZE) + MIN_SIZE})`}"
     :class="{
         danger: instance.danger,
         'animate-pulse opacity-50': instance.pending,

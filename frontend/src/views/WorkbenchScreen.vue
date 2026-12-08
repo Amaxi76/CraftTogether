@@ -93,6 +93,8 @@ function moveResource(event) {
     instance.overlay = false
   }
 
+  visibleResources.value.sort((e1,e2) => e1.position.y - e2.position.y)
+
   const source = grabbed.value
   const target = findOverlapping(getElement(source))
   if (target){
