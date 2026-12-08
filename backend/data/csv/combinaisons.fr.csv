@@ -1,0 +1,3309 @@
+resource1,resource2,result
+glace,chaleur,eau
+neige,chaleur,eau
+feu,alcool,sucre
+feu,charbon,feu
+feu,brume,air
+eau,chaleur,vapeur
+eau,feu,vapeur
+eau,lave,vapeur
+eau,gaz,vapeur
+feu,terre,lave
+terre,chaleur,lave
+terre,liquide,lave
+air,air,pression
+atmosphère,atmosphère,pression
+air,atmosphère,pression
+geyser,science,pression
+océan,océan,pression
+lave,montagne,volcan
+feu,montagne,volcan
+pression,montagne,volcan
+terre,lave,volcan
+lave,colline,volcan
+feu,colline,volcan
+pression,colline,volcan
+lave,contenant,volcan
+eau,lac,mer
+lac,grand,mer
+océan,petit,mer
+lac,lac,mer
+eau,mer,océan
+mer,grand,océan
+marée,contenant,océan
+mer,mer,océan
+feu,atmosphère,énergie
+feu,science,énergie
+chaleur,science,énergie
+feu,feu,énergie
+eau,terre,boue
+eau,sol,boue
+nuage,chaleur,pluie
+pression,nuage,pluie
+eau,nuage,pluie
+terre,air,poussière
+air,sol,poussière
+air,terrain,poussière
+atmosphère,brume,nuage
+eau,atmosphère,nuage
+ciel,brume,nuage
+eau,ciel,nuage
+nuage,électricité,éclair
+électricité,atmosphère,ozone
+nuage,nuage,tempête
+pluie,vent,tempête
+terre,vapeur,geyser
+vapeur,colline,geyser
+vapeur,montagne,geyser
+vapeur,pression,geyser
+volcan,océan,île
+volcan,mer,île
+terre,mouvement,séisme
+mouvement,continent,séisme
+terre,énergie,séisme
+air,mouvement,vent
+atmosphère,mouvement,vent
+air,pression,vent
+pression,volcan,éruption
+lave,pression,granit
+volcan,temps,éruption
+air,nuage,ciel
+soleil,atmosphère,ciel
+lune,soleil,éclipse
+nuage,atmosphère,ciel
+tempête,tempête,tornade
+tempête,vent,tornade
+tempête,mouvement,tornade
+vent,grand,tornade
+vent,vent,tornade
+vent,mouvement,tornade
+arbre,petit,bonsaï
+eau,graine,plante
+sol,graine,plante
+terrain,graine,plante
+terre,graine,plante
+herbe,grand,plante
+algue,terrain,plante
+terre,algue,plante
+vie,sol,plante
+pluie,sol,plante
+charbon de bois,minéral,poudre à canon
+feu,poussière,poudre à canon
+énergie,minéral,poudre à canon
+énergie,charbon de bois,poudre à canon
+énergie,poussière,poudre à canon
+feu,poudre à canon,explosion
+poudre à canon,électricité,explosion
+poudre à canon,éclair,explosion
+feu,pétrole,explosion
+explosion,pétrole,explosion
+pression,pétrole,explosion
+chaleur,pétrole,explosion
+lave,pétrole,explosion
+volcan,pétrole,explosion
+terre,solide,pierre
+terre,pression,pierre
+air,lave,pierre
+air,pierre,sable
+vent,pierre,sable
+air,roche,sable
+vent,roche,sable
+air,caillou,sable
+vent,caillou,sable
+petit,caillou,sable
+feu,minéral,cendre
+feu,plante,cendre
+feu,arbre,charbon de bois
+eau,feu de camp,cendre
+temps,feu de camp,cendre
+pluie,feu de camp,cendre
+feu,herbe,cendre
+feu de camp,papier,cendre
+feu,papier,cendre
+soleil,vampire,cendre
+vampire,aube,cendre
+pression,matière organique,charbon
+terre,tourbe,charbon
+pierre,tourbe,charbon
+roche,tourbe,charbon
+temps,tourbe,charbon
+pression,tourbe,charbon
+pression,charbon,diamant
+feu,sable,verre
+sable,chaleur,verre
+sable,électricité,verre
+sable,éclair,verre
+sable,verre,sablier
+sable,temps,sablier
+verre,temps,sablier
+sable,contenant,sablier
+temps,contenant,sablier
+eau,verre,aquarium
+verre,poisson,aquarium
+verre,flaque,aquarium
+verre,étang,aquarium
+poisson,contenant,aquarium
+petit,piscine,aquarium
+plante,verre,serre
+verre,herbe,serre
+verre,arbre,serre
+plante,aquarium,serre
+aquarium,herbe,serre
+aquarium,arbre,serre
+plante,contenant,serre
+verre,jardin,serre
+feu,minerai,métal
+chaleur,minerai,métal
+outil,minerai,métal
+feu,pierre,métal
+pierre,chaleur,métal
+air,métal,rouille
+air,acier,rouille
+métal,oxygène,rouille
+acier,oxygène,rouille
+pression,métal,chaudière
+pression,outil,chaudière
+vapeur,métal,chaudière
+vapeur,outil,chaudière
+pression,contenant,chaudière
+poudre à canon,métal,balle
+poudre à canon,acier,balle
+poudre à canon,outil,balle
+poudre à canon,contenant,dynamite
+métal,charbon de bois,acier
+charbon,métal,acier
+métal,minéral,acier
+cendre,métal,acier
+plante,grand,arbre
+plante,bois,arbre
+nid,contenant,arbre
+plante,temps,arbre
+boue,herbe,marais
+boue,arbre,marais
+algue,lac,marais
+algue,étang,marais
+lac,roseau,marais
+étang,roseau,marais
+arbre,lac,marais
+boue,roseau,marais
+électricité,soupe primordiale,vie
+temps,soupe primordiale,vie
+tempête,soupe primordiale,vie
+volcan,soupe primordiale,vie
+océan,électricité,vie
+mer,électricité,vie
+électricité,lac,vie
+océan,éclair,vie
+mer,éclair,vie
+lac,éclair,vie
+soupe primordiale,éclair,vie
+énergie,soupe primordiale,vie
+eau,vie,plancton
+océan,vie,plancton
+mer,vie,plancton
+eau,bactérie,plancton
+océan,bactérie,plancton
+mer,bactérie,plancton
+ciel,animal,oiseau
+air,animal,oiseau
+animal,avion,oiseau
+ciel,œuf,oiseau
+air,œuf,oiseau
+œuf,avion,oiseau
+temps,dinosaure,fossile
+temps,ptérosaure,oiseau
+feu,oiseau,phénix
+feu,mort,phénix
+feu,vie,phénix
+feu,œuf,omelette
+temps,animal,humain
+vie,argile,humain
+temps,singe,humain
+outil,animal,viande
+outil,singe,humain
+oiseau,oiseau,œuf
+tortue,tortue,œuf
+lézard,lézard,œuf
+vautour,vautour,œuf
+phénix,phénix,œuf
+poulet,poulet,œuf
+dragon,dragon,œuf
+manchot,manchot,œuf
+hibou,hibou,œuf
+dinosaure,dinosaure,œuf
+canard,canard,œuf
+mouette,mouette,œuf
+aigle,aigle,œuf
+scorpion,scorpion,œuf
+araignée,araignée,œuf
+pigeon,pigeon,œuf
+poisson,poisson,œuf
+piranha,piranha,œuf
+perroquet,perroquet,œuf
+paon,paon,œuf
+colibri,colibri,œuf
+caméléon,caméléon,œuf
+autruche,autruche,œuf
+pic-vert,pic-vert,œuf
+abeille,abeille,miel
+corbeau,corbeau,œuf
+grenouille,grenouille,œuf
+ptérosaure,ptérosaure,œuf
+fourmi,fourmi,œuf
+tyrannosaure rex,tyrannosaure rex,œuf
+papillon de nuit,papillon de nuit,œuf
+vie,contenant,œuf
+papillon,papillon,œuf
+serpent,serpent,œuf
+poisson volant,poisson volant,œuf
+boue,sable,argile
+pierre,liquide,argile
+sable,minéral,argile
+liquide,roche,argile
+pierre,minéral,argile
+roche,minéral,argile
+boue,pierre,argile
+argile,histoire,golem
+argile,légende,golem
+vie,statue,golem
+histoire,statue,golem
+statue,légende,golem
+argile,roue,poterie
+argile,outil,poterie
+métal,humain,outil
+acier,humain,outil
+humain,bois,bûcheron
+pierre,humain,outil
+humain,roche,outil
+métal,bois,outil
+acier,bois,outil
+pierre,bois,hache
+bois,roche,outil
+vapeur,machine,machine à vapeur
+vapeur,roue,machine à vapeur
+chaudière,roue,machine à vapeur
+pierre,métal,lame
+pierre,acier,lame
+métal,roche,lame
+acier,roche,lame
+arbre,outil,bois
+arbre,hache,bois
+arbre,tronçonneuse,bois
+arbre,épée,bois
+arbre,bûcheron,bois
+outil,forêt,bois
+hache,forêt,bois
+forêt,tronçonneuse,bois
+forêt,bûcheron,bois
+lame,bois,hache
+outil,bois,hache
+outil,bûcheron,hache
+arbre,arbre,forêt
+plante,arbre,forêt
+arbre,terrain,forêt
+arbre,contenant,forêt
+humain,humain,amour
+humain,hache,bûcheron
+humain,tronçonneuse,bûcheron
+arbre,humain,bûcheron
+acier,machine à vapeur,train
+métal,machine à vapeur,train
+machine à vapeur,roue,train
+machine à vapeur,chariot,train
+machine à vapeur,bateau,bateau à vapeur
+machine à vapeur,voilier,bateau à vapeur
+machine à vapeur,navire pirate,bateau à vapeur
+océan,machine à vapeur,bateau à vapeur
+mer,machine à vapeur,bateau à vapeur
+feu,bois,feu de camp
+œuf,poisson,œufs de poisson
+eau,œuf,poisson
+océan,œuf,poisson
+mer,œuf,poisson
+œuf,lac,poisson
+œuf,poisson volant,œufs de poisson
+œuf,chaleur,omelette
+œuf,outil,omelette
+œufs de poisson,sel,caviar
+œufs de poisson,cuisinier,caviar
+sable,œuf,tortue
+plage,animal,tortue
+œuf,plage,tortue
+eau,animal,poisson
+animal,lac,poisson
+mer,animal,poisson
+océan,animal,poisson
+pierre,animal,lézard
+animal,roche,lézard
+pierre,œuf,lézard
+œuf,roche,lézard
+dinosaure,petit,lézard
+marais,animal,lézard
+marais,œuf,lézard
+sang,froid,lézard
+animal,chaleur,lézard
+terre,fermier,champ
+fermier,terrain,champ
+terre,outil,champ
+outil,terrain,champ
+terre,charrue,champ
+terrain,charrue,champ
+fermier,sol,champ
+outil,sol,champ
+sol,charrue,champ
+plante,humain,fermier
+humain,herbe,fermier
+humain,fourche,fermier
+humain,champ,fermier
+humain,grange,fermier
+humain,charrue,fermier
+humain,verger,fermier
+mur,mur,maison
+humain,mur,maison
+outil,mur,maison
+foyer,contenant,maison
+famille,contenant,maison
+champ,animal,bétail
+fermier,animal,bétail
+animal,domestication,bétail
+animal,grange,bétail
+oiseau,domestication,poulet
+oiseau,bétail,poulet
+oiseau,fermier,poulet
+œuf,domestication,poulet
+œuf,bétail,poulet
+œuf,fermier,poulet
+oiseau,grange,poulet
+œuf,grange,poulet
+oiseau,ferme,poulet
+œuf,ferme,poulet
+terre,plante,herbe
+plante,terrain,herbe
+bétail,grange,vache
+champ,bétail,vache
+bétail,herbe,vache
+fermier,bétail,vache
+fermier,vache,lait
+outil,vache,viande
+eau,vache,hippopotame
+fermier,chèvre,lait
+outil,chèvre,lait
+eau,chèvre,lait
+vache,liquide,lait
+chèvre,liquide,lait
+outil,lait,beurre
+temps,lait,fromage
+lait,cuisinier,fromage
+lait,bactérie,fromage
+ciel,fromage,lune
+ciel,planète,lune
+ciel,pierre,lune
+nuit,planète,lune
+pierre,nuit,lune
+terre,nuit,lune
+fromage,nuit,lune
+ciel,temps,lune
+pierre,planète,lune
+plante,fumée,tabac
+herbe,fumée,tabac
+bois,tabac,pipe
+outil,tabac,pipe
+outil,mouvement,roue
+pierre,mouvement,roue
+métal,mouvement,roue
+acier,mouvement,roue
+eau,outil,roue
+outil,ruisseau,roue
+outil,rivière,roue
+roue,roue,vélo
+roue,chaîne,vélo
+roue,machine,vélo
+herbe,domestication,blé
+fermier,herbe,blé
+champ,herbe,blé
+blé,blé,farine
+pierre,blé,farine
+blé,moulin à vent,farine
+roue,blé,farine
+blé,roche,farine
+eau,farine,pâte
+farine,flaque,pâte
+pluie,farine,pâte
+feu,pâte,pain
+énergie,pâte,pain
+temps,fleur,fruit
+eau,fleur,fruit
+pluie,fleur,fruit
+arbre,fleur,fruit
+arbre,fermier,fruit
+fermier,verger,fruit
+pâte,fruit,tarte
+fruit,pâte à cookie,tarte
+pâte,viande,tarte
+fruit,boulanger,tarte
+fruit,boulangerie,tarte
+outil,bétail,viande
+outil,poulet,viande
+outil,cochon,viande
+outil,poisson,viande
+outil,espadon,viande
+outil,poisson volant,viande
+outil,requin,viande
+outil,grenouille,viande
+hache,bétail,viande
+hache,poulet,viande
+hache,cochon,viande
+hache,vache,viande
+hache,animal,viande
+hache,poisson,viande
+hache,espadon,viande
+hache,poisson volant,viande
+hache,requin,viande
+hache,grenouille,viande
+bétail,épée,viande
+poulet,épée,viande
+épée,cochon,viande
+vache,épée,viande
+animal,épée,viande
+épée,requin,viande
+bétail,boucher,viande
+poulet,boucher,viande
+cochon,boucher,viande
+vache,boucher,viande
+animal,boucher,viande
+poisson,boucher,viande
+boucher,espadon,viande
+boucher,poisson volant,viande
+boucher,requin,viande
+boucher,grenouille,viande
+poisson,filet,viande
+espadon,filet,viande
+requin,filet,viande
+piranha,filet,viande
+poisson volant,filet,viande
+pain,viande,hamburger
+pain,bacon,sandwich
+fromage,pain,pizza
+pain,légume,sandwich
+pain,jambon,sandwich
+terre,gaz,fumée
+tempête,feu de camp,fumée
+feu,air,fumée
+viande,fumée,jambon
+fumée,cochon,jambon
+métal,balle,arme
+balle,acier,arme
+métal,arc,arme
+acier,arc,arme
+balle,arc,arme
+poudre à canon,arc,arme
+balle,contenant,arme
+balle,humain,cadavre
+humain,lame,sang
+humain,mort,cadavre
+humain,faucheuse,cadavre
+temps,humain,cadavre
+explosion,humain,cadavre
+humain,flèche,cadavre
+vie,cadavre,zombie
+cadavre,histoire,zombie
+cadavre,bactérie,zombie
+humain,zombie,zombie
+bois,cadavre,cercueil
+cadavre,contenant,cercueil
+vampire,contenant,cercueil
+terre,cercueil,tombe
+champ,cercueil,tombe
+terre,cadavre,tombe
+champ,cadavre,tombe
+forêt,cadavre,tombe
+forêt,cercueil,tombe
+tombe,pierre tombale,tombe
+cercueil,pierre tombale,tombe
+cercueil,contenant,tombe
+tombe,tombe,cimetière
+champ,tombe,cimetière
+tombe,terrain,cimetière
+pierre tombale,pierre tombale,cimetière
+champ,pierre tombale,cimetière
+pierre tombale,terrain,cimetière
+pierre tombale,contenant,cimetière
+eau,bois,bateau
+océan,bois,bateau
+mer,bois,bateau
+bois,lac,bateau
+bois,rivière,pont
+sable,sable,désert
+sable,terrain,désert
+sable,cactus,désert
+sable,lézard,désert
+sable,vautour,désert
+plante,sable,cactus
+sable,arbre,palmier
+plante,désert,cactus
+arbre,désert,oasis
+océan,plante,algue marine
+mer,plante,algue marine
+plante,lac,algue marine
+océan,herbe,algue marine
+mer,herbe,algue marine
+feu,lézard,dragon
+air,lézard,dragon
+ciel,lézard,dragon
+lézard,avion,dragon
+lézard,légende,dragon
+lézard,histoire,dragon
+humain,vélo,cycliste
+humain,roue,cycliste
+feu,humain,pompier
+humain,camion de pompiers,pompier
+humain,extincteur,pompier
+océan,sable,plage
+mer,sable,plage
+sable,lac,plage
+eau,sable,plage
+sable,vague,plage
+ciel,lumière,soleil
+feu,ciel,soleil
+jour,espace,soleil
+ciel,jour,soleil
+feu,planète,soleil
+lumière,planète,soleil
+lumière,jour,soleil
+arbre,plage,palmier
+île,arbre,palmier
+pluie,soleil,arc-en-ciel
+pluie,lumière,arc-en-ciel
+eau,lumière,arc-en-ciel
+nuage,lumière,arc-en-ciel
+eau,soleil,arc-en-ciel
+soleil,prisme,arc-en-ciel
+lumière,prisme,arc-en-ciel
+océan,séisme,tsunami
+mer,séisme,tsunami
+océan,explosion,tsunami
+mer,explosion,tsunami
+océan,météore,tsunami
+mer,météore,tsunami
+épée,guerrier,sang
+vent,bateau,voilier
+bateau,tissu,voilier
+vent,bateau à vapeur,voilier
+bateau à vapeur,tissu,voilier
+vent,éolienne,électricité
+éolienne,mouvement,électricité
+tempête,éolienne,électricité
+tempête de sable,éolienne,électricité
+soleil,cellule solaire,électricité
+lumière,cellule solaire,électricité
+cellule solaire,étoile,électricité
+métal,éclair,électricité
+acier,éclair,électricité
+tempête,science,électricité
+verre,électricité,ampoule
+verre,lumière,ampoule
+lumière,contenant,ampoule
+arbre,ampoule,sapin de noël
+arbre,étoile,sapin de noël
+arbre,bougie,sapin de noël
+arbre,lumière,sapin de noël
+arbre,cadeau,sapin de noël
+temps,électricité,horloge
+temps,roue,horloge
+temps,outil,horloge
+temps,machine,horloge
+cadran solaire,machine,horloge
+outil,cadran solaire,horloge
+roue,cadran solaire,horloge
+électricité,cadran solaire,horloge
+coucou,contenant,horloge
+montre,grand,horloge
+cadavre,légende,monstre de frankenstein
+cadavre,éclair,monstre de frankenstein
+cadavre,électricité,monstre de frankenstein
+zombie,électricité,monstre de frankenstein
+zombie,éclair,monstre de frankenstein
+métal,électricité,fil électrique
+acier,électricité,fil électrique
+électricité,corde,fil électrique
+métal,corde,chaîne
+acier,corde,chaîne
+hache,machine,tronçonneuse
+hache,électricité,tronçonneuse
+bûcheron,machine,tronçonneuse
+bûcheron,électricité,tronçonneuse
+hache,mouvement,tronçonneuse
+humain,électricité,électricien
+humain,fil électrique,électricien
+électricité,ampoule,lumière
+électricité,lampe torche,lumière
+poisson,électricité,anguille électrique
+plante,soleil,oxygène
+soleil,fleur,tournesol
+pression,tournesol,huile
+pierre,tournesol,huile
+roue,tournesol,huile
+tournesol,moulin à vent,huile
+ciel,soleil,jour
+soleil,nuit,jour
+temps,soleil,jour
+temps,aube,jour
+ciel,lune,nuit
+temps,jour,nuit
+temps,lune,nuit
+temps,crépuscule,nuit
+outil,soleil,cellule solaire
+outil,lumière,lampe torche
+soleil,machine,cellule solaire
+soleil,électricité,cellule solaire
+énergie,soleil,cellule solaire
+océan,vent,vague
+océan,tempête,ouragan
+mer,vent,vague
+mer,tempête,ouragan
+vent,lac,vague
+tempête,lac,vague
+océan,ouragan,vague
+mer,ouragan,vague
+lac,ouragan,vague
+océan,lune,marée
+mer,lune,marée
+océan,temps,marée
+mer,temps,marée
+feu de camp,maison,foyer
+feu de camp,brique,foyer
+feu de camp,mur,foyer
+bois,contenant,seau
+feu de camp,contenant,foyer
+roue,soleil,cadran solaire
+roue,jour,cadran solaire
+roue,lumière,cadran solaire
+outil,jour,cadran solaire
+soleil,montre,cadran solaire
+soleil,horloge,cadran solaire
+lumière,montre,cadran solaire
+horloge,lumière,cadran solaire
+arc-en-ciel,arc-en-ciel,double arc-en-ciel
+lame,herbe,faux
+lame,blé,faux
+herbe,épée,faux
+blé,épée,faux
+hache,herbe,faux
+hache,blé,faux
+pierre,tombe,pierre tombale
+tombe,roche,pierre tombale
+pierre,mort,pierre tombale
+roche,mort,pierre tombale
+pierre,cimetière,pierre tombale
+cimetière,roche,pierre tombale
+jour,nuit,crépuscule
+vent,bois,flûte
+air,bois,flûte
+eau,pipe,tuyau d'eau
+vie,terrain,animal
+vie,forêt,animal
+vie,montagne,animal
+vie,chaîne de montagnes,animal
+vie,plage,animal
+vie,désert,animal
+animal,corde,serpent
+fil électrique,animal,serpent
+anguille électrique,terrain,serpent
+humain,bactérie,maladie
+marais,humain,maladie
+humain,maladie,maladie
+pluie,humain,froid
+humain,chaîne de montagnes,skieur
+humain,montagne,skieur
+humain,neige,bonhomme de neige
+vent,humain,froid
+tempête,humain,froid
+espace,thermomètre,froid
+pluie,froid,neige
+vapeur,froid,neige
+pluie,montagne,neige
+pluie,chaîne de montagnes,neige
+bateau,maladie,mal de mer
+bateau à vapeur,maladie,mal de mer
+voilier,maladie,mal de mer
+océan,maladie,mal de mer
+mer,maladie,mal de mer
+maladie,lac,mal de mer
+neige,carotte,bonhomme de neige
+boule de neige,carotte,bonhomme de neige
+charbon,neige,bonhomme de neige
+charbon,boule de neige,bonhomme de neige
+boule de neige,boule de neige,bonhomme de neige
+feu,pain,toast
+feu,sandwich,toast
+eau,froid,glace
+eau,solide,glace
+froid,flaque,glace
+flaque,solide,glace
+métal,lame,épée
+acier,lame,épée
+oiseau,antarctique,manchot
+oiseau,froid,manchot
+oiseau,glace,manchot
+oiseau,neige,manchot
+animal,antarctique,manchot
+vent,maison,moulin à vent
+vent,roue,moulin à vent
+vent,blé,moulin à vent
+vent,farine,moulin à vent
+roue,mur,moulin à vent
+pluie,fumée,pluie acide
+pluie,smog,pluie acide
+pluie,maladie,pluie acide
+nuage,fumée,pluie acide
+nuage,smog,pluie acide
+nuage,maladie,pluie acide
+pluie,ville,pluie acide
+métal,oiseau,avion
+acier,oiseau,avion
+oiseau,machine,avion
+oiseau,machine à vapeur,avion
+oiseau,train,avion
+oiseau,voiture,avion
+oiseau,bateau,avion
+oiseau,bateau à vapeur,avion
+oiseau,voilier,avion
+métal,hibou,avion
+acier,hibou,avion
+machine à vapeur,hibou,avion
+métal,vautour,avion
+acier,vautour,avion
+métal,canard,avion
+acier,canard,avion
+métal,mouette,avion
+acier,mouette,avion
+métal,chauve-souris,avion
+acier,chauve-souris,avion
+métal,aigle,avion
+acier,aigle,avion
+acier,pigeon,avion
+métal,pigeon,avion
+métal,colibri,avion
+acier,colibri,avion
+métal,corbeau,avion
+acier,corbeau,avion
+hibou,machine,avion
+vautour,machine,avion
+canard,machine,avion
+mouette,machine,avion
+chauve-souris,machine,avion
+aigle,machine,avion
+pigeon,machine,avion
+colibri,machine,avion
+corbeau,machine,avion
+pilote,contenant,avion
+eau,plante,algue
+herbe,étang,roseau
+herbe,lac,algue
+eau,herbe,algue
+poussière,humain,allergie
+humain,pollen,allergie
+lézard,rivière,alligator
+marais,lézard,alligator
+lézard,lac,alligator
+humain,épée,guerrier
+humain,arc,guerrier
+oiseau,humain,ange
+humain,lumière,ange
+désert,neige,antarctique
+désert,glace,antarctique
+neige,continent,antarctique
+glace,continent,antarctique
+île,île,archipel
+mer,île,archipel
+océan,île,archipel
+métal,tissu,armure
+acier,tissu,armure
+humain,espace,astronaute
+humain,vaisseau spatial,astronaute
+humain,station spatiale,astronaute
+humain,fusée,astronaute
+humain,lune,astronaute
+humain,mars,astronaute
+humain,système solaire,astronaute
+humain,mercure,astronaute
+humain,jupiter,astronaute
+humain,saturne,astronaute
+humain,vénus,astronaute
+humain,rover lunaire,astronaute
+air,planète,atmosphère
+air,ciel,atmosphère
+énergie,explosion,bombe atomique
+explosion,grand,bombe atomique
+explosion,explosion,bombe atomique
+boue,bétail,cochon
+boue,animal,cochon
+boue,vache,cochon
+vie,soupe primordiale,bactérie
+vie,petit,bactérie
+boue,vie,bactérie
+maison,vache,grange
+maison,bétail,grange
+maison,foin,grange
+maison,ferme,grange
+champ,maison,grange
+bétail,contenant,grange
+vache,contenant,grange
+cheval,contenant,grange
+cochon,contenant,grange
+foin,contenant,grange
+maison,mouton,grange
+mouton,contenant,grange
+botte de foin,contenant,grange
+maison,chèvre,grange
+chèvre,contenant,grange
+lame,arme,baïonnette
+arme,épée,baïonnette
+hache,arme,baïonnette
+bois,animal,castor
+animal,barrage,castor
+animal,rivière,castor
+animal,ruisseau,castor
+oiseau,maison,nichoir
+oiseau,mur,nichoir
+œuf,contenant,nid
+tempête,neige,blizzard
+neige,ouragan,blizzard
+tornade,neige,blizzard
+vent,neige,blizzard
+neige,neige,blizzard
+neige,grand,blizzard
+feu,boue,brique
+boue,soleil,brique
+feu,argile,brique
+argile,soleil,brique
+pierre,argile,brique
+oiseau,nuit,hibou
+oiseau,sorcier,hibou
+oiseau,crépuscule,hibou
+oiseau,lune,hibou
+humain,viande,boucher
+humain,jambon,boucher
+métal,roue,voiture
+acier,roue,voiture
+vélo,vélo,voiture
+roue,vélo,voiture
+moto,moto,voiture
+roue,moto,voiture
+moto,machine,voiture
+chariot,moteur à combustion,voiture
+charrette,moteur à combustion,voiture
+feu,cadavre,charbon de bois
+feu,matière organique,charbon de bois
+ciel,nuit,étoile
+nuit,télescope,étoile
+espace,télescope,étoile
+ciel,espace,étoile
+nuit,espace,étoile
+soleil,espace,étoile
+humain,armure,chevalier
+guerrier,armure,chevalier
+guerrier,héros,chevalier
+guerrier,cheval,chevalier
+oiseau,horloge,coucou
+horloge,hibou,coucou
+horloge,colibri,coucou
+oiseau,réveil,coucou
+hibou,réveil,coucou
+réveil,colibri,coucou
+temps,lézard,dinosaure
+lézard,grand,dinosaure
+loup,domestication,chien
+fermier,loup,chien
+loup,ferme,chien
+grange,loup,chien
+champ,loup,chien
+loup,os,chien
+feu de camp,loup,chien
+eau,oiseau,canard
+oiseau,étang,canard
+oiseau,lac,canard
+temps,caneton,canard
+caneton,grand,canard
+eau,hibou,canard
+hibou,étang,canard
+hibou,lac,canard
+eau,pigeon,canard
+étang,pigeon,canard
+pigeon,lac,canard
+eau,poulet,canard
+poulet,étang,canard
+poulet,lac,canard
+vent,désert,tempête de sable
+vent,sable,dune
+vent,plage,dune
+sable,désert,dune
+désert,tempête de sable,dune
+humain,machine,ingénieur
+humain,machine à vapeur,ingénieur
+verre,métal,miroir
+verre,acier,miroir
+verre,verre,lunettes
+verre,humain,lunettes
+humain,lentille,lunettes
+lentille,lentille,lunettes
+humain,maison,famille
+amour,contenant,famille
+arbre,fruit,arbre fruitier
+bois,fruit,arbre fruitier
+plante,fruit,arbre fruitier
+arbre fruitier,arbre fruitier,verger
+champ,arbre fruitier,verger
+arbre,arbre fruitier,verger
+fermier,arbre fruitier,verger
+arbre fruitier,ferme,verger
+forêt,arbre fruitier,verger
+arbre fruitier,contenant,verger
+ciel,explosion,feux d'artifice
+explosion,atmosphère,feux d'artifice
+pluie,pluie,inondation
+pluie,rivière,inondation
+pluie,lac,inondation
+pluie,grand,inondation
+pluie,temps,inondation
+maison,rivière,inondation
+rivière,ville,inondation
+tsunami,ville,inondation
+maison,tsunami,inondation
+terre,nuage,brouillard
+nuage,colline,brouillard
+nuage,montagne,brouillard
+nuage,ville,brouillard
+nuage,champ,brouillard
+nuage,forêt,brouillard
+plante,herbe,jardin
+plante,maison,jardin
+fleur,fleur,jardin
+herbe,fleur,jardin
+plante,fleur,jardin
+maison,fleur,jardin
+fleur,pelouse,jardin
+plante,pelouse,jardin
+fleur,contenant,vase
+explosion,métal,grenade
+explosion,acier,grenade
+explosion,guerrier,grenade
+nuage,glace,grêle
+pluie,glace,grêle
+tempête,glace,grêle
+vent,glace,grêle
+vapeur,glace,grêle
+ciel,glace,grêle
+herbe,faux,foin
+herbe,soleil,foin
+herbe,herbe,foin
+herbe,grange,foin
+herbe,ferme,foin
+herbe,fourche,foin
+grange,fourche,foin
+fourche,ferme,foin
+fermier,fourche,foin
+humain,légende,héros
+dragon,chevalier,héros
+humain,histoire,héros
+humain,éclair,héros
+terre,ciel,horizon
+ciel,continent,horizon
+ciel,terrain,horizon
+océan,ciel,horizon
+mer,ciel,horizon
+ciel,lac,horizon
+bétail,foin,cheval
+animal,terrain,cheval
+bétail,fer à cheval,cheval
+animal,fer à cheval,cheval
+animal,selle,cheval
+bétail,selle,cheval
+maison,maladie,hôpital
+maison,ambulance,hôpital
+maison,docteur,hôpital
+maladie,mur,hôpital
+mur,ambulance,hôpital
+docteur,mur,hôpital
+docteur,contenant,hôpital
+lait,froid,crème glacée
+lait,glace,crème glacée
+lait,neige,crème glacée
+grand,colline,montagne
+terre,séisme,montagne
+terre,colline,montagne
+colline,colline,montagne
+séisme,colline,montagne
+terre,grand,montagne
+glace,montagne,glacier
+neige,montagne,glacier
+glace,chaîne de montagnes,glacier
+neige,chaîne de montagnes,glacier
+temps,glace,glacier
+temps,jus,alcool
+blé,fruit,alcool
+blé,jus,alcool
+fruit,soleil,alcool
+humain,ordinateur,hacker
+humain,souris d'ordinateur,hacker
+humain,lunettes,hacker
+humain,internet,hacker
+bois,roue,charrette
+cheval,charrette,chariot
+charrette,tissu,chariot
+maison,charrette,chariot
+charrette,mur,chariot
+vache,charrette,chariot
+humain,hôpital,docteur
+humain,stéthoscope,docteur
+pression,bois,papier
+bois,machine,papier
+bois,mixeur,papier
+papier,papier,journal
+papier,histoire,journal
+lettre,lettre,bureau de poste
+océan,soleil,sel
+mer,soleil,sel
+feu,océan,sel
+feu,mer,sel
+océan,minéral,sel
+mer,minéral,sel
+humain,sang,vampire
+humain,vampire,vampire
+humain,chauve-souris,vampire
+soleil,lunettes,lunettes de soleil
+plage,lunettes,lunettes de soleil
+jour,lunettes,lunettes de soleil
+ciel,lunettes,lunettes de soleil
+lumière,lunettes,lunettes de soleil
+maison,glace,igloo
+maison,neige,igloo
+maison,froid,igloo
+maison,bonhomme de neige,igloo
+tempête,sable,tempête de sable
+tornade,sable,tempête de sable
+sable,mouvement,tempête de sable
+tempête,désert,tempête de sable
+tornade,désert,tempête de sable
+désert,mouvement,tempête de sable
+eau,désert,oasis
+désert,flaque,oasis
+désert,étang,oasis
+désert,lac,oasis
+désert,rivière,oasis
+désert,ruisseau,oasis
+désert,palmier,oasis
+vie,armure,robot
+métal,vie,robot
+acier,vie,robot
+métal,golem,robot
+acier,golem,robot
+golem,armure,robot
+poisson,algue marine,sushi
+caviar,algue marine,sushi
+arbre,maison,cabane dans l'arbre
+arbre,bois,cabane dans l'arbre
+cheval,légende,licorne
+arc-en-ciel,cheval,licorne
+double arc-en-ciel,cheval,licorne
+cheval,histoire,licorne
+cheval,magie,licorne
+feu,cochon,bacon
+feu de camp,cochon,bacon
+feu,jambon,bacon
+feu de camp,jambon,bacon
+tabac,papier,cigarette
+humain,avion,pilote
+humain,hydravion,pilote
+océan,cheval,hippocampe
+mer,cheval,hippocampe
+eau,cheval,hippocampe
+poisson,cheval,hippocampe
+cheval,lac,hippocampe
+terre,dinosaure,fossile
+pierre,dinosaure,fossile
+dinosaure,roche,fossile
+temps,os,fossile
+terre,os,fossile
+pierre,os,fossile
+pierre,cadavre,fossile
+temps,tombe,fossile
+os,roche,fossile
+cadavre,roche,fossile
+terre,squelette,fossile
+pierre,squelette,fossile
+squelette,roche,fossile
+temps,squelette,fossile
+diamant,métal,bague
+diamant,or,bague
+diamant,acier,bague
+amour,or,bague
+diamant,amour,bague
+métal,amour,bague
+acier,amour,bague
+oiseau,cheval,pégase
+ciel,cheval,pégase
+oiseau,licorne,pégase
+ciel,licorne,pégase
+océan,sang,requin
+mer,sang,requin
+océan,loup,requin
+mer,loup,requin
+poisson,sang,requin
+poisson,loup,requin
+ciel,étoile,espace
+soleil,étoile,espace
+lune,étoile,espace
+nuit,système solaire,espace
+ciel,système solaire,espace
+bactérie,crème glacée,yaourt
+outil,hacker,ordinateur
+électricité,hacker,ordinateur
+fil électrique,hacker,ordinateur
+hacker,machine,ordinateur
+e-mail,contenant,ordinateur
+fromage,animal,souris
+fromage,grange,souris
+maison,fromage,souris
+fromage,ferme,souris
+fromage,mur,souris
+humain,boulangerie,boulanger
+humain,pain,boulanger
+humain,pain à la banane,boulanger
+humain,pizza,boulanger
+humain,toast,boulanger
+humain,pâte à gâteau,boulanger
+humain,tarte,boulanger
+humain,donut,boulanger
+humain,cookie,boulanger
+humain,pâte à cookie,boulanger
+humain,pâte,boulanger
+bois,charbon de bois,crayon
+charbon,bois,crayon
+poisson,étoile,étoile de mer
+mer,étoile,étoile de mer
+océan,étoile,étoile de mer
+fruit,alcool,vin
+alcool,jus,vin
+ciel,verre,télescope
+verre,étoile,télescope
+verre,espace,télescope
+verre,lune,télescope
+verre,planète,télescope
+verre,mercure,télescope
+verre,mars,télescope
+verre,jupiter,télescope
+verre,saturne,télescope
+verre,galaxie,télescope
+verre,amas de galaxies,télescope
+verre,univers,télescope
+verre,supernova,télescope
+verre,vénus,télescope
+fromage,pâte,pizza
+fromage,roue,pizza
+lait,animal,chat
+animal,lait de coco,chat
+nuit,animal,chat
+air,vague,son
+humain,vague,surfeur
+vague,loup,son
+vague,animal,son
+lumière,épée,sabre laser
+énergie,épée,sabre laser
+électricité,épée,sabre laser
+épée,espace,sabre laser
+épée,chevalier de la force,sabre laser
+humain,sabre laser,chevalier de la force
+guerrier,sabre laser,chevalier de la force
+chevalier,sabre laser,chevalier de la force
+lune,animal,loup
+animal,chien,loup
+forêt,chien,loup
+sang,chien,loup
+humain,loup,loup-garou
+humain,loup-garou,loup-garou
+humain,faux,faucheuse
+cadavre,faux,faucheuse
+zombie,faux,faucheuse
+faux,mort,faucheuse
+bateau,faux,faucheuse
+faux,rivière,faucheuse
+humain,bateau,marin
+humain,voilier,marin
+humain,bateau à vapeur,marin
+océan,humain,marin
+mer,humain,marin
+humain,lac,marin
+désert,cheval,chameau
+désert,animal,chameau
+bétail,désert,chameau
+vache,désert,chameau
+désert,selle,chameau
+désert,fer à cheval,chameau
+sable,cheval,chameau
+sable,bétail,chameau
+sable,vache,chameau
+dune,cheval,chameau
+bétail,dune,chameau
+vache,dune,chameau
+animal,dune,chameau
+brique,brique,mur
+bois,bois,mur
+pierre,pierre,mur
+continent,continent,planète
+océan,continent,planète
+terre,espace,planète
+terre,système solaire,planète
+avion,atmosphère,fusée
+métal,atmosphère,fusée
+acier,atmosphère,fusée
+train,atmosphère,fusée
+atmosphère,machine,fusée
+bateau,atmosphère,fusée
+bateau à vapeur,atmosphère,fusée
+atmosphère,voiture,fusée
+atmosphère,navire pirate,fusée
+poisson,épée,espadon
+lame,poisson,espadon
+lame,requin,espadon
+humain,alcool,ivre
+humain,vin,ivre
+humain,bière,ivre
+flûte,musicien,musique
+partition,musicien,musique
+tambour,musicien,musique
+musicien,flûte de pan,musique
+fumée,brouillard,smog
+brouillard,ville,smog
+fumée,ville,smog
+atmosphère,ville,smog
+air,ville,smog
+blé,alcool,bière
+mer,oiseau,mouette
+océan,oiseau,mouette
+oiseau,plage,mouette
+mer,pigeon,mouette
+océan,pigeon,mouette
+plage,pigeon,mouette
+mer,rat,mouette
+océan,rat,mouette
+plage,rat,mouette
+pression,fruit,jus
+terre,fruit,jus
+pierre,fruit,jus
+fruit,roche,jus
+explosion,fruit,jus
+eau,fruit,jus
+pression,légume,jus
+pierre,légume,jus
+légume,roche,jus
+explosion,légume,jus
+eau,légume,jus
+maison,maison,village
+famille,famille,village
+maison,contenant,village
+boulangerie,contenant,village
+maison,boulangerie,village
+lame,lame,ciseaux
+épée,épée,ciseaux
+lame,épée,ciseaux
+lame,papier,ciseaux
+épée,papier,ciseaux
+humain,feu de camp,cuisinier
+humain,héros,histoire
+papier,crayon,lettre
+fruit,palmier,noix de coco
+palmier,noix,noix de coco
+palmier,légume,noix de coco
+viande,palmier,noix de coco
+fruit,plage,noix de coco
+plage,légume,noix de coco
+lait,noix de coco,lait de coco
+outil,noix de coco,lait de coco
+noix de coco,marteau,lait de coco
+épée,noix de coco,lait de coco
+lame,noix de coco,lait de coco
+hache,noix de coco,lait de coco
+feu,jus,sucre
+énergie,jus,sucre
+énergie,fruit,sucre
+feu,fruit,sucre
+énergie,alcool,sucre
+feu,bière,sucre
+énergie,bière,sucre
+feu,vin,sucre
+énergie,vin,sucre
+ciel,souris,chauve-souris
+air,souris,chauve-souris
+atmosphère,souris,chauve-souris
+oiseau,souris,chauve-souris
+souris,colibri,chauve-souris
+arbre,souris,écureuil
+plante,souris,écureuil
+souris,noix,écureuil
+animal,noix,écureuil
+lac,mouvement,rivière
+grand,ruisseau,rivière
+eau,montagne,rivière
+pluie,colline,rivière
+pâte à cookie,chaleur,cookie
+feu,pâte à cookie,cookie
+boulanger,pâte à cookie,cookie
+pâte à cookie,emporte-pièce,cookie
+pâte,emporte-pièce,cookie
+mer,glace,iceberg
+océan,glace,iceberg
+mer,antarctique,iceberg
+océan,antarctique,iceberg
+mer,arctique,iceberg
+océan,arctique,iceberg
+oiseau,cadavre,vautour
+cadavre,aigle,vautour
+cadavre,colibri,vautour
+cadavre,hibou,vautour
+cadavre,pigeon,vautour
+cadavre,manchot,vautour
+poulet,cadavre,vautour
+cadavre,canard,vautour
+oiseau,désert,vautour
+désert,aigle,vautour
+désert,colibri,vautour
+désert,hibou,vautour
+désert,pigeon,vautour
+désert,manchot,vautour
+désert,canard,vautour
+temps,cadavre,squelette
+cadavre,vautour,os
+cadavre,loup,os
+viande,loup,os
+viande,vautour,os
+pierre,chevalier,château
+chevalier,mur,château
+maison,chevalier,château
+pierre,guerrier,château
+guerrier,mur,château
+maison,guerrier,château
+chevalier,contenant,château
+maison,vampire,château
+vampire,mur,château
+monarque,contenant,château
+maison,monarque,château
+mur,monarque,château
+humain,cheval,centaure
+arbre,oiseau,nid
+oiseau,foin,nid
+œuf,foin,nid
+arbre,œuf,nid
+oiseau,herbe,nid
+œuf,herbe,nid
+animal,chat,lion
+sang,chat,lion
+chat,grand,lion
+chat,monarque,lion
+maison,chien,niche
+chien,mur,niche
+chien,contenant,niche
+maison,husky,niche
+mur,husky,niche
+husky,contenant,niche
+ciel,maison,gratte-ciel
+ciel,village,gratte-ciel
+maison,grand,gratte-ciel
+nuage,maison,gratte-ciel
+poudre à canon,fil électrique,dynamite
+poudre à canon,pipe,dynamite
+bétail,montagne,chèvre
+bétail,colline,chèvre
+bétail,chaîne de montagnes,chèvre
+vache,montagne,chèvre
+vache,colline,chèvre
+vache,chaîne de montagnes,chèvre
+lait,blé,céréales
+blé,lait au chocolat,céréales
+blé,lait de coco,céréales
+pression,étoile,trou noir
+pression,soleil,trou noir
+étoile,obscurité,trou noir
+soleil,obscurité,trou noir
+océan,lumière,phare
+mer,lumière,phare
+maison,lumière,phare
+plage,lumière,phare
+océan,projecteur,phare
+mer,projecteur,phare
+maison,projecteur,phare
+plage,projecteur,phare
+humain,plage,surfeur
+arbre,animal,singe
+humain,ampoule,idée
+ampoule,ingénieur,idée
+ampoule,science,idée
+science,science,idée
+ingénieur,ingénieur,idée
+hacker,hacker,idée
+bûcheron,bûcheron,idée
+fermier,fermier,idée
+pompier,pompier,idée
+électricien,électricien,idée
+astronaute,astronaute,idée
+guerrier,guerrier,idée
+boucher,boucher,idée
+docteur,docteur,idée
+pilote,pilote,idée
+boulanger,boulanger,idée
+marin,marin,idée
+surfeur,surfeur,idée
+nageur,nageur,idée
+cycliste,cycliste,idée
+chevalier,chevalier,idée
+monarque,monarque,idée
+pêcheur,pêcheur,idée
+facteur,facteur,idée
+jardinier,jardinier,idée
+philosophie,philosophie,idée
+science,philosophie,idée
+skieur,skieur,idée
+plongeur,plongeur,idée
+bibliothécaire,bibliothécaire,idée
+alchimiste,alchimiste,idée
+système solaire,système solaire,galaxie
+étoile,étoile,constellation
+étoile,système solaire,galaxie
+espace,espace,galaxie
+espace,système solaire,galaxie
+étoile,espace,galaxie
+système solaire,contenant,galaxie
+supernova,contenant,galaxie
+étoile,contenant,galaxie
+métal,ampoule,lampe
+acier,ampoule,lampe
+verre,bois,miroir
+pierre,espace,météoroïde
+espace,roche,météoroïde
+espace,rocher,météoroïde
+pierre,système solaire,météoroïde
+système solaire,roche,météoroïde
+système solaire,rocher,météoroïde
+soleil,roche,météoroïde
+pierre,soleil,météoroïde
+soleil,rocher,météoroïde
+atmosphère,météoroïde,météore
+ciel,météoroïde,météore
+air,météoroïde,météore
+nuit,météoroïde,météore
+jour,météoroïde,météore
+castor,canard,ornithorynque
+oiseau,castor,ornithorynque
+castor,mouette,ornithorynque
+épée,marin,pirate
+marin,navire pirate,pirate
+arme,marin,pirate
+baïonnette,marin,pirate
+lave,lampe,lampe à lave
+feu,lampe,lampe à lave
+volcan,lampe,lampe à lave
+fromage,viande,hamburger
+ordinateur,lettre,e-mail
+lettre,internet,e-mail
+lettre,souris d'ordinateur,e-mail
+électricité,lettre,e-mail
+verre,arc-en-ciel,prisme
+verre,double arc-en-ciel,prisme
+arc-en-ciel,boule de cristal,prisme
+double arc-en-ciel,boule de cristal,prisme
+sable,papier,papier de verre
+sable,tissu,papier de verre
+vent,papier,cerf-volant
+ciel,papier,cerf-volant
+air,papier,cerf-volant
+oiseau,papier,origami
+animal,papier,origami
+papier,aigle,origami
+papier,mouette,origami
+hibou,papier,origami
+papier,pigeon,origami
+vache,papier,origami
+cheval,papier,origami
+chien,papier,origami
+papier,chat,origami
+papier,lion,origami
+papier,colibri,origami
+poulet,papier,origami
+manchot,papier,origami
+canard,papier,origami
+papier,vautour,origami
+pierre,marteau,statue
+marteau,rocher,statue
+humain,méduse,statue
+hacker,méduse,statue
+ingénieur,méduse,statue
+bûcheron,méduse,statue
+pilote,méduse,statue
+marin,méduse,statue
+pompier,méduse,statue
+fermier,méduse,statue
+surfeur,méduse,statue
+astronaute,méduse,statue
+boucher,méduse,statue
+docteur,méduse,statue
+boulanger,méduse,statue
+ivre,méduse,statue
+miroir,méduse,statue
+lait,sucre,chocolat
+huile,sucre,chocolat
+sucre,graine,chocolat
+lait de coco,sucre,chocolat
+lait,chocolat,lait au chocolat
+lait de coco,chocolat,lait au chocolat
+pâte,sucre,pâte à cookie
+pâte,chocolat,pâte à cookie
+pâte,cookie,pâte à cookie
+village,village,ville
+gratte-ciel,gratte-ciel,ville
+village,gratte-ciel,ville
+gratte-ciel,contenant,ville
+banque,contenant,ville
+gratte-ciel,banque,ville
+banque,bureau de poste,ville
+gratte-ciel,bureau de poste,ville
+village,grand,ville
+oiseau,montagne,aigle
+oiseau,chaîne de montagnes,aigle
+humain,horloge,montre
+horloge,petit,montre
+voiture,hôpital,ambulance
+voiture,docteur,ambulance
+mer,vache,lamantin
+océan,vache,lamantin
+poisson,vache,lamantin
+vache,lac,lamantin
+vache,rivière,hippopotame
+neige,lunettes,masque de ski
+neige,lunettes de soleil,masque de ski
+froid,lunettes,masque de ski
+froid,lunettes de soleil,masque de ski
+lunettes,glacier,masque de ski
+glacier,lunettes de soleil,masque de ski
+lunettes,skieur,masque de ski
+lunettes de soleil,skieur,masque de ski
+eau,lunettes,lunettes de natation
+eau,lunettes de soleil,lunettes de natation
+lunettes,lac,lunettes de natation
+lunettes de soleil,lac,lunettes de natation
+mer,lunettes,lunettes de natation
+mer,lunettes de soleil,lunettes de natation
+océan,lunettes,lunettes de natation
+océan,lunettes de soleil,lunettes de natation
+lunettes,rivière,lunettes de natation
+lunettes de soleil,rivière,lunettes de natation
+humain,robot,cyborg
+ingénieur,robot,cyborg
+bûcheron,robot,cyborg
+robot,marin,cyborg
+robot,boulanger,cyborg
+robot,cuisinier,cyborg
+docteur,robot,cyborg
+fermier,robot,cyborg
+pompier,robot,cyborg
+robot,pilote,cyborg
+astronaute,robot,cyborg
+électricien,robot,cyborg
+humain,poisson,sirène
+poisson,légende,sirène
+poisson,magie,sirène
+nageur,magie,sirène
+poisson,nageur,sirène
+bétail,laine,mouton
+bétail,terrain,mouton
+nuage,bétail,mouton
+chèvre,domestication,mouton
+bouquetin,domestication,mouton
+vie,espace,alien
+vie,galaxie,alien
+vie,amas de galaxies,alien
+vie,système solaire,alien
+vie,mars,alien
+vie,vénus,alien
+vie,mercure,alien
+vie,jupiter,alien
+vie,saturne,alien
+papier,légende,livre
+bois,papier,livre
+journal,journal,livre
+histoire,contenant,livre
+conte de fées,contenant,livre
+légende,contenant,livre
+idée,contenant,livre
+castor,rivière,barrage
+mur,rivière,barrage
+arbre,castor,barrage
+castor,ruisseau,barrage
+mur,ruisseau,barrage
+maison,castor,barrage
+castor,lac,barrage
+eau,castor,barrage
+eau,mur,barrage
+ordinateur,ordinateur,internet
+fil électrique,ordinateur,internet
+ordinateur,toile d'araignée,internet
+ordinateur,filet,internet
+vélo,machine,moto
+acier,vélo,moto
+métal,vélo,moto
+machine à vapeur,vélo,moto
+vélo,moteur à combustion,moto
+séisme,neige,avalanche
+vague,glacier,avalanche
+séisme,glacier,avalanche
+séisme,montagne,avalanche
+vague,montagne,avalanche
+séisme,chaîne de montagnes,avalanche
+vague,chaîne de montagnes,avalanche
+glacier,son,avalanche
+montagne,son,avalanche
+arme,glacier,avalanche
+arme,montagne,avalanche
+arme,chaîne de montagnes,avalanche
+lame,vache,cuir
+lame,cochon,cuir
+lame,mouton,laine
+épée,mouton,cuir
+outil,mouton,laine
+humain,magie,sorcier
+humain,arc-en-ciel,sorcier
+humain,double arc-en-ciel,sorcier
+humain,licorne,sorcier
+humain,chèvre,faune
+humain,bouquetin,faune
+chèvre,légende,faune
+bouquetin,légende,faune
+chèvre,sorcier,faune
+sorcier,bouquetin,faune
+chèvre,magie,faune
+bouquetin,magie,faune
+métal,soleil,or
+acier,soleil,or
+métal,arc-en-ciel,or
+acier,arc-en-ciel,or
+métal,beurre,or
+acier,beurre,or
+sable,métal,or
+sable,acier,or
+métal,lumière,projecteur
+acier,lumière,projecteur
+métal,alchimiste,or
+acier,alchimiste,or
+plante,pierre,mousse
+pierre,herbe,mousse
+pierre,algue,mousse
+plante,roche,mousse
+herbe,roche,mousse
+algue,roche,mousse
+plante,rocher,mousse
+herbe,rocher,mousse
+algue,rocher,mousse
+œuf,horloge,minuteur à œufs
+œuf,réveil,minuteur à œufs
+œuf,montre,minuteur à œufs
+pression,lait,beurre
+énergie,lait,beurre
+lait,mouvement,beurre
+arbre,soleil,oxygène
+soleil,algue,oxygène
+plante,dioxyde de carbone,oxygène
+arbre,dioxyde de carbone,oxygène
+herbe,dioxyde de carbone,oxygène
+algue,dioxyde de carbone,oxygène
+pierre,désert,pyramide
+tombe,désert,pyramide
+cimetière,désert,pyramide
+désert,montagne,pyramide
+désert,colline,pyramide
+désert,pierre tombale,pyramide
+momie,contenant,pyramide
+sable,château,château de sable
+plage,château,château de sable
+désert,château,château de sable
+dune,château,château de sable
+pluie,outil,parapluie
+pluie,tissu,parapluie
+tempête,tissu,parapluie
+tempête,outil,parapluie
+eau,flaque,étang
+flaque,grand,étang
+lac,petit,étang
+flaque,flaque,étang
+ciseaux,mouton,laine
+humain,foin,épouvantail
+foin,statue,épouvantail
+golem,foin,épouvantail
+statue,ferme,épouvantail
+grange,statue,épouvantail
+citrouille,sac,épouvantail
+jack-o-lantern,sac,épouvantail
+foin,sac,épouvantail
+humain,oxygène,dioxyde de carbone
+plante,nuit,dioxyde de carbone
+arbre,nuit,dioxyde de carbone
+herbe,nuit,dioxyde de carbone
+animal,oxygène,dioxyde de carbone
+poisson,oxygène,dioxyde de carbone
+oiseau,oxygène,dioxyde de carbone
+humain,château,monarque
+humain,excalibur,monarque
+métal,rivière,pont
+acier,rivière,pont
+bois,ruisseau,pont
+métal,ruisseau,pont
+acier,ruisseau,pont
+bois,foin,balai
+vent,arbre,feuille
+vent,fleur,pollen
+vent,verger,feuille
+vent,forêt,feuille
+métal,froid,réfrigérateur
+acier,froid,réfrigérateur
+froid,machine,réfrigérateur
+métal,glace,réfrigérateur
+acier,glace,réfrigérateur
+électricité,froid,réfrigérateur
+froid,contenant,réfrigérateur
+glace,contenant,réfrigérateur
+crème glacée,contenant,réfrigérateur
+papier,ordinateur,imprimante
+journal,ordinateur,imprimante
+sable,animal,scorpion
+dune,araignée,scorpion
+sable,araignée,scorpion
+désert,araignée,scorpion
+humain,sapin de noël,père noël
+humain,chaussette de noël,père noël
+sapin de noël,légende,père noël
+chaussette de noël,légende,père noël
+sapin de noël,histoire,père noël
+histoire,chaussette de noël,père noël
+animal,père noël,renne
+bétail,père noël,renne
+sapin de noël,animal,renne
+bétail,sapin de noël,renne
+animal,chaussette de noël,renne
+neige,charrette,traîneau
+neige,chariot,traîneau
+glace,charrette,traîneau
+glace,chariot,traîneau
+charrette,arctique,traîneau
+chariot,arctique,traîneau
+antarctique,charrette,traîneau
+antarctique,chariot,traîneau
+sapin de noël,sucre,canne de bonbon
+sucre,chaussette de noël,canne de bonbon
+sucre,père noël,canne de bonbon
+sucre,renne,canne de bonbon
+foyer,laine,chaussette de noël
+sapin de noël,laine,chaussette de noël
+laine,renne,chaussette de noël
+laine,père noël,chaussette de noël
+maison,foyer,cheminée
+fumée,brique,cheminée
+foyer,brique,cheminée
+fumée,foyer,cheminée
+maison,fumée,cheminée
+pierre,fumée,cheminée
+pierre,foyer,cheminée
+outil,laine,pull
+humain,laine,pull
+sapin de noël,père noël,cadeau
+père noël,chaussette de noël,cadeau
+père noël,cheminée,cadeau
+foyer,père noël,cadeau
+cookie,père noël,cadeau
+lait,père noël,cadeau
+père noël,papier cadeau,cadeau
+sapin de noël,papier cadeau,cadeau
+chaussette de noël,papier cadeau,cadeau
+foyer,papier cadeau,cadeau
+pierre,neige,boule de neige
+neige,roche,boule de neige
+terre,neige,boule de neige
+bois,neige,snowboard
+neige,surfeur,snowboard
+bois,glace,snowboard
+glace,surfeur,snowboard
+montagne,surfeur,snowboard
+surfeur,chaîne de montagnes,snowboard
+animal,armure,tatou
+armure,chien,tatou
+armure,chat,tatou
+oiseau,lettre,pigeon
+oiseau,ville,pigeon
+oiseau,statue,pigeon
+oiseau,gratte-ciel,pigeon
+oiseau,village,pigeon
+mer,avion,hydravion
+océan,avion,hydravion
+avion,lac,hydravion
+eau,avion,hydravion
+poisson,licorne,narval
+océan,licorne,narval
+mer,licorne,narval
+eau,licorne,narval
+licorne,requin,narval
+licorne,espadon,narval
+licorne,poisson volant,narval
+bateau à vapeur,iceberg,titanic
+bateau,iceberg,titanic
+iceberg,légende,titanic
+bateau à vapeur,légende,titanic
+lave,froid,obsidienne
+lave,verre,obsidienne
+cadavre,pyramide,momie
+pyramide,tissu,momie
+cadavre,tissu,momie
+humain,pyramide,momie
+papier,or,argent
+diamant,papier,argent
+papier,banque,argent
+oiseau,poisson,poisson volant
+ciel,poisson,poisson volant
+air,poisson,poisson volant
+armure,voiture,char d'assaut
+arme,voiture,char d'assaut
+métal,voiture,char d'assaut
+acier,voiture,char d'assaut
+planète,planète,système solaire
+soleil,planète,système solaire
+soleil,contenant,système solaire
+planète,contenant,système solaire
+mars,contenant,système solaire
+mercure,contenant,système solaire
+vénus,contenant,système solaire
+jupiter,contenant,système solaire
+saturne,contenant,système solaire
+avion,papier,avion en papier
+fruit,singe,banane
+pierre,sable,grès
+sable,roche,grès
+terre,sable,grès
+oiseau,pirate,perroquet
+oiseau,navire pirate,perroquet
+pirate,pigeon,perroquet
+pigeon,navire pirate,perroquet
+froid,dioxyde de carbone,glace carbonique
+glace,dioxyde de carbone,glace carbonique
+outil,ampoule,lampe torche
+humain,lampe,lampe torche
+outil,lampe,lampe torche
+herbe,brouillard,rosée
+plante,brouillard,rosée
+arbre,brouillard,rosée
+herbe,aube,rosée
+plante,aube,rosée
+arbre,aube,rosée
+eau,aube,rosée
+brouillard,aube,rosée
+bois,cheval,cheval de troie
+cheval,machine,cheval de troie
+cheval,statue,cheval de troie
+plante,chat,herbe à chat
+herbe,chat,herbe à chat
+chat,fleur,herbe à chat
+lame,docteur,scalpel
+lame,hôpital,scalpel
+lame,ambulance,scalpel
+épée,docteur,scalpel
+épée,hôpital,scalpel
+épée,ambulance,scalpel
+roue,snowboard,skateboard
+roue,skieur,skateboard
+roue,masque de ski,skateboard
+horloge,son,réveil
+horloge,aube,réveil
+horloge,cloche,réveil
+son,montre,réveil
+montre,aube,réveil
+montre,cloche,réveil
+eau,arme,pistolet à eau
+arme,ruisseau,pistolet à eau
+arme,flaque,pistolet à eau
+électricité,moulin à vent,éolienne
+moulin à vent,machine,éolienne
+électricien,moulin à vent,éolienne
+vent,électricité,éolienne
+cochon,argent,tirelire
+poterie,cochon,tirelire
+cochon,or,tirelire
+arbre,lamantin,paresseux
+feu de camp,sucre,chamallows
+mer,chien,phoque
+océan,chien,phoque
+chien,arctique,husky
+chien,lac,phoque
+eau,chien,phoque
+lame,avion,hélicoptère
+moulin à vent,avion,hélicoptère
+avion,éolienne,hélicoptère
+lame,hydravion,hélicoptère
+moulin à vent,hydravion,hélicoptère
+hydravion,éolienne,hélicoptère
+eau,feuille,thé
+humain,feuille,thé
+feuille,chaleur,thé
+herbe,sandwich,pique-nique
+sandwich,plage,pique-nique
+sandwich,tissu,pique-nique
+sandwich,pelouse,pique-nique
+sandwich,jardin,pique-nique
+oiseau,feuille,paon
+oiseau,double arc-en-ciel,paon
+oiseau,arc-en-ciel,paon
+plante,amour,rose
+amour,fleur,rose
+lame,fleur,rose
+plante,lame,rose
+plante,jardin,fleur
+herbe,jardin,fleur
+herbe,graine,fleur
+jardin,graine,fleur
+plante,arc-en-ciel,fleur
+plante,double arc-en-ciel,fleur
+herbe,arc-en-ciel,fleur
+herbe,double arc-en-ciel,fleur
+oiseau,fleur,colibri
+hibou,fleur,colibri
+pigeon,fleur,colibri
+mouette,fleur,colibri
+oiseau,jardin,colibri
+hibou,jardin,colibri
+jardin,pigeon,colibri
+jardin,mouette,colibri
+oiseau,petit,colibri
+oiseau,abeille,colibri
+oiseau,papillon,colibri
+lézard,arc-en-ciel,caméléon
+lézard,double arc-en-ciel,caméléon
+arc-en-ciel,serpent,caméléon
+double arc-en-ciel,serpent,caméléon
+tortue,arc-en-ciel,caméléon
+tortue,double arc-en-ciel,caméléon
+poulet,animal,renard
+poulet,loup,renard
+poulet,chien,renard
+loup,poulailler,renard
+animal,poulailler,renard
+chien,poulailler,renard
+animal,cochon,sanglier
+forêt,cochon,sanglier
+cochon,colline,sanglier
+pompier,voiture,camion de pompiers
+pompier,chariot,camion de pompiers
+feu,voiture,camion de pompiers
+feu,chariot,camion de pompiers
+voiture,extincteur,camion de pompiers
+chariot,extincteur,camion de pompiers
+humain,serpent,méduse
+serpent,légende,méduse
+serpent,histoire,méduse
+serpent,héros,méduse
+oiseau,écureuil,écureuil volant
+écureuil,colibri,écureuil volant
+écureuil,pigeon,écureuil volant
+mouette,écureuil,écureuil volant
+air,écureuil,écureuil volant
+avion,écureuil,écureuil volant
+écureuil,hydravion,écureuil volant
+écureuil,hélicoptère,écureuil volant
+bois,mur,clôture
+bois,champ,clôture
+champ,mur,clôture
+herbe,mur,clôture
+jardin,mur,haie
+bois,jardin,clôture
+électricité,voiture,voiture électrique
+électricité,chariot,voiture électrique
+voiture,éolienne,voiture électrique
+chariot,éolienne,voiture électrique
+cellule solaire,voiture,voiture électrique
+cellule solaire,chariot,voiture électrique
+terre,oiseau,autruche
+sable,oiseau,autruche
+oiseau,grand,autruche
+lait,crème glacée,milk-shake
+crème glacée,yaourt,milk-shake
+eau,crème glacée,milk-shake
+papier,terrain,carte
+papier,colline,carte
+montagne,papier,carte
+papier,chaîne de montagnes,carte
+papier,continent,carte
+océan,papier,carte
+mer,papier,carte
+papier,lac,carte
+papier,rivière,carte
+papier,ville,carte
+papier,village,carte
+outil,herbe,tondeuse
+électricité,faux,tondeuse
+faux,hélicoptère,tondeuse
+faux,moulin à vent,tondeuse
+champ,hélicoptère,tondeuse
+outil,faux,tondeuse
+faux,machine,tondeuse
+herbe,machine,tondeuse
+faux,mouvement,tondeuse
+bois,fromage,piège à souris
+métal,fromage,piège à souris
+acier,fromage,piège à souris
+lame,souris,piège à souris
+nuage,plante,coton
+plante,tissu,coton
+plante,fil,coton
+plante,laine,coton
+plante,mouton,coton
+outil,coton,fil
+coton,coton,fil
+roue,coton,fil
+coton,machine,fil
+fil,machine,machine à coudre
+outil,fil,aiguille
+roue,fil,tissu
+maison,or,banque
+gratte-ciel,or,banque
+maison,coffre-fort,banque
+gratte-ciel,coffre-fort,banque
+maison,argent,banque
+gratte-ciel,argent,banque
+ville,or,banque
+ville,coffre-fort,banque
+ville,argent,banque
+argent,contenant,banque
+maison,coffre,banque
+pierre,épée,excalibur
+épée,légende,excalibur
+épée,histoire,excalibur
+épée,monarque,excalibur
+épée,lac,excalibur
+épée,conte de fées,excalibur
+glace,jus,glace à l'eau
+froid,jus,glace à l'eau
+bois,jus,glace à l'eau
+neige,jus,glace à l'eau
+oiseau,bois,pic-vert
+oiseau,forêt,pic-vert
+bois,sorcier,baguette
+épée,sorcier,baguette
+outil,sorcier,baguette
+crayon,sorcier,baguette
+voilier,pirate,navire pirate
+bateau,pirate,navire pirate
+machine à vapeur,pirate,navire pirate
+pirate,contenant,navire pirate
+maison,pirate,navire pirate
+ordinateur,souris,souris d'ordinateur
+animal,ordinateur,souris d'ordinateur
+œuf,farine,pâtes
+lame,étoile,shuriken
+épée,étoile,shuriken
+métal,étoile,shuriken
+acier,étoile,shuriken
+lame,ninja,katana
+humain,shuriken,ninja
+cheval,cuir,selle
+outil,cheval,selle
+cheval,tissu,selle
+papier,musique,partition
+musique,livre,partition
+pâte,huile,donut
+huile,pâte à cookie,donut
+roue,pâte,donut
+roue,pâte à cookie,donut
+bois,poisson,canne à pêche
+poisson,fil électrique,canne à pêche
+bois,espadon,canne à pêche
+fil électrique,espadon,canne à pêche
+outil,piranha,canne à pêche
+bois,piranha,canne à pêche
+fil électrique,piranha,canne à pêche
+poisson,fil,canne à pêche
+espadon,fil,canne à pêche
+piranha,fil,canne à pêche
+œuf,huile,mayonnaise
+papier,ciseaux,confettis
+sorcier,balai,sorcière
+humain,balai,sorcière
+balai,légende,sorcière
+histoire,balai,sorcière
+balai,magie,sorcière
+balai,chaudron,sorcière
+chaudron,légende,sorcière
+histoire,chaudron,sorcière
+os,os,squelette
+cadavre,os,squelette
+animal,fil,araignée
+animal,toile d'araignée,araignée
+animal,filet,araignée
+fil,araignée,toile d'araignée
+coton,araignée,toile d'araignée
+tissu,araignée,toile d'araignée
+araignée,filet,toile d'araignée
+cimetière,nuit,fantôme
+tombe,nuit,fantôme
+nuit,pierre tombale,fantôme
+nuit,château,fantôme
+cimetière,histoire,fantôme
+cimetière,légende,fantôme
+tombe,légende,fantôme
+tombe,histoire,fantôme
+pierre tombale,légende,fantôme
+pierre tombale,histoire,fantôme
+nuit,histoire,fantôme
+nuit,légende,fantôme
+champ,fermier,légume
+forêt,fermier,légume
+plante,fermier,légume
+plante,champ,légume
+plante,domestication,légume
+champ,légume,citrouille
+fermier,légume,citrouille
+légume,jack-o-lantern,citrouille
+plante,jack-o-lantern,citrouille
+verre,sorcière,boule de cristal
+verre,sorcier,boule de cristal
+verre,magie,boule de cristal
+sorcière,boule à neige,boule de cristal
+sorcier,boule à neige,boule de cristal
+boule à neige,magie,boule de cristal
+feu,citrouille,jack-o-lantern
+citrouille,bougie,jack-o-lantern
+lumière,citrouille,jack-o-lantern
+nuit,citrouille,jack-o-lantern
+fantôme,citrouille,jack-o-lantern
+squelette,citrouille,jack-o-lantern
+squelette,légume,jack-o-lantern
+fantôme,légume,jack-o-lantern
+nuit,légume,jack-o-lantern
+animal,fleur,abeille
+animal,jardin,papillon
+arc-en-ciel,animal,papillon
+double arc-en-ciel,animal,papillon
+maison,abeille,ruche
+arbre,abeille,ruche
+forêt,abeille,ruche
+mur,abeille,ruche
+bois,abeille,ruche
+abeille,contenant,ruche
+fleur,abeille,miel
+abeille,ruche,miel
+temps,abeille,miel
+ruche,apiculteur,miel
+mur,ruche,cire
+lame,ruche,cire
+épée,ruche,cire
+outil,ruche,cire
+fil,cire,bougie
+feu,cire,bougie
+lumière,cire,bougie
+lampe torche,cire,bougie
+lampe,cire,bougie
+étang,fleur,nénuphar
+fleur,flaque,nénuphar
+fleur,lac,nénuphar
+fleur,ruisseau,nénuphar
+cheval,rivière,hippopotame
+vie,bois,pinocchio
+golem,histoire,pinocchio
+bois,histoire,pinocchio
+papier,cadeau,papier cadeau
+sapin de noël,papier,papier cadeau
+papier,chaussette de noël,papier cadeau
+papier,père noël,papier cadeau
+humain,vache,minotaure
+vache,loup-garou,minotaure
+vache,histoire,minotaure
+vache,légende,minotaure
+plante,poterie,vase
+poterie,fleur,vase
+rose,contenant,vase
+poterie,rose,vase
+rose,bouteille,vase
+fleur,bouteille,vase
+plante,bouteille,vase
+maison,espace,station spatiale
+espace,mur,station spatiale
+espace,village,station spatiale
+maison,atmosphère,station spatiale
+atmosphère,mur,station spatiale
+atmosphère,village,station spatiale
+cendre,huile,savon
+cendre,cire,savon
+huile,cire,savon
+argile,cire,savon
+argile,huile,savon
+eau,statue,fontaine
+statue,ruisseau,fontaine
+métal,fil,aiguille
+acier,fil,aiguille
+bois,cuir,tambour
+bois,tissu,tente
+bois,musique,tambour
+lait,farine,pâte à gâteau
+farine,lait de coco,pâte à gâteau
+neige,moto,motoneige
+neige,voiture,motoneige
+glacier,moto,motoneige
+voiture,glacier,motoneige
+glace,moto,motoneige
+glace,voiture,motoneige
+animal,navire pirate,rat
+voilier,animal,rat
+souris,navire pirate,rat
+voilier,souris,rat
+souris,ville,rat
+souris,gratte-ciel,rat
+souris,village,rat
+souris,grand,rat
+lion,statue,sphinx
+désert,statue,sphinx
+statue,pyramide,sphinx
+pierre,lion,sphinx
+jus,sucre,confiture
+fruit,machine,confiture
+fruit,jus,confiture
+jus,machine,confiture
+fruit,chaleur,confiture
+fromage,hamburger,cheeseburger
+fromage,sandwich,cheeseburger
+oiseau,épouvantail,corbeau
+oiseau,champ,corbeau
+épouvantail,pigeon,corbeau
+champ,pigeon,corbeau
+hibou,épouvantail,corbeau
+champ,hibou,corbeau
+épouvantail,colibri,corbeau
+champ,colibri,corbeau
+arme,électricité,taser
+électricité,arc,taser
+énergie,arme,taser
+énergie,arc,taser
+arme,fil électrique,taser
+poudre à canon,navire pirate,canon
+poudre à canon,château,canon
+arme,château,canon
+arme,navire pirate,canon
+verre,lame,mixeur
+lame,électricité,mixeur
+lame,moulin à vent,mixeur
+lame,éolienne,mixeur
+lame,mouvement,mixeur
+balle,armure,gilet pare-balles
+arme,armure,gilet pare-balles
+outil,foin,fourche
+métal,foin,fourche
+acier,foin,fourche
+fusée,alien,ovni
+avion,alien,ovni
+alien,vaisseau spatial,ovni
+alien,station spatiale,ovni
+ciel,alien,ovni
+alien,contenant,ovni
+pâte,bougie,gâteau
+donut,bougie,gâteau
+pain,sucre,gâteau
+métal,feu de camp,barbecue
+acier,feu de camp,barbecue
+feu de camp,jardin,barbecue
+feu de camp,viande,barbecue
+eau,humain,nageur
+humain,lunettes de natation,nageur
+humain,étang,nageur
+humain,piscine,nageur
+humain,canne à pêche,pêcheur
+marin,canne à pêche,pêcheur
+fermier,maison,ferme
+fermier,grange,ferme
+maison,grange,ferme
+fermier,contenant,ferme
+maison,tracteur,ferme
+temps,château,ruines
+temps,maison,ruines
+temps,village,ruines
+temps,ville,ruines
+temps,gratte-ciel,ruines
+temps,ferme,ruines
+temps,hôpital,ruines
+viande,barbecue,steak
+feu,vache,steak
+vache,barbecue,steak
+feu,viande,steak
+avion,espace,vaisseau spatial
+métal,espace,vaisseau spatial
+acier,espace,vaisseau spatial
+espace,navire pirate,vaisseau spatial
+bateau,espace,vaisseau spatial
+bateau à vapeur,espace,vaisseau spatial
+voiture,espace,vaisseau spatial
+astronaute,contenant,vaisseau spatial
+dinosaure,ville,kaiju
+dinosaure,gratte-ciel,kaiju
+dinosaure,légende,kaiju
+dinosaure,histoire,nessie
+métal,cheval,fer à cheval
+acier,cheval,fer à cheval
+eau,dioxyde de carbone,soda
+jus,dioxyde de carbone,soda
+dioxyde de carbone,thé,soda
+fermier,voiture,tracteur
+champ,voiture,tracteur
+fermier,chariot,tracteur
+champ,chariot,tracteur
+vache,voiture,tracteur
+vache,chariot,tracteur
+animal,étang,grenouille
+œuf,étang,grenouille
+œuf,flaque,grenouille
+animal,flaque,grenouille
+humain,lettre,facteur
+humain,journal,facteur
+lettre,boîte aux lettres,facteur
+sang,tissu,bandage
+épée,tissu,bandage
+lame,tissu,bandage
+bois,maison,cabane en rondins
+voiture,voiture,bus
+train,voiture,bus
+voiture,ville,bus
+voiture,grand,bus
+montagne,mouton,alpaga
+mouton,chaîne de montagnes,alpaga
+mouton,bouquetin,alpaga
+fil,fil,corde
+fil électrique,fil,corde
+outil,fil électrique,corde
+outil,voilier,corde
+outil,navire pirate,corde
+outil,bateau,corde
+eau,eau,flaque
+étang,petit,flaque
+fromage,toast,croque-monsieur
+air,dinosaure,ptérosaure
+ciel,dinosaure,ptérosaure
+avion,dinosaure,ptérosaure
+oiseau,dinosaure,ptérosaure
+dinosaure,aigle,ptérosaure
+dinosaure,vautour,ptérosaure
+neige,boule de cristal,boule à neige
+bonhomme de neige,boule de cristal,boule à neige
+boule de neige,boule de cristal,boule à neige
+boule de cristal,motoneige,boule à neige
+père noël,boule de cristal,boule à neige
+sapin de noël,boule de cristal,boule à neige
+chaussette de noël,boule de cristal,boule à neige
+blizzard,boule de cristal,boule à neige
+glace,boule de cristal,boule à neige
+froid,boule de cristal,boule à neige
+verre,neige,boule à neige
+verre,bonhomme de neige,boule à neige
+verre,boule de neige,boule à neige
+verre,motoneige,boule à neige
+verre,père noël,boule à neige
+verre,sapin de noël,boule à neige
+verre,chaussette de noël,boule à neige
+verre,blizzard,boule à neige
+feu,arme,lance-flammes
+volcan,arme,lance-flammes
+feu de camp,arme,lance-flammes
+montagne,rivière,cascade
+rivière,chaîne de montagnes,cascade
+rivière,colline,cascade
+montagne,lac,cascade
+chaîne de montagnes,lac,cascade
+lac,colline,cascade
+oxygène,oxygène,ozone
+électricité,oxygène,ozone
+air,électricité,ozone
+herbe,animal,fourmi
+herbe,araignée,fourmi
+eau,arc-en-ciel,peinture
+eau,double arc-en-ciel,peinture
+eau,crayon,peinture
+poterie,arc-en-ciel,peinture
+outil,arc-en-ciel,peinture
+poterie,double arc-en-ciel,peinture
+outil,double arc-en-ciel,peinture
+arc-en-ciel,liquide,peinture
+double arc-en-ciel,liquide,peinture
+crayon,liquide,peinture
+pirate,carte,carte au trésor
+carte,navire pirate,carte au trésor
+carte,trésor,carte au trésor
+île,carte,carte au trésor
+pirate,carte au trésor,trésor
+navire pirate,carte au trésor,trésor
+île,carte au trésor,trésor
+marin,carte au trésor,trésor
+métal,outil,marteau
+acier,outil,marteau
+pierre,outil,marteau
+outil,roche,marteau
+outil,pic-vert,marteau
+montagne,montagne,chaîne de montagnes
+montagne,continent,chaîne de montagnes
+arbre,famille,arbre généalogique
+arbre,village,arbre généalogique
+temps,famille,arbre généalogique
+maison,voiture,garage
+maison,bus,garage
+temps,pain,moisissure
+pain,bactérie,moisissure
+bactérie,légume,moisissure
+fruit,bactérie,moisissure
+temps,légume,moisissure
+temps,fruit,moisissure
+maison,pain,boulangerie
+maison,boulanger,boulangerie
+maison,donut,boulangerie
+maison,gâteau,boulangerie
+pain,ville,boulangerie
+boulanger,ville,boulangerie
+ville,donut,boulangerie
+ville,gâteau,boulangerie
+pain,village,boulangerie
+boulanger,village,boulangerie
+village,donut,boulangerie
+village,gâteau,boulangerie
+boulanger,contenant,boulangerie
+voiture,crème glacée,camion de glaces
+crème glacée,bus,camion de glaces
+crème glacée,chariot,camion de glaces
+humain,jardin,jardinier
+fermier,jardin,jardinier
+explosion,étoile,supernova
+explosion,soleil,supernova
+explosion,galaxie,supernova
+explosion,espace,supernova
+chien,internet,doge
+chien,ordinateur,doge
+volcan,bague,l'anneau unique
+bague,magie,l'anneau unique
+tortue,ninja,tortue ninja
+tortue,shuriken,tortue ninja
+tortue,katana,tortue ninja
+vie,pâte,bonhomme en pain d'épices
+pâte,magie,bonhomme en pain d'épices
+vie,cookie,bonhomme en pain d'épices
+cookie,magie,bonhomme en pain d'épices
+histoire,cookie,bonhomme en pain d'épices
+vie,pâte à cookie,bonhomme en pain d'épices
+pâte à cookie,magie,bonhomme en pain d'épices
+histoire,pâte à cookie,bonhomme en pain d'épices
+pâte,histoire,bonhomme en pain d'épices
+maison,bonhomme en pain d'épices,maison en pain d'épices
+maison,pâte,maison en pain d'épices
+maison,pâte à cookie,maison en pain d'épices
+maison,cookie,maison en pain d'épices
+outil,lunettes,lunettes de sécurité
+explosion,lunettes,lunettes de sécurité
+ingénieur,lunettes,lunettes de sécurité
+lunettes,gilet pare-balles,lunettes de sécurité
+armure,lunettes,lunettes de sécurité
+foin,foin,botte de foin
+foin,tracteur,botte de foin
+grange,foin,botte de foin
+foin,machine,botte de foin
+ange,musique,harpe
+ange,musicien,harpe
+fil électrique,ange,harpe
+fil électrique,musique,harpe
+papier,cookie,cookie de fortune
+papier,pâte à cookie,cookie de fortune
+papier,bonhomme en pain d'épices,cookie de fortune
+poulet,os,aile de poulet
+poulet,barbecue,aile de poulet
+farine,papier,recette
+viande,papier,recette
+papier,boulanger,recette
+papier,boulangerie,recette
+papier,légume,recette
+fruit,papier,recette
+farine,journal,recette
+viande,journal,recette
+journal,boulanger,recette
+journal,boulangerie,recette
+journal,légume,recette
+fruit,journal,recette
+papier,cuisinier,recette
+huile,légume,frites
+huile,pomme de terre,frites
+feu,pomme de terre,frites
+bois,crayon,règle
+eau,aile de poulet,soupe de poulet
+poulet,liquide,soupe de poulet
+aile de poulet,liquide,soupe de poulet
+glace,thé,thé glacé
+froid,thé,thé glacé
+viande,dinosaure,tyrannosaure rex
+sang,dinosaure,tyrannosaure rex
+dinosaure,monarque,tyrannosaure rex
+eau,étang,lac
+étang,grand,lac
+mer,petit,lac
+étang,étang,lac
+œuf,canard,caneton
+oiseau,palmier,toucan
+palmier,mouette,toucan
+palmier,pigeon,toucan
+palmier,hibou,toucan
+fil électrique,lumière,fibre optique
+lumière,corde,fibre optique
+lumière,internet,fibre optique
+outil,docteur,stéthoscope
+docteur,tambour,stéthoscope
+docteur,son,stéthoscope
+outil,son,stéthoscope
+outil,hôpital,stéthoscope
+fromage,pâtes,macaroni au fromage
+lac,légende,nessie
+histoire,lac,nessie
+pain,banane,pain à la banane
+pâte,banane,pain à la banane
+avion,robot,drone
+robot,hélicoptère,drone
+robot,avion en papier,drone
+robot,hydravion,drone
+viande,soleil,viande séchée
+soleil,steak,viande séchée
+viande,chaleur,viande séchée
+steak,chaleur,viande séchée
+histoire,monarque,conte de fées
+histoire,château,conte de fées
+chevalier,histoire,conte de fées
+dragon,histoire,conte de fées
+licorne,histoire,conte de fées
+plante,mur,lierre
+roue,souris,hamster
+souris,domestication,hamster
+rat,domestication,hamster
+roue,rat,hamster
+montagne,chèvre,bouquetin
+chèvre,chaîne de montagnes,bouquetin
+bonhomme de neige,légume,carotte
+soleil,bonhomme de neige,carotte
+herbe,légume,carotte
+jardin,légume,carotte
+docteur,moisissure,pénicilline
+moisissure,science,pénicilline
+idée,moisissure,pénicilline
+hôpital,moisissure,pénicilline
+électricité,balai,aspirateur
+balai,machine,aspirateur
+montagne,histoire,yéti
+histoire,chaîne de montagnes,yéti
+glacier,histoire,yéti
+antarctique,histoire,yéti
+montagne,légende,yéti
+chaîne de montagnes,légende,yéti
+glacier,légende,yéti
+antarctique,légende,yéti
+électricité,antarctique,aurore polaire
+ciel,antarctique,aurore polaire
+ciel,électricité,aurore polaire
+électricité,arctique,aurore polaire
+ciel,arctique,aurore polaire
+arbre,poterie,bonsaï
+arbre,ciseaux,bonsaï
+arbre,fil électrique,bonsaï
+feu,dioxyde de carbone,extincteur
+pression,dioxyde de carbone,extincteur
+métal,dioxyde de carbone,extincteur
+acier,dioxyde de carbone,extincteur
+chaudière,dioxyde de carbone,extincteur
+jardin,statue,gnome
+jardin,histoire,gnome
+jardin,conte de fées,gnome
+jardin,légende,gnome
+pression,pierre,granit
+pression,roche,granit
+plante,clôture,haie
+feuille,clôture,haie
+jardin,clôture,haie
+mur,feuille,haie
+verre,bactérie,microscope
+bactérie,lunettes,microscope
+bactérie,lunettes de sécurité,microscope
+outil,lentille,microscope
+bactérie,lentille,microscope
+rouille,planète,mars
+désert,planète,mars
+robot,aspirateur,robot aspirateur
+robot,balai,robot aspirateur
+ordinateur,aspirateur,robot aspirateur
+ordinateur,balai,robot aspirateur
+fruit,mixeur,smoothie
+fruit,glace,smoothie
+fruit,froid,smoothie
+acier,laine,paille de fer
+métal,laine,paille de fer
+fil électrique,laine,paille de fer
+arc-en-ciel,crayon,crayon de couleur
+double arc-en-ciel,crayon,crayon de couleur
+arc-en-ciel,cire,crayon de couleur
+double arc-en-ciel,cire,crayon de couleur
+crayon,peinture,crayon de couleur
+cire,peinture,crayon de couleur
+ingénieur,montagne,tunnel
+ingénieur,chaîne de montagnes,tunnel
+ingénieur,colline,tunnel
+train,montagne,tunnel
+train,chaîne de montagnes,tunnel
+train,colline,tunnel
+montagne,grotte,tunnel
+colline,grotte,tunnel
+chaîne de montagnes,grotte,tunnel
+sable,marais,sables mouvants
+pilote,tissu,parachute
+pilote,parapluie,parachute
+avion,tissu,parachute
+avion,parapluie,parachute
+ciel,parapluie,parachute
+atmosphère,parapluie,parachute
+neige,chien,husky
+glace,chien,husky
+antarctique,chien,husky
+blizzard,chien,husky
+chien,glacier,husky
+train,parc,montagnes russes
+voiture,parc,montagnes russes
+charrette,parc,montagnes russes
+chariot,parc,montagnes russes
+lame,crayon,taille-crayon
+crayon,mixeur,taille-crayon
+épée,crayon,taille-crayon
+aiguille,machine,machine à coudre
+électricité,aiguille,machine à coudre
+robot,aiguille,machine à coudre
+électricité,fil,machine à coudre
+robot,fil,machine à coudre
+moulin à vent,chevalier,don quichotte
+moulin à vent,histoire,don quichotte
+moulin à vent,légende,don quichotte
+moulin à vent,héros,don quichotte
+métal,argent,coffre-fort
+acier,argent,coffre-fort
+métal,or,coffre-fort
+acier,or,coffre-fort
+arme,contenant,coffre-fort
+or,contenant,coffre-fort
+sucre,confettis,vermicelles
+arc-en-ciel,sucre,vermicelles
+double arc-en-ciel,sucre,vermicelles
+sucre,peinture,vermicelles
+métal,fil électrique,chaîne
+acier,fil électrique,chaîne
+feu de camp,tissu,signal de fumée
+fumée,tissu,signal de fumée
+fumée,lettre,signal de fumée
+vache,corde,lasso
+cheval,corde,lasso
+cochon,corde,lasso
+sanglier,corde,lasso
+mouton,corde,lasso
+chèvre,corde,lasso
+lune,papillon,papillon de nuit
+nuit,papillon,papillon de nuit
+papillon,bougie,papillon de nuit
+lumière,papillon,papillon de nuit
+lampe,papillon,papillon de nuit
+lampe torche,papillon,papillon de nuit
+métal,sorcière,chaudron
+acier,sorcière,chaudron
+foyer,sorcière,chaudron
+feu de camp,sorcière,chaudron
+métal,poterie,chaudron
+acier,poterie,chaudron
+maison,tissu,tente
+village,tissu,tente
+mur,tissu,tente
+vapeur,fleur,parfum
+alcool,fleur,parfum
+eau,rose,parfum
+vapeur,rose,parfum
+alcool,rose,parfum
+eau,tournesol,parfum
+vapeur,tournesol,parfum
+tournesol,alcool,parfum
+outil,bouquetin,cachemire
+fil,bouquetin,cachemire
+tissu,bouquetin,cachemire
+ciseaux,bouquetin,cachemire
+laine,bouquetin,cachemire
+eau,idée,liquide
+eau,science,liquide
+énergie,solide,liquide
+feu,idée,chaleur
+lave,philosophie,chaleur
+air,énergie,chaleur
+terre,idée,solide
+terre,science,solide
+air,idée,gaz
+air,science,gaz
+énergie,liquide,gaz
+univers,philosophie,grand
+galaxie,philosophie,grand
+amas de galaxies,philosophie,grand
+système solaire,philosophie,grand
+soleil,philosophie,grand
+planète,philosophie,grand
+amas de galaxies,amas de galaxies,univers
+espace,contenant,univers
+amas de galaxies,contenant,univers
+galaxie,galaxie,amas de galaxies
+galaxie,contenant,amas de galaxies
+étang,mouvement,ruisseau
+grand,ruisselet,ruisseau
+rivière,petit,ruisseau
+flaque,mouvement,ruisselet
+ruisseau,petit,ruisselet
+vent,science,mouvement
+vent,idée,mouvement
+vent,philosophie,mouvement
+tornade,science,mouvement
+tornade,philosophie,mouvement
+ruisseau,science,mouvement
+ruisseau,philosophie,mouvement
+rivière,philosophie,mouvement
+rivière,science,mouvement
+bactérie,philosophie,petit
+oxygène,philosophie,petit
+dioxyde de carbone,philosophie,petit
+ozone,philosophie,petit
+caillou,philosophie,petit
+ruisselet,philosophie,petit
+fourmi,philosophie,petit
+araignée,philosophie,petit
+abeille,philosophie,petit
+confettis,philosophie,petit
+scorpion,philosophie,petit
+hippocampe,philosophie,petit
+terre,vie,sol
+terre,matière organique,sol
+terrain,matière organique,sol
+pierre,petit,caillou
+terre,petit,caillou
+petit,roche,caillou
+grand,caillou,roche
+petit,rocher,roche
+caillou,caillou,roche
+grand,roche,rocher
+petit,colline,rocher
+roche,roche,rocher
+pierre,roche,rocher
+terre,roche,rocher
+pierre,grand,rocher
+grand,rocher,colline
+montagne,petit,colline
+terre,rocher,colline
+pierre,rocher,colline
+rocher,rocher,colline
+sol,sol,terrain
+grand,sol,terrain
+terre,terre,terrain
+terre,pierre,terrain
+petit,continent,terrain
+grand,terrain,continent
+terrain,terrain,continent
+chaîne de montagnes,chaîne de montagnes,continent
+terre,terrain,continent
+pierre,matière organique,minéral
+roche,matière organique,minéral
+rocher,matière organique,minéral
+colline,matière organique,minéral
+montagne,matière organique,minéral
+vie,mort,matière organique
+vie,science,matière organique
+bactérie,mort,matière organique
+cadavre,science,matière organique
+vent,petit,rafale
+air,petit,rafale
+air,chaleur,tiédeur
+humain,chaleur,tiédeur
+air,froid,frisson
+humain,froid,frisson
+humain,glace,frisson
+eau,air,brume
+air,vapeur,brume
+air,pluie,brume
+étoile,science,plasma
+soleil,science,plasma
+pression,chaleur,plasma
+chaleur,chaleur,plasma
+océan,mouvement,courant
+mer,mouvement,courant
+océan,chaleur,courant
+mer,chaleur,courant
+océan,froid,arctique
+mer,froid,arctique
+océan,science,courant
+mer,science,courant
+océan,tornade,ouragan
+mer,tornade,ouragan
+plante,pollen,graine
+abeille,pollen,graine
+poussière,plante,pollen
+vent,plante,pollen
+poussière,fleur,pollen
+lave,océan,soupe primordiale
+lave,mer,soupe primordiale
+océan,planète,soupe primordiale
+terre,océan,soupe primordiale
+mer,planète,soupe primordiale
+terre,mer,soupe primordiale
+tempête,électricité,éclair
+pluie,électricité,éclair
+énergie,tempête,éclair
+énergie,nuage,éclair
+énergie,pluie,éclair
+tempête,terrain,éclair
+temps,vie,mort
+cadavre,philosophie,mort
+squelette,philosophie,mort
+tombe,philosophie,mort
+cimetière,philosophie,mort
+terre,marteau,minerai
+marteau,roche,minerai
+marteau,colline,minerai
+montagne,marteau,minerai
+humain,animal,domestication
+animal,science,domestication
+fermier,science,domestication
+terre,métal,charrue
+métal,champ,charrue
+terre,acier,charrue
+acier,champ,charrue
+terre,bois,charrue
+outil,champ,charrue
+temps,histoire,légende
+histoire,grand,légende
+histoire,histoire,légende
+histoire,conte de fées,légende
+temps,conte de fées,légende
+conte de fées,grand,légende
+planète,petit,mercure
+planète,chaleur,mercure
+nuage,planète,jupiter
+tempête,planète,jupiter
+planète,grand,jupiter
+planète,gaz,jupiter
+grand,saturne,jupiter
+bague,planète,saturne
+petit,jupiter,saturne
+outil,roue,machine
+outil,outil,machine
+chaudière,outil,machine
+chaudière,chaîne,machine
+outil,chaîne,machine
+outil,ingénieur,machine
+humain,fruit,cuisinier
+humain,légume,cuisinier
+humain,noix,cuisinier
+humain,poterie,potier
+humain,argile,potier
+humain,télescope,astronome
+humain,microscope,science
+humain,univers,science
+humain,idée,philosophie
+œuf,poulet,philosophie
+pêcheur,corde,filet
+poisson,corde,filet
+espadon,corde,filet
+canne à pêche,corde,filet
+poisson volant,corde,filet
+arbre,domestication,noix
+arbre,champ,noix
+bois,corde,arc
+bois,fil électrique,arc
+balle,bois,flèche
+bois,arc,flèche
+océan,arbre,corail
+mer,arbre,corail
+océan,fossile,corail
+mer,fossile,corail
+océan,os,corail
+mer,os,corail
+temps,nuit,aube
+animal,glace,ours polaire
+animal,arctique,ours polaire
+plante,étang,roseau
+plante,flaque,roseau
+herbe,flaque,roseau
+marais,herbe,roseau
+plante,marais,tourbe
+plante,rivière,roseau
+herbe,rivière,roseau
+maison,poulet,poulailler
+poulet,mur,poulailler
+poulet,grange,poulailler
+poulet,contenant,poulailler
+vie,arc-en-ciel,magie
+vie,double arc-en-ciel,magie
+énergie,sorcier,magie
+énergie,sorcière,magie
+humain,flûte,musicien
+humain,musique,musicien
+humain,partition,musicien
+humain,tambour,musicien
+humain,flûte de pan,musicien
+ciel,crépuscule,obscurité
+lumière,machine,projecteur
+humain,masque de ski,skieur
+pluie acide,planète,vénus
+planète,smog,vénus
+volcan,planète,vénus
+métal,son,cloche
+acier,son,cloche
+bois,son,cloche
+métal,marteau,cloche
+acier,marteau,cloche
+lame,chaleur,katana
+lame,shuriken,katana
+épée,shuriken,katana
+épée,ninja,katana
+terre,légume,pomme de terre
+forêt,ville,parc
+forêt,village,parc
+jardin,ville,parc
+jardin,village,parc
+herbe,ville,parc
+herbe,village,parc
+champ,ville,parc
+champ,village,parc
+lave,science,magma
+volcan,science,magma
+coffre-fort,philosophie,contenant
+poterie,philosophie,contenant
+maison,philosophie,contenant
+philosophie,boîte,contenant
+philosophie,bouteille,contenant
+philosophie,seau,contenant
+air,contenant,bouteille de plongée
+atmosphère,contenant,bouteille de plongée
+oxygène,contenant,bouteille de plongée
+humain,bouteille de plongée,plongeur
+nageur,bouteille de plongée,plongeur
+océan,bouteille de plongée,plongeur
+mer,bouteille de plongée,plongeur
+lac,bouteille de plongée,plongeur
+électricité,contenant,batterie
+énergie,contenant,batterie
+électricité,minéral,batterie
+électricité,minerai,batterie
+herbe,contenant,pelouse
+maison,herbe,pelouse
+champ,tondeuse,pelouse
+herbe,tondeuse,pelouse
+machine,pétrole,moteur à combustion
+machine à vapeur,pétrole,moteur à combustion
+roue,pétrole,moteur à combustion
+explosion,machine,moteur à combustion
+explosion,machine à vapeur,moteur à combustion
+pression,fossile,pétrole
+temps,fossile,pétrole
+fossile,liquide,pétrole
+eau,fossile,pétrole
+oiseau,contenant,cage à oiseaux
+oiseau,coffre-fort,cage à oiseaux
+oiseau,cage,cage à oiseaux
+outil,contenant,boîte à outils
+outil,coffre-fort,boîte à outils
+marteau,contenant,boîte à outils
+marteau,boîte,boîte à outils
+outil,boîte,boîte à outils
+règle,contenant,boîte à outils
+règle,boîte,boîte à outils
+paille de fer,contenant,boîte à outils
+paille de fer,boîte,boîte à outils
+chaîne,boîte,boîte à outils
+chaîne,contenant,boîte à outils
+train,contenant,gare de triage
+train,maison,gare de triage
+train,mur,gare de triage
+train,garage,gare de triage
+lait,contenant,bouteille
+eau,contenant,bouteille
+lait de coco,contenant,bouteille
+jus,contenant,bouteille
+huile,contenant,bouteille
+alcool,contenant,bouteille
+vin,contenant,bouteille
+bière,contenant,bouteille
+lait au chocolat,contenant,bouteille
+soda,contenant,bouteille
+parfum,contenant,bouteille
+liquide,contenant,bouteille
+blé,contenant,silo
+maison,blé,silo
+blé,grange,silo
+blé,mur,silo
+blé,ferme,silo
+blé,coffre-fort,silo
+blé,banque,silo
+farine,contenant,sac
+sel,contenant,sac
+lettre,contenant,sac
+maison,pompier,caserne de pompiers
+maison,camion de pompiers,caserne de pompiers
+pompier,terrain,caserne de pompiers
+pompier,village,caserne de pompiers
+pompier,ville,caserne de pompiers
+sang,contenant,poche de sang
+sang,sac,poche de sang
+sang,bouteille,poche de sang
+animal,contenant,zoo
+animal,cage,zoo
+métal,loup,cage
+acier,loup,cage
+loup,mur,cage
+métal,renard,cage
+acier,renard,cage
+mur,renard,cage
+métal,lion,cage
+acier,lion,cage
+mur,lion,cage
+hamster,contenant,cage
+maison,hamster,cage
+mur,hamster,cage
+maison,loup,grotte
+maison,lion,grotte
+maison,renard,grotte
+maison,chauve-souris,grotte
+chauve-souris,contenant,grotte
+loup,contenant,grotte
+lion,contenant,grotte
+renard,contenant,grotte
+avion,contenant,hangar
+maison,avion,hangar
+avion,mur,hangar
+avion,grange,hangar
+hydravion,contenant,hangar
+maison,hydravion,hangar
+mur,hydravion,hangar
+grange,hydravion,hangar
+hélicoptère,contenant,hangar
+maison,hélicoptère,hangar
+mur,hélicoptère,hangar
+grange,hélicoptère,hangar
+fusée,contenant,hangar
+maison,fusée,hangar
+mur,fusée,hangar
+grange,fusée,hangar
+vaisseau spatial,contenant,hangar
+maison,vaisseau spatial,hangar
+mur,vaisseau spatial,hangar
+grange,vaisseau spatial,hangar
+yaourt,contenant,seau
+rivière,bouteille,seau
+peinture,contenant,seau
+peinture,bouteille,seau
+aile de poulet,contenant,seau
+aile de poulet,boîte,seau
+pizza,contenant,boîte
+crayon,contenant,boîte
+cookie,contenant,boîte
+céréales,contenant,boîte
+donut,contenant,boîte
+gâteau,contenant,boîte
+crayon de couleur,contenant,boîte
+maison,moto,garage
+voiture,contenant,garage
+ambulance,contenant,garage
+moto,contenant,garage
+bus,contenant,garage
+voiture,mur,garage
+mur,moto,garage
+mur,bus,garage
+grange,voiture,garage
+grange,ambulance,garage
+grange,moto,garage
+grange,bus,garage
+maison,traîneau,garage
+traîneau,contenant,garage
+mur,traîneau,garage
+grange,traîneau,garage
+maison,voiture électrique,garage
+voiture électrique,contenant,garage
+mur,voiture électrique,garage
+grange,voiture électrique,garage
+maison,motoneige,garage
+motoneige,contenant,garage
+mur,motoneige,garage
+grange,motoneige,garage
+tracteur,contenant,garage
+mur,tracteur,garage
+grange,tracteur,garage
+maison,camping-car,garage
+camping-car,contenant,garage
+mur,camping-car,garage
+grange,camping-car,garage
+maison,camion de glaces,garage
+camion de glaces,contenant,garage
+mur,camion de glaces,garage
+grange,camion de glaces,garage
+livre,contenant,bibliothèque
+maison,livre,bibliothèque
+humain,bibliothèque,bibliothécaire
+balai,contenant,placard
+contenant,boîte à outils,placard
+parapluie,contenant,placard
+aspirateur,contenant,placard
+robot aspirateur,contenant,placard
+confiture,contenant,bocal
+confiture,bouteille,bocal
+verre,confiture,bocal
+confiture,seau,bocal
+maison,facteur,bureau de poste
+mur,facteur,bureau de poste
+facteur,contenant,bureau de poste
+maison,lettre,bureau de poste
+mur,lettre,bureau de poste
+lettre,facteur,bureau de poste
+lettre,boîte,boîte aux lettres
+facteur,boîte,boîte aux lettres
+métal,lettre,boîte aux lettres
+acier,lettre,boîte aux lettres
+bois,lettre,boîte aux lettres
+métal,facteur,boîte aux lettres
+acier,facteur,boîte aux lettres
+bois,facteur,boîte aux lettres
+maison,fourmi,fourmilière
+fourmi,contenant,fourmilière
+fourmi,colline,fourmilière
+terre,fourmi,fourmilière
+fourmi,terrain,fourmilière
+fourmi,sol,fourmilière
+smoothie,contenant,tasse
+thé,contenant,tasse
+milk-shake,contenant,tasse
+smoothie,bouteille,tasse
+thé,bouteille,tasse
+milk-shake,bouteille,tasse
+pression,marais,tourbe
+temps,marais,tourbe
+temps,herbe,tourbe
+air,sucre,barbe à papa
+sucre,fil,barbe à papa
+nuage,sucre,barbe à papa
+froid,yaourt,yaourt glacé
+glace,yaourt,yaourt glacé
+humain,or,alchimiste
+or,philosophie,alchimiste
+petit,alchimiste,petite alchimie
+flûte,flûte,flûte de pan
+lame,cuisinier,couteau
+épée,cuisinier,couteau
+bois,cuisinier,planche à découper
+verre,vif-argent,thermomètre
+outil,vif-argent,thermomètre
+ingénieur,vif-argent,thermomètre
+papillon,filet,filet à papillons
+abeille,filet,filet à papillons
+coffre-fort,grand,coffre
+fil,pâtes,spaghetti
+fil électrique,pâtes,spaghetti
+pâtes,corde,spaghetti
+fil électrique,gobelet,téléphone à ficelle
+fil,gobelet,téléphone à ficelle
+fil électrique,tasse,téléphone à ficelle
+fil,tasse,téléphone à ficelle
+papier,tasse,gobelet
+animal,aiguille,hérisson
+souris,aiguille,hérisson
+aiguille,rat,hérisson
+sucre,chaleur,caramel
+chaleur,sève,sirop d'érable
+sucre,sève,sirop d'érable
+arbre,lame,sève
+métal,liquide,vif-argent
+maison,lac,piscine
+maison,nageur,piscine
+aquarium,grand,piscine
+toile,peintre,tableau
+peinture,toile,tableau
+lame,pâte,emporte-pièce
+lame,pâte à cookie,emporte-pièce
+vent,surfeur,windsurfeur
+recette,recette,livre de cuisine
+livre,cuisinier,livre de cuisine
+animal,carotte,lapin
+lapin,lapin,lapin
+glace,statue,sculpture sur glace
+tissu,cuisinier,tablier
+boulanger,tissu,tablier
+voiture,montagne,téléphérique
+fil électrique,montagne,téléphérique
+voiture,chaîne de montagnes,téléphérique
+fil électrique,chaîne de montagnes,téléphérique
+montagne,corde,téléphérique
+corde,chaîne de montagnes,téléphérique
+vin,oxygène,vinaigre
+air,vin,vinaigre
+temps,vin,vinaigre
+humain,dinosaure,paléontologue
+humain,fossile,paléontologue
+dinosaure,science,paléontologue
+fossile,science,paléontologue
+humain,ruines,archéologue
+ruines,science,archéologue
+corde,forêt tropicale,liane
+fil,forêt tropicale,liane
+fil électrique,forêt tropicale,liane
+pluie,forêt,forêt tropicale
+docteur,aiguille,seringue
+outil,aiguille,seringue
+lune,voiture,rover lunaire
+lune,voiture électrique,rover lunaire
+verre,outil,lentille
+verre,ingénieur,lentille
+outil,jardinier,pelle
+lait au chocolat,chaleur,chocolat chaud
+chocolat,chaleur,chocolat chaud
+humain,ruche,apiculteur
+fermier,ruche,apiculteur
+humain,abeille,apiculteur
+fermier,abeille,apiculteur
+ferme,fourmi,élevage de fourmis
+fourmi,bocal,élevage de fourmis
+verre,fourmi,élevage de fourmis
+ferme,fourmilière,élevage de fourmis
+bocal,fourmilière,élevage de fourmis
+tissu,peinture,toile
+humain,peinture,peintre
+humain,toile,peintre
+humain,tableau,peintre
+beurre,noix,beurre de cacahuète
+pression,noix,beurre de cacahuète
+humain,katana,samouraï
+humain,snowboard,snowboardeur
+voiture,facteur,camion postal
+voiture,bureau de poste,camion postal
+voiture,lettre,camion postal
+feu,mur,pare-feu
+télescope,télescope,jumelles
+lunettes,lunettes,jumelles
+voiture,pelle,excavatrice
+grand,pelle,excavatrice
+petit,pelle,cuillère
+fourche,petit,fourchette
+maison,cuisinier,restaurant
+humain,machine à coudre,tailleur
+humain,aiguille,tailleur
+humain,fil,tailleur
+bois,vin,tonneau
+cerf-volant,grand,parapente
+tente,grand,cirque
+animal,tente,cirque
+ordinateur,petit,ordinateur portable
+petit,ordinateur portable,tablette
+petit,tablette,smartphone
+maison,cheminée,usine
+outil,maison,usine
+grand,cage à oiseaux,volière
+humain,livre,écrivain
+humain,crayon,écrivain

@@ -1,7 +1,7 @@
-a,b,result
+resource1,resource2,result
 ice,heat,water
 snow,heat,water
-fire,alcohol,fire
+fire,alcohol,sugar
 fire,coal,fire
 fire,mist,air
 water,heat,steam
@@ -48,8 +48,8 @@ atmosphere,mist,cloud
 water,atmosphere,cloud
 sky,mist,cloud
 water,sky,cloud
-cloud,electricity,storm
-electricity,atmosphere,storm
+cloud,electricity,lightning
+electricity,atmosphere,ozone
 cloud,cloud,storm
 rain,wind,storm
 earth,steam,geyser
@@ -65,11 +65,11 @@ air,motion,wind
 atmosphere,motion,wind
 air,pressure,wind
 pressure,volcano,eruption
-lava,pressure,eruption
+lava,pressure,granite
 volcano,time,eruption
 air,cloud,sky
 sun,atmosphere,sky
-moon,sun,sky
+moon,sun,eclipse
 cloud,atmosphere,sky
 storm,storm,tornado
 storm,wind,tornado
@@ -77,7 +77,7 @@ storm,motion,tornado
 wind,big,tornado
 wind,wind,tornado
 wind,motion,tornado
-tree,small,plant
+tree,small,bonsai tree
 water,seed,plant
 soil,seed,plant
 land,seed,plant
@@ -95,7 +95,6 @@ energy,dust,gunpowder
 fire,gunpowder,explosion
 gunpowder,electricity,explosion
 gunpowder,lightning,explosion
-pressure,volcano,explosion
 fire,petroleum,explosion
 explosion,petroleum,explosion
 pressure,petroleum,explosion
@@ -114,7 +113,7 @@ wind,pebble,sand
 small,pebble,sand
 fire,mineral,ash
 fire,plant,ash
-fire,tree,ash
+fire,tree,charcoal
 water,campfire,ash
 time,campfire,ash
 rain,campfire,ash
@@ -170,7 +169,7 @@ pressure,container,boiler
 gunpowder,metal,bullet
 gunpowder,steel,bullet
 gunpowder,tool,bullet
-gunpowder,container,bullet
+gunpowder,container,dynamite
 metal,charcoal,steel
 coal,metal,steel
 metal,mineral,steel
@@ -211,16 +210,16 @@ animal,airplane,bird
 sky,egg,bird
 air,egg,bird
 egg,airplane,bird
-time,dinosaur,bird
+time,dinosaur,fossil
 time,pterodactyl,bird
 fire,bird,phoenix
 fire,death,phoenix
 fire,life,phoenix
-fire,egg,phoenix
+fire,egg,omelette
 time,animal,human
 life,clay,human
 time,monkey,human
-tool,animal,human
+tool,animal,meat
 tool,monkey,human
 bird,bird,egg
 turtle,turtle,egg
@@ -246,7 +245,7 @@ hummingbird,hummingbird,egg
 chameleon,chameleon,egg
 ostrich,ostrich,egg
 woodpecker,woodpecker,egg
-bee,bee,egg
+bee,bee,honey
 crow,crow,egg
 frog,frog,egg
 pterodactyl,pterodactyl,egg
@@ -273,12 +272,12 @@ clay,wheel,pottery
 clay,tool,pottery
 metal,human,tool
 steel,human,tool
-human,wood,tool
+human,wood,lumberjack
 stone,human,tool
 human,rock,tool
 metal,wood,tool
 steel,wood,tool
-stone,wood,tool
+stone,wood,axe
 wood,rock,tool
 steam,machine,steam engine
 steam,wheel,steam engine
@@ -298,7 +297,6 @@ forest,chainsaw,wood
 forest,lumberjack,wood
 blade,wood,axe
 tool,wood,axe
-stone,wood,axe
 tool,lumberjack,axe
 tree,tree,forest
 plant,tree,forest
@@ -307,7 +305,6 @@ tree,container,forest
 human,human,love
 human,axe,lumberjack
 human,chainsaw,lumberjack
-human,wood,lumberjack
 tree,human,lumberjack
 steel,steam engine,train
 metal,steam engine,train
@@ -320,12 +317,11 @@ ocean,steam engine,steamboat
 sea,steam engine,steamboat
 fire,wood,campfire
 egg,fish,roe
-water,egg,roe
-ocean,egg,roe
-sea,egg,roe
-egg,lake,roe
+water,egg,fish
+ocean,egg,fish
+sea,egg,fish
+egg,lake,fish
 egg,flying fish,roe
-fire,egg,omelette
 egg,heat,omelette
 egg,tool,omelette
 roe,salt,caviar
@@ -337,10 +333,6 @@ water,animal,fish
 animal,lake,fish
 sea,animal,fish
 ocean,animal,fish
-water,egg,fish
-egg,lake,fish
-sea,egg,fish
-ocean,egg,fish
 stone,animal,lizard
 animal,rock,lizard
 stone,egg,lizard
@@ -392,14 +384,14 @@ field,livestock,cow
 livestock,grass,cow
 farmer,livestock,cow
 farmer,cow,milk
-tool,cow,milk
-water,cow,milk
+tool,cow,meat
+water,cow,hippo
 farmer,goat,milk
 tool,goat,milk
 water,goat,milk
 cow,liquid,milk
 goat,liquid,milk
-tool,milk,cheese
+tool,milk,butter
 time,milk,cheese
 milk,cook,cheese
 milk,bacteria,cheese
@@ -414,7 +406,6 @@ sky,time,moon
 stone,planet,moon
 plant,smoke,tobacco
 grass,smoke,tobacco
-fire,plant,tobacco
 wood,tobacco,pipe
 tool,tobacco,pipe
 tool,motion,wheel
@@ -454,8 +445,6 @@ fruit,bakery,pie
 tool,livestock,meat
 tool,chicken,meat
 tool,pig,meat
-tool,cow,meat
-tool,animal,meat
 tool,fish,meat
 tool,swordfish,meat
 tool,flying fish,meat
@@ -492,19 +481,13 @@ swordfish,net,meat
 shark,net,meat
 piranha,net,meat
 flying fish,net,meat
-bread,meat,sandwich
+bread,meat,hamburger
 bread,bacon,sandwich
-cheese,bread,sandwich
+cheese,bread,pizza
 bread,vegetable,sandwich
 bread,ham,sandwich
 earth,gas,smoke
-water,campfire,smoke
-time,campfire,smoke
 storm,campfire,smoke
-fire,plant,smoke
-fire,grass,smoke
-fire,tree,smoke
-fire,wood,smoke
 fire,air,smoke
 meat,smoke,ham
 smoke,pig,ham
@@ -516,7 +499,7 @@ bullet,bow,gun
 gunpowder,bow,gun
 bullet,container,gun
 bullet,human,corpse
-human,blade,corpse
+human,blade,blood
 human,death,corpse
 human,grim reaper,corpse
 time,human,corpse
@@ -525,7 +508,6 @@ human,arrow,corpse
 life,corpse,zombie
 corpse,story,zombie
 corpse,bacteria,zombie
-human,zombie,zombie
 human,zombie,zombie
 wood,corpse,coffin
 corpse,container,coffin
@@ -550,16 +532,16 @@ water,wood,boat
 ocean,wood,boat
 sea,wood,boat
 wood,lake,boat
-wood,river,boat
+wood,river,bridge
 sand,sand,desert
 sand,land,desert
 sand,cactus,desert
 sand,lizard,desert
 sand,vulture,desert
 plant,sand,cactus
-sand,tree,cactus
+sand,tree,palm
 plant,desert,cactus
-tree,desert,cactus
+tree,desert,oasis
 ocean,plant,seaweed
 sea,plant,seaweed
 plant,lake,seaweed
@@ -590,7 +572,6 @@ light,planet,sun
 light,day,sun
 tree,beach,palm
 island,tree,palm
-sand,tree,palm
 rain,sun,rainbow
 rain,light,rainbow
 water,light,rainbow
@@ -604,7 +585,6 @@ ocean,explosion,tsunami
 sea,explosion,tsunami
 ocean,meteor,tsunami
 sea,meteor,tsunami
-human,blade,blood
 sword,warrior,blood
 wind,boat,sailboat
 boat,fabric,sailboat
@@ -641,14 +621,13 @@ watch,big,clock
 corpse,legend,frankenstein's monster
 corpse,lightning,frankenstein's monster
 corpse,electricity,frankenstein's monster
-corpse,story,frankenstein's monster
 zombie,electricity,frankenstein's monster
 zombie,lightning,frankenstein's monster
 metal,electricity,wire
 steel,electricity,wire
 electricity,rope,wire
-metal,rope,wire
-steel,rope,wire
+metal,rope,chain
+steel,rope,chain
 axe,machine,chainsaw
 axe,electricity,chainsaw
 lumberjack,machine,chainsaw
@@ -659,7 +638,7 @@ human,wire,electrician
 electricity,light bulb,light
 electricity,flashlight,light
 fish,electricity,electric eel
-plant,sun,sunflower
+plant,sun,oxygen
 sun,flower,sunflower
 pressure,sunflower,oil
 stone,sunflower,oil
@@ -674,15 +653,14 @@ time,day,night
 time,moon,night
 time,twilight,night
 tool,sun,solar cell
-tool,light,solar cell
+tool,light,flashlight
 sun,machine,solar cell
 sun,electricity,solar cell
 energy,sun,solar cell
-moon,sun,eclipse
 ocean,wind,wave
-ocean,storm,wave
+ocean,storm,hurricane
 sea,wind,wave
-sea,storm,wave
+sea,storm,hurricane
 wind,lake,wave
 storm,lake,wave
 ocean,hurricane,wave
@@ -695,14 +673,12 @@ sea,time,tide
 campfire,house,fireplace
 campfire,brick,fireplace
 campfire,wall,fireplace
-wood,container,fireplace
+wood,container,bucket
 campfire,container,fireplace
 wheel,sun,sundial
 wheel,day,sundial
 wheel,light,sundial
-tool,sun,sundial
 tool,day,sundial
-tool,light,sundial
 sun,watch,sundial
 sun,clock,sundial
 light,watch,sundial
@@ -721,7 +697,6 @@ rock,death,gravestone
 stone,graveyard,gravestone
 graveyard,rock,gravestone
 day,night,twilight
-time,day,twilight
 wind,wood,flute
 air,wood,flute
 water,pipe,water pipe
@@ -738,9 +713,9 @@ human,bacteria,sickness
 swamp,human,sickness
 human,sickness,sickness
 rain,human,cold
-human,mountain range,cold
-human,mountain,cold
-human,snow,cold
+human,mountain range,skier
+human,mountain,skier
+human,snow,snowman
 wind,human,cold
 storm,human,cold
 space,thermometer,cold
@@ -754,7 +729,6 @@ sailboat,sickness,seasickness
 ocean,sickness,seasickness
 sea,sickness,seasickness
 sickness,lake,seasickness
-human,snow,snowman
 snow,carrot,snowman
 snowball,carrot,snowman
 coal,snow,snowman
@@ -766,7 +740,6 @@ water,cold,ice
 water,solid,ice
 cold,puddle,ice
 puddle,solid,ice
-blade,wood,sword
 metal,blade,sword
 steel,blade,sword
 bird,antarctica,penguin
@@ -825,7 +798,7 @@ hummingbird,machine,airplane
 crow,machine,airplane
 pilot,container,airplane
 water,plant,algae
-grass,pond,algae
+grass,pond,reed
 grass,lake,algae
 water,grass,algae
 dust,human,allergy
@@ -893,7 +866,7 @@ animal,river,beaver
 animal,stream,beaver
 bird,house,birdhouse
 bird,wall,birdhouse
-egg,container,birdhouse
+egg,container,nest
 storm,snow,blizzard
 snow,hurricane,blizzard
 tornado,snow,blizzard
@@ -920,8 +893,6 @@ wheel,motorcycle,car
 motorcycle,machine,car
 wagon,combustion engine,car
 cart,combustion engine,car
-fire,wood,charcoal
-fire,tree,charcoal
 fire,corpse,charcoal
 fire,organic matter,charcoal
 sky,night,star
@@ -963,20 +934,19 @@ pigeon,lake,duck
 water,chicken,duck
 chicken,pond,duck
 chicken,lake,duck
-wind,desert,dune
+wind,desert,sandstorm
 wind,sand,dune
 wind,beach,dune
 sand,desert,dune
 desert,sandstorm,dune
 human,machine,engineer
 human,steam engine,engineer
-glass,metal,glasses
-glass,steel,glasses
+glass,metal,mirror
+glass,steel,mirror
 glass,glass,glasses
 glass,human,glasses
 human,lens,glasses
 lens,lens,glasses
-human,human,family
 human,house,family
 love,container,family
 tree,fruit,fruit tree
@@ -1014,7 +984,7 @@ plant,flower,garden
 house,flower,garden
 flower,lawn,garden
 plant,lawn,garden
-flower,container,garden
+flower,container,vase
 explosion,metal,grenade
 explosion,steel,grenade
 explosion,warrior,grenade
@@ -1025,7 +995,6 @@ wind,ice,hail
 steam,ice,hail
 sky,ice,hail
 grass,scythe,hay
-farmer,grass,hay
 grass,sun,hay
 grass,grass,hay
 grass,barn,hay
@@ -1044,10 +1013,8 @@ sky,land,horizon
 ocean,sky,horizon
 sea,sky,horizon
 sky,lake,horizon
-field,animal,horse
 livestock,hay,horse
 animal,land,horse
-livestock,barn,horse
 livestock,horseshoe,horse
 animal,horseshoe,horse
 animal,saddle,horse
@@ -1090,12 +1057,11 @@ cow,cart,wagon
 human,hospital,doctor
 human,stethoscope,doctor
 pressure,wood,paper
-water,wood,paper
 wood,machine,paper
 wood,blender,paper
 paper,paper,newspaper
 paper,story,newspaper
-letter,letter,newspaper
+letter,letter,post office
 ocean,sun,salt
 sea,sun,salt
 fire,ocean,salt
@@ -1119,7 +1085,6 @@ tornado,sand,sandstorm
 sand,motion,sandstorm
 storm,desert,sandstorm
 tornado,desert,sandstorm
-wind,desert,sandstorm
 desert,motion,sandstorm
 water,desert,oasis
 desert,puddle,oasis
@@ -1127,7 +1092,6 @@ desert,pond,oasis
 desert,lake,oasis
 desert,river,oasis
 desert,stream,oasis
-tree,desert,oasis
 desert,palm,oasis
 life,armor,robot
 metal,life,robot
@@ -1159,7 +1123,6 @@ horse,lake,seahorse
 earth,dinosaur,fossil
 stone,dinosaur,fossil
 dinosaur,rock,fossil
-time,dinosaur,fossil
 time,bone,fossil
 earth,bone,fossil
 stone,bone,fossil
@@ -1178,7 +1141,6 @@ love,gold,ring
 diamond,love,ring
 metal,love,ring
 steel,love,ring
-love,gold,ring
 bird,horse,pegasus
 sky,horse,pegasus
 bird,unicorn,pegasus
@@ -1194,7 +1156,6 @@ sun,star,space
 moon,star,space
 night,solar system,space
 sky,solar system,space
-milk,bacteria,yogurt
 bacteria,ice cream,yogurt
 tool,hacker,computer
 electricity,hacker,computer
@@ -1239,13 +1200,12 @@ glass,universe,telescope
 glass,supernova,telescope
 glass,venus,telescope
 cheese,dough,pizza
-cheese,bread,pizza
 cheese,wheel,pizza
 milk,animal,cat
 animal,coconut milk,cat
 night,animal,cat
 air,wave,sound
-human,wave,sound
+human,wave,surfer
 wave,wolf,sound
 wave,animal,sound
 light,sword,light sword
@@ -1294,7 +1254,6 @@ continent,continent,planet
 ocean,continent,planet
 earth,space,planet
 earth,solar system,planet
-earth,sky,planet
 airplane,atmosphere,rocket
 metal,atmosphere,rocket
 steel,atmosphere,rocket
@@ -1306,7 +1265,6 @@ atmosphere,car,rocket
 atmosphere,pirate ship,rocket
 fish,sword,swordfish
 blade,fish,swordfish
-sword,shark,swordfish
 blade,shark,swordfish
 human,alcohol,drunk
 human,wine,drunk
@@ -1351,7 +1309,7 @@ sword,sword,scissors
 blade,sword,scissors
 blade,paper,scissors
 sword,paper,scissors
-human,campfire,story
+human,campfire,cook
 human,hero,story
 paper,pencil,letter
 fruit,palm,coconut
@@ -1370,7 +1328,6 @@ fire,juice,sugar
 energy,juice,sugar
 energy,fruit,sugar
 fire,fruit,sugar
-fire,alcohol,sugar
 energy,alcohol,sugar
 fire,beer,sugar
 energy,beer,sugar
@@ -1388,7 +1345,6 @@ animal,nuts,squirrel
 lake,motion,river
 big,stream,river
 water,mountain,river
-rain,mountain,river
 rain,hill,river
 cookie dough,heat,cookie
 fire,cookie dough,cookie
@@ -1416,7 +1372,7 @@ desert,owl,vulture
 desert,pigeon,vulture
 desert,penguin,vulture
 desert,duck,vulture
-time,corpse,bone
+time,corpse,skeleton
 corpse,vulture,bone
 corpse,wolf,bone
 meat,wolf,bone
@@ -1434,15 +1390,12 @@ monarch,container,castle
 house,monarch,castle
 wall,monarch,castle
 human,horse,centaur
-horse,story,centaur
 tree,bird,nest
 bird,hay,nest
 egg,hay,nest
 tree,egg,nest
 bird,grass,nest
 egg,grass,nest
-bird,house,nest
-egg,container,nest
 animal,cat,lion
 blood,cat,lion
 cat,big,lion
@@ -1459,7 +1412,6 @@ house,big,skyscraper
 cloud,house,skyscraper
 gunpowder,wire,dynamite
 gunpowder,pipe,dynamite
-gunpowder,container,dynamite
 livestock,mountain,goat
 livestock,hill,goat
 livestock,mountain range,goat
@@ -1481,7 +1433,6 @@ ocean,spotlight,lighthouse
 sea,spotlight,lighthouse
 house,spotlight,lighthouse
 beach,spotlight,lighthouse
-human,wave,surfer
 human,beach,surfer
 tree,animal,monkey
 human,light bulb,idea
@@ -1516,7 +1467,7 @@ diver,diver,idea
 librarian,librarian,idea
 alchemist,alchemist,idea
 solar system,solar system,galaxy
-star,star,galaxy
+star,star,constellation
 star,solar system,galaxy
 space,space,galaxy
 space,solar system,galaxy
@@ -1526,8 +1477,6 @@ supernova,container,galaxy
 star,container,galaxy
 metal,light bulb,lamp
 steel,light bulb,lamp
-glass,metal,mirror
-glass,steel,mirror
 glass,wood,mirror
 stone,space,meteoroid
 space,rock,meteoroid
@@ -1553,7 +1502,6 @@ bayonet,sailor,pirate
 lava,lamp,lava lamp
 fire,lamp,lava lamp
 volcano,lamp,lava lamp
-bread,meat,hamburger
 cheese,meat,hamburger
 computer,letter,email
 letter,internet,email
@@ -1629,7 +1577,7 @@ sea,cow,manatee
 ocean,cow,manatee
 fish,cow,manatee
 cow,lake,manatee
-cow,river,manatee
+cow,river,hippo
 snow,glasses,ski goggles
 snow,sunglasses,ski goggles
 cold,glasses,ski goggles
@@ -1666,7 +1614,6 @@ fish,magic,mermaid
 swimmer,magic,mermaid
 fish,swimmer,mermaid
 livestock,wool,sheep
-livestock,hill,sheep
 livestock,land,sheep
 cloud,livestock,sheep
 goat,domestication,sheep
@@ -1714,19 +1661,14 @@ earthquake,mountain range,avalanche
 wave,mountain range,avalanche
 glacier,sound,avalanche
 mountain,sound,avalanche
-mountain,sound,avalanche
 gun,glacier,avalanche
 gun,mountain,avalanche
 gun,mountain range,avalanche
 blade,cow,leather
 blade,pig,leather
-blade,sheep,leather
-cow,sword,leather
-sword,pig,leather
+blade,sheep,wool
 sword,sheep,leather
-tool,cow,leather
-tool,sheep,leather
-tool,pig,leather
+tool,sheep,wool
 human,magic,wizard
 human,rainbow,wizard
 human,double rainbow!,wizard
@@ -1747,8 +1689,8 @@ metal,butter,gold
 steel,butter,gold
 sand,metal,gold
 sand,steel,gold
-metal,light,gold
-steel,light,gold
+metal,light,spotlight
+steel,light,spotlight
 metal,alchemist,gold
 steel,alchemist,gold
 plant,stone,moss
@@ -1766,10 +1708,7 @@ egg,watch,egg timer
 pressure,milk,butter
 energy,milk,butter
 milk,motion,butter
-tool,milk,butter
-plant,sun,oxygen
 tree,sun,oxygen
-grass,sun,oxygen
 sun,algae,oxygen
 plant,carbon dioxide,oxygen
 tree,carbon dioxide,oxygen
@@ -1794,9 +1733,7 @@ water,puddle,pond
 puddle,big,pond
 lake,small,pond
 puddle,puddle,pond
-tool,sheep,wool
 scissors,sheep,wool
-blade,sheep,wool
 human,hay,scarecrow
 hay,statue,scarecrow
 golem,hay,scarecrow
@@ -1814,7 +1751,6 @@ fish,oxygen,carbon dioxide
 bird,oxygen,carbon dioxide
 human,castle,monarch
 human,excalibur,monarch
-wood,river,bridge
 metal,river,bridge
 steel,river,bridge
 wood,stream,bridge
@@ -1822,7 +1758,7 @@ metal,stream,bridge
 steel,stream,bridge
 wood,hay,broom
 wind,tree,leaf
-wind,flower,leaf
+wind,flower,pollen
 wind,orchard,leaf
 wind,forest,leaf
 metal,cold,fridge
@@ -1836,7 +1772,6 @@ ice,container,fridge
 ice cream,container,fridge
 paper,computer,printer
 newspaper,computer,printer
-animal,dune,scorpion
 sand,animal,scorpion
 dune,spider,scorpion
 sand,spider,scorpion
@@ -1890,7 +1825,6 @@ fireplace,wrapping paper,gift
 stone,snow,snowball
 snow,rock,snowball
 earth,snow,snowball
-human,snow,snowball
 wood,snow,snowboard
 snow,surfer,snowboard
 wood,ice,snowboard
@@ -1916,13 +1850,10 @@ water,unicorn,narwhal
 unicorn,shark,narwhal
 unicorn,swordfish,narwhal
 unicorn,flying fish,narwhal
-fish,blood,piranha
-fish,wolf,piranha
 steamboat,iceberg,titanic
 boat,iceberg,titanic
 iceberg,legend,titanic
 steamboat,legend,titanic
-water,lava,obsidian
 lava,cold,obsidian
 lava,glass,obsidian
 corpse,pyramid,mummy
@@ -1959,12 +1890,10 @@ pirate,pigeon,parrot
 pigeon,pirate ship,parrot
 cold,carbon dioxide,dry ice
 ice,carbon dioxide,dry ice
-tool,light,flashlight
 tool,light bulb,flashlight
 human,lamp,flashlight
 tool,lamp,flashlight
 grass,fog,dew
-water,grass,dew
 plant,fog,dew
 tree,fog,dew
 grass,dawn,dew
@@ -2003,12 +1932,11 @@ wind,electricity,wind turbine
 pig,money,piggy bank
 pottery,pig,piggy bank
 pig,gold,piggy bank
-time,animal,sloth
 tree,manatee,sloth
 campfire,sugar,marshmallows
 sea,dog,seal
 ocean,dog,seal
-dog,arctic,seal
+dog,arctic,husky
 dog,lake,seal
 water,dog,seal
 blade,airplane,helicopter
@@ -2088,7 +2016,7 @@ wood,wall,fence
 wood,field,fence
 field,wall,fence
 grass,wall,fence
-garden,wall,fence
+garden,wall,hedge
 wood,garden,fence
 electricity,car,electric car
 electricity,wagon,electric car
@@ -2135,8 +2063,8 @@ tool,cotton,thread
 cotton,cotton,thread
 wheel,cotton,thread
 cotton,machine,thread
-thread,machine,fabric
-tool,thread,fabric
+thread,machine,sewing machine
+tool,thread,needle
 wheel,thread,fabric
 house,gold,bank
 skyscraper,gold,bank
@@ -2160,7 +2088,6 @@ cold,juice,popsicle
 wood,juice,popsicle
 snow,juice,popsicle
 bird,wood,woodpecker
-tree,bird,woodpecker
 bird,forest,woodpecker
 wood,wizard,wand
 sword,wizard,wand
@@ -2171,7 +2098,6 @@ boat,pirate,pirate ship
 steam engine,pirate,pirate ship
 pirate,container,pirate ship
 house,pirate,pirate ship
-star,star,constellation
 computer,mouse,computer mouse
 animal,computer,computer mouse
 egg,flour,pasta
@@ -2179,7 +2105,7 @@ blade,star,shuriken
 sword,star,shuriken
 metal,star,shuriken
 steel,star,shuriken
-blade,ninja,shuriken
+blade,ninja,katana
 human,shuriken,ninja
 horse,leather,saddle
 tool,horse,saddle
@@ -2190,10 +2116,8 @@ dough,oil,donut
 oil,cookie dough,donut
 wheel,dough,donut
 wheel,cookie dough,donut
-tool,fish,fishing rod
 wood,fish,fishing rod
 fish,wire,fishing rod
-tool,swordfish,fishing rod
 wood,swordfish,fishing rod
 wire,swordfish,fishing rod
 tool,piranha,fishing rod
@@ -2204,7 +2128,6 @@ swordfish,thread,fishing rod
 piranha,thread,fishing rod
 egg,oil,mayonnaise
 paper,scissors,confetti
-blade,paper,confetti
 wizard,broom,witch
 human,broom,witch
 broom,legend,witch
@@ -2213,7 +2136,6 @@ broom,magic,witch
 broom,cauldron,witch
 cauldron,legend,witch
 story,cauldron,witch
-time,corpse,skeleton
 bone,bone,skeleton
 corpse,bone,skeleton
 animal,thread,spider
@@ -2260,8 +2182,6 @@ skeleton,vegetable,jack-o-lantern
 ghost,vegetable,jack-o-lantern
 night,vegetable,jack-o-lantern
 animal,flower,bee
-animal,garden,bee
-animal,flower,butterfly
 animal,garden,butterfly
 rainbow,animal,butterfly
 double rainbow!,animal,butterfly
@@ -2274,14 +2194,11 @@ bee,container,beehive
 flower,bee,honey
 bee,beehive,honey
 time,bee,honey
-bee,bee,honey
 beehive,beekeeper,honey
-bee,beehive,wax
 wall,beehive,wax
 blade,beehive,wax
 sword,beehive,wax
 tool,beehive,wax
-beehive,beekeeper,wax
 thread,wax,candle
 fire,wax,candle
 light,wax,candle
@@ -2292,9 +2209,6 @@ flower,puddle,water lily
 flower,lake,water lily
 flower,stream,water lily
 horse,river,hippo
-water,horse,hippo
-cow,river,hippo
-water,cow,hippo
 life,wood,pinocchio
 golem,story,pinocchio
 wood,story,pinocchio
@@ -2309,7 +2223,6 @@ cow,legend,minotaur
 plant,pottery,vase
 pottery,flower,vase
 rose,container,vase
-flower,container,vase
 pottery,rose,vase
 rose,bottle,vase
 flower,bottle,vase
@@ -2329,9 +2242,8 @@ water,statue,fountain
 statue,stream,fountain
 metal,thread,needle
 steel,thread,needle
-tool,thread,needle
 wood,leather,drum
-wood,fabric,drum
+wood,fabric,tent
 wood,music,drum
 milk,flour,batter
 flour,coconut milk,batter
@@ -2399,7 +2311,6 @@ bread,sugar,cake
 metal,campfire,bbq
 steel,campfire,bbq
 campfire,garden,bbq
-campfire,house,bbq
 campfire,meat,bbq
 water,human,swimmer
 human,swim goggles,swimmer
@@ -2434,7 +2345,7 @@ astronaut,container,spaceship
 dinosaur,city,kaiju
 dinosaur,skyscraper,kaiju
 dinosaur,legend,kaiju
-dinosaur,story,kaiju
+dinosaur,story,nessie
 metal,horse,horseshoe
 steel,horse,horseshoe
 water,carbon dioxide,soda
@@ -2508,7 +2419,6 @@ mountain range,lake,waterfall
 lake,hill,waterfall
 oxygen,oxygen,ozone
 electricity,oxygen,ozone
-electricity,atmosphere,ozone
 air,electricity,ozone
 grass,animal,ant
 grass,spider,ant
@@ -2540,8 +2450,8 @@ mountain,continent,mountain range
 tree,family,family tree
 tree,village,family tree
 time,family,family tree
-house,car,rv
-house,bus,rv
+house,car,garage
+house,bus,garage
 time,bread,mold
 bread,bacteria,mold
 bacteria,vegetable,mold
@@ -2590,8 +2500,6 @@ house,gingerbread man,gingerbread house
 house,dough,gingerbread house
 house,cookie dough,gingerbread house
 house,cookie,gingerbread house
-house,donut,gingerbread house
-house,cake,gingerbread house
 tool,glasses,safety glasses
 explosion,glasses,safety glasses
 engineer,glasses,safety glasses
@@ -2627,7 +2535,6 @@ oil,vegetable,french fries
 oil,potato,french fries
 fire,potato,french fries
 wood,pencil,ruler
-water,chicken,chicken soup
 water,chicken wing,chicken soup
 chicken,liquid,chicken soup
 chicken wing,liquid,chicken soup
@@ -2641,12 +2548,10 @@ pond,big,lake
 sea,small,lake
 pond,pond,lake
 egg,duck,duckling
-bird,rainbow,toucan
 bird,palm,toucan
 palm,seagull,toucan
 palm,pigeon,toucan
 palm,owl,toucan
-bird,double rainbow!,toucan
 wire,light,optical fiber
 light,rope,optical fiber
 light,internet,optical fiber
@@ -2658,8 +2563,6 @@ tool,hospital,stethoscope
 cheese,pasta,mac and cheese
 lake,legend,nessie
 story,lake,nessie
-dinosaur,legend,nessie
-dinosaur,story,nessie
 bread,banana,banana bread
 dough,banana,banana bread
 airplane,robot,drone
@@ -2676,7 +2579,6 @@ knight,story,fairy tale
 dragon,story,fairy tale
 unicorn,story,fairy tale
 plant,wall,ivy
-grass,wall,ivy
 wheel,mouse,hamster
 mouse,domestication,hamster
 rat,domestication,hamster
@@ -2701,17 +2603,14 @@ mountain,legend,yeti
 mountain range,legend,yeti
 glacier,legend,yeti
 antarctica,legend,yeti
-electricity,atmosphere,aurora
 electricity,antarctica,aurora
 sky,antarctica,aurora
 sky,electricity,aurora
 electricity,arctic,aurora
 sky,arctic,aurora
-sun,atmosphere,aurora
 tree,pottery,bonsai tree
 tree,scissors,bonsai tree
 tree,wire,bonsai tree
-tree,small,bonsai tree
 fire,carbon dioxide,fire extinguisher
 pressure,carbon dioxide,fire extinguisher
 metal,carbon dioxide,fire extinguisher
@@ -2721,15 +2620,12 @@ garden,statue,gnome
 garden,story,gnome
 garden,fairy tale,gnome
 garden,legend,gnome
-lava,pressure,granite
 pressure,stone,granite
 pressure,rock,granite
 plant,fence,hedge
 leaf,fence,hedge
 garden,fence,hedge
-plant,wall,hedge
 wall,leaf,hedge
-garden,wall,hedge
 glass,bacteria,microscope
 bacteria,glasses,microscope
 bacteria,safety glasses,microscope
@@ -2772,7 +2668,6 @@ atmosphere,umbrella,parachute
 snow,dog,husky
 ice,dog,husky
 antarctica,dog,husky
-dog,arctic,husky
 blizzard,dog,husky
 dog,glacier,husky
 train,park,roller coaster
@@ -2785,7 +2680,6 @@ sword,pencil,pencil sharpener
 needle,machine,sewing machine
 electricity,needle,sewing machine
 robot,needle,sewing machine
-thread,machine,sewing machine
 electricity,thread,sewing machine
 robot,thread,sewing machine
 windmill,knight,don quixote
@@ -2802,8 +2696,6 @@ sugar,confetti,sprinkles
 rainbow,sugar,sprinkles
 double rainbow!,sugar,sprinkles
 sugar,paint,sprinkles
-metal,rope,chain
-steel,rope,chain
 metal,wire,chain
 steel,wire,chain
 campfire,fabric,smoke signal
@@ -2827,11 +2719,9 @@ fireplace,witch,cauldron
 campfire,witch,cauldron
 metal,pottery,cauldron
 steel,pottery,cauldron
-wood,fabric,tent
 house,fabric,tent
 village,fabric,tent
 wall,fabric,tent
-water,flower,perfume
 steam,flower,perfume
 alcohol,flower,perfume
 water,rose,perfume
@@ -2849,7 +2739,6 @@ water,idea,liquid
 water,science,liquid
 energy,solid,liquid
 fire,idea,heat
-fire,science,heat
 lava,philosophy,heat
 air,energy,heat
 earth,idea,solid
@@ -2896,7 +2785,6 @@ scorpion,philosophy,small
 seahorse,philosophy,small
 earth,life,soil
 earth,organic matter,soil
-life,land,soil
 land,organic matter,soil
 stone,small,pebble
 earth,small,pebble
@@ -2926,7 +2814,6 @@ mountain range,mountain range,continent
 earth,land,continent
 stone,organic matter,mineral
 rock,organic matter,mineral
-earth,organic matter,mineral
 boulder,organic matter,mineral
 hill,organic matter,mineral
 mountain,organic matter,mineral
@@ -2952,30 +2839,23 @@ ocean,motion,current
 sea,motion,current
 ocean,heat,current
 sea,heat,current
-ocean,cold,current
-sea,cold,current
-ocean,science,current
-sea,science,current
 ocean,cold,arctic
 sea,cold,arctic
+ocean,science,current
+sea,science,current
 ocean,tornado,hurricane
 sea,tornado,hurricane
-ocean,storm,hurricane
-sea,storm,hurricane
 plant,pollen,seed
 bee,pollen,seed
-time,flower,seed
 dust,plant,pollen
 wind,plant,pollen
 dust,flower,pollen
-wind,flower,pollen
 lava,ocean,primordial soup
 lava,sea,primordial soup
 ocean,planet,primordial soup
 earth,ocean,primordial soup
 sea,planet,primordial soup
 earth,sea,primordial soup
-cloud,electricity,lightning
 storm,electricity,lightning
 rain,electricity,lightning
 energy,storm,lightning
@@ -2987,13 +2867,10 @@ corpse,philosophy,death
 skeleton,philosophy,death
 grave,philosophy,death
 graveyard,philosophy,death
-hammer,boulder,ore
 earth,hammer,ore
 hammer,rock,ore
-stone,hammer,ore
 hammer,hill,ore
 mountain,hammer,ore
-farmer,animal,domestication
 human,animal,domestication
 animal,science,domestication
 farmer,science,domestication
@@ -3002,7 +2879,6 @@ metal,field,plow
 earth,steel,plow
 steel,field,plow
 earth,wood,plow
-wood,field,plow
 tool,field,plow
 time,story,legend
 story,big,legend
@@ -3021,29 +2897,25 @@ ring,planet,saturn
 small,jupiter,saturn
 tool,wheel,machine
 tool,tool,machine
-boiler,wheel,machine
 boiler,tool,machine
 boiler,chain,machine
 tool,chain,machine
 tool,engineer,machine
 human,fruit,cook
-human,campfire,cook
 human,vegetable,cook
 human,nuts,cook
 human,pottery,potter
 human,clay,potter
-human,telescope,science
+human,telescope,astronomer
 human,microscope,science
 human,universe,science
 human,idea,philosophy
-human,story,philosophy
 egg,chicken,philosophy
 angler,rope,net
 fish,rope,net
 swordfish,rope,net
 fishing rod,rope,net
 flying fish,rope,net
-tree,farmer,nuts
 tree,domestication,nuts
 tree,field,nuts
 wood,rope,bow
@@ -3057,15 +2929,13 @@ sea,fossil,coral
 ocean,bone,coral
 sea,bone,coral
 time,night,dawn
-day,night,dawn
 animal,ice,polar bear
 animal,arctic,polar bear
 plant,pond,reed
 plant,puddle,reed
-grass,pond,reed
 grass,puddle,reed
 swamp,grass,reed
-plant,swamp,reed
+plant,swamp,peat
 plant,river,reed
 grass,river,reed
 house,chicken,chicken coop
@@ -3081,14 +2951,9 @@ human,music,musician
 human,sheet music,musician
 human,drum,musician
 human,pan flute,musician
-sky,night,darkness
 sky,twilight,darkness
 light,machine,spotlight
-metal,light,spotlight
-steel,light,spotlight
 human,ski goggles,skier
-human,mountain,skier
-human,mountain range,skier
 acid rain,planet,venus
 planet,smog,venus
 volcano,planet,venus
@@ -3100,7 +2965,6 @@ steel,hammer,bell
 blade,heat,katana
 blade,shuriken,katana
 sword,shuriken,katana
-blade,ninja,katana
 sword,ninja,katana
 earth,vegetable,potato
 forest,city,park
@@ -3145,7 +3009,6 @@ time,fossil,petroleum
 fossil,liquid,petroleum
 water,fossil,petroleum
 bird,container,birdcage
-bird,wall,birdcage
 bird,safe,birdcage
 bird,cage,birdcage
 tool,container,toolbox
@@ -3235,7 +3098,6 @@ spaceship,container,hangar
 house,spaceship,hangar
 wall,spaceship,hangar
 barn,spaceship,hangar
-wood,container,bucket
 yogurt,container,bucket
 river,bottle,bucket
 paint,container,bucket
@@ -3249,16 +3111,12 @@ cereal,container,box
 donut,container,box
 cake,container,box
 crayon,container,box
-house,car,garage
-house,ambulance,garage
 house,motorcycle,garage
-house,bus,garage
 car,container,garage
 ambulance,container,garage
 motorcycle,container,garage
 bus,container,garage
 car,wall,garage
-wall,ambulance,garage
 wall,motorcycle,garage
 wall,bus,garage
 barn,car,garage
@@ -3277,7 +3135,6 @@ house,snowmobile,garage
 snowmobile,container,garage
 wall,snowmobile,garage
 barn,snowmobile,garage
-house,tractor,garage
 tractor,container,garage
 wall,tractor,garage
 barn,tractor,garage
@@ -3307,7 +3164,6 @@ mailman,container,post office
 house,letter,post office
 wall,letter,post office
 letter,mailman,post office
-letter,letter,post office
 letter,box,mailbox
 mailman,box,mailbox
 metal,letter,mailbox
@@ -3328,7 +3184,6 @@ milk shake,container,cup
 smoothie,bottle,cup
 tea,bottle,cup
 milk shake,bottle,cup
-plant,swamp,peat
 pressure,swamp,peat
 time,swamp,peat
 time,grass,peat
@@ -3432,7 +3287,6 @@ car,letter,mail truck
 fire,wall,firewall
 telescope,telescope,binoculars
 glasses,glasses,binoculars
-human,telescope,astronomer
 car,shovel,excavator
 big,shovel,excavator
 small,shovel,spoon
@@ -3441,7 +3295,6 @@ house,cook,restaurant
 human,sewing machine,tailor
 human,needle,tailor
 human,thread,tailor
-wine,container,barrel
 wood,wine,barrel
 kite,big,paraglider
 tent,big,circus

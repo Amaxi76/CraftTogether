@@ -11,6 +11,7 @@ export default defineConfig({
             DB_ADMIN_PASSWORD: "admin",
             DB_ENCODING: "utf-8",
             DB_RESET: "true",
+            DB_LANG: "fr",
         },
         setupFiles: ["./test/setup.js", "./test/router/setup.js"],
     },
