@@ -20,4 +20,16 @@ const router = createRouter({
 	],
 });
 
+router.beforeEach(async (to) => {
+	const auth = useAuth();
+	await auth.init();
+
+	if (to.meta.requiresAuth && !auth.isAuthenticated.value) {
+		return { path: "/signin", query: { redirect: to.fullPath } };
+	}
+	if (to.meta.guestOnly && auth.isAuthenticated.value) {
+		return { path: "/" };
+	}
+});
+
 export default router;
