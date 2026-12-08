@@ -1,5 +1,11 @@
 const BACKEND_URL = "/api";
 
+let unauthorizedHandler = null;
+
+export function onUnauthorized(handler) {
+	unauthorizedHandler = handler;
+}
+
 export class ApiError extends Error {
 	/**
 	 * @param {number} status code HTTP (0 = serveur injoignable)
@@ -37,6 +43,9 @@ async function request(method, path, body) {
 	const data = await response.json().catch(() => null);
 
 	if (!response.ok) {
+		if (response.status === 401) {
+			unauthorizedHandler?.();
+		}
 		throw new ApiError(
 			response.status,
 			data?.error ?? "Une erreur est survenue.",
