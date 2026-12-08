@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import {
   addCombinaisonExistingResult,
   addCombinaisonCustomResult,
@@ -74,6 +74,22 @@ function onKeydown(event) {
   if (event.key === 'Escape') cancel()
 }
 
+
+const emojiRegex = /[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\u{1F9B0}-\u{1F9B3}\u{200D}\u{FE0F}]/gu
+function handleEmojiInputChange(event){
+  const saisie = event.target.value
+  const matches = saisie.match(emojiRegex)
+  let nettoye = matches ? matches.join('') : ''
+
+  emoji.value = nettoye
+  event.target.value = nettoye
+}
+const segmenter = new Intl.Segmenter('fr', { granularity: 'grapheme' })
+const nbEmoji = computed(()=>{
+  if (!emoji.value) return 0
+  return [...segmenter.segment(emoji.value)].length
+})
+
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
@@ -144,11 +160,12 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           <!-- Nouvel élément -->
           <div v-if="mode === 'new'" class="flex items-center gap-4">
             <input
-              v-model="emoji"
+              :value="emoji"
+              @input="handleEmojiInputChange"
               aria-label="Emoji"
               placeholder="✨"
-              maxlength="4"
-              class="size-24 shrink-0 rounded-full border border-dashed border-white/70 bg-white/10 text-center text-5xl placeholder:text-white/30 focus:border-amber-200 focus:outline-none"
+              class="size-24 shrink-0 rounded-full border border-dashed border-white/70 bg-white/10 text-center placeholder:text-white/30 focus:border-amber-200 focus:outline-none"
+              :class="[{'text-5xl': nbEmoji < 2,'text-4xl': nbEmoji === 2,'text-3xl':nbEmoji > 2}]"
             />
             <input
               v-model="name"

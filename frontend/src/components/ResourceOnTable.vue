@@ -21,7 +21,8 @@ const isGrabbed = computed(()=>{
     :class="{
         danger: instance.danger,
         'animate-pulse opacity-50': instance.pending,
-        'cursor-grabbing -translate-y-3':isGrabbed
+        'cursor-grabbing -translate-y-3':isGrabbed,
+        'drop-shadow-[0_0_5px] drop-shadow-amber-50/50': instance.overlay
         }"
     @mousedown.prevent="emit('grab',instance, $event)"
     >

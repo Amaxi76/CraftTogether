@@ -60,7 +60,7 @@ function setElement(uid, component) {
 
 let nextUid = 0
 function createInstance(id, x, y) {
-  return { uid: ++nextUid, id: Number(id), position: { x, y }, pending: false }
+  return { uid: ++nextUid, id: Number(id), position: { x, y }, pending: false, overlay:false }
 }
 
 const visibleResources = ref([])
@@ -81,11 +81,25 @@ function grabResource(instance, event) {
   grabbed.value = instance
 }
 
+let currentOverlay = undefined
+
 function moveResource(event) {
   if (!grabbed.value) return
   grabbed.value.position.x = event.clientX - offset.x
   grabbed.value.position.y = event.clientY - offset.y
   grabbed.value.danger = isInSidebar(getElement(grabbed.value))
+
+  for (const instance of visibleResources.value) {
+    instance.overlay = false
+  }
+
+  const source = grabbed.value
+  const target = findOverlapping(getElement(source))
+  if (target){
+    target.overlay = true
+    currentOverlay = target.value
+  }
+
 }
 
 function isInSidebar(el) {
