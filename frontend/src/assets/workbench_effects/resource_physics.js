@@ -2,8 +2,12 @@ const DEFAULTS = {
   follow: 0.8,// 0<follow<1
   friction: 0.85,// 1 = glisse plus longtemps
   minSpeed: 0.515,// (px/frame)
-  sidebarPush: 0.45,
+  sidebarPush: 1.45,
+  sidebarMinEscape: 1.5, // vitesse minimale (px/frame) pour sortir de la sidebar
   throwLookahead: 5,  // anticipation in sidebar
+
+  // explosion
+  explosionFalloff: 1, // 1 = linéaire , 2 = chute plus rapide
 
   // bordures
   imageWidth: 3840,
@@ -16,7 +20,8 @@ const DEFAULTS = {
 /**
  * @param {object}   dependances
  * @param {(instance) => HTMLElement|undefined} dependances.getElement  element DOM d'une instance
- * @param {(instance) => number} dependances.getWeight 
+ * @param {() => Array<any>} [dependances.getInstances] toutes les instances posées sur l'établi (utilisé par explosion)
+ * @param {(instance) => number} dependances.getWeight
  * @param {(x:number) => boolean} dependances.isInSidebar x (bord gauche de element) est dans la sidebar ?
  * @param {(instance, held:boolean) => void} [dependances.onFrame] a chaque frame
  * @param {(instance) => void} [dependances.onSettle] quand y a plus de vitesse (on check si y a fusion)
@@ -25,6 +30,7 @@ const DEFAULTS = {
  */
 export function createResourcePhysics({
   getElement,
+  getInstances = () => [],
   getWeight = () => 1,
   isInSidebar,
   onFrame = () => {},
@@ -115,7 +121,10 @@ export function createResourcePhysics({
       state.vy = state.vy * 0.6 + (state.y - prevY) * 0.4
     } else {
       measure(state)
-      if (isInSidebar(state.x)) state.vx -= push
+      if (isInSidebar(state.x)) {
+        state.vx -= push
+        if (Math.abs(state.vx) < config.sidebarMinEscape) state.vx = -config.sidebarMinEscape
+      }
 
       state.x += state.vx
       state.y += state.vy
@@ -134,7 +143,7 @@ export function createResourcePhysics({
     instance.position.y = state.y
     onFrame(instance, state.grabbed)
 
-    if (!state.grabbed && Math.hypot(state.vx, state.vy) < config.minSpeed) {
+    if (!state.grabbed && !isInSidebar(state.x) && Math.hypot(state.vx, state.vy) < config.minSpeed) {
       stopLoop(state)
       states.delete(instance.uid)
       onSettle(instance)
@@ -178,6 +187,62 @@ export function createResourcePhysics({
     }
   }
 
+  /**
+   * @param {number} x
+   * @param {number} y
+   * @param {number} power
+   * @param {number} radius
+   * @returns {number}
+   */
+  function explosion(x, y, power, radius) {
+    if (!(power > 0) || !(radius > 0)) return 0
+    let hit = 0
+
+    for (const instance of getInstances()) {
+      if (instance.pending) continue
+      const element = getElement(instance)
+      if (!element) continue
+      if (states.get(instance.uid)?.grabbed) continue
+
+      const rect = element.getBoundingClientRect()
+      const dx = rect.left + rect.width / 2 - x
+      const dy = rect.top + rect.height / 2 - y
+      const dist = Math.hypot(dx, dy)
+      if (dist >= radius) continue
+
+      const falloff = (1 - dist / radius) ** config.explosionFalloff
+      const weight = Math.max(0.1, getWeight(instance))
+      const speed = (power * falloff) / weight
+      if (speed < config.minSpeed) continue
+
+      let ux, uy
+      if (dist < 1) {
+        const angle = Math.random() * Math.PI * 2
+        ux = Math.cos(angle)
+        uy = Math.sin(angle)
+      } else {
+        ux = dx / dist
+        uy = dy / dist
+      }
+
+      const isNew = !states.has(instance.uid)
+      const state = stateOf(instance)
+      if (isNew) {
+        state.x = instance.position.x
+        state.y = instance.position.y
+      }
+      state.grabbed = false
+      measure(state)
+      state.vx += ux * speed
+      state.vy += uy * speed
+      if (!state.requestAnimFrameId) {
+        state.requestAnimFrameId = requestAnimationFrame(() => tick(state))
+      }
+      hit++
+    }
+    return hit
+  }
+
   function forget(instance) {
     const s = states.get(instance.uid)
     if (!s) return
@@ -190,5 +255,5 @@ export function createResourcePhysics({
     states.clear()
   }
 
-  return { grab, move, release, forget, dispose }
+  return { grab, move, release, explosion, forget, dispose }
 }

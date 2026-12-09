@@ -16,6 +16,7 @@ import ResourceInfo from '@/components/ResourceInfo.vue'
 import NewCombinaisonPrompt from '@/components/NewCombinaisonPrompt.vue'
 import ResourceList from '@/components/ResourceList.vue'
 import gsap from 'gsap'
+import { walkIdentifiers } from 'vue/compiler-sfc'
 const hour = new Date().getHours()
 const isDay = ref(hour >= 7 && hour <= 18)
 
@@ -86,6 +87,7 @@ function snapshotRects() {
 
 const physics = createResourcePhysics({
   getElement,
+  getInstances: ()=> visibleResources.value,
   getWeight:(instance) => resources.value[instance.id]?.weight ?? 1,
   isInSidebar: (x) => isInSidebar({ left: x }),
   onFrame: onPhysicsFrame,
@@ -345,6 +347,10 @@ onMounted(() => {
 
   window.addEventListener('mousemove', moveResource)
   window.addEventListener('mouseup', releaseResource)
+  window.addEventListener('contextmenu', (event)=>{
+    event.preventDefault()
+    physics.explosion(event.clientX, event.clientY, 40,400)
+  })
 })
 
 onUnmounted(() => {
@@ -387,6 +393,8 @@ onUnmounted(() => {
   <p v-if="errorMessage" class="fixed bottom-4 left-4 z-40 rounded bg-red-900 p-3 text-white">
     {{ errorMessage }}
   </p>
+
+  <button class="absolute bottom-0 left-0 bg-white" @click="visibleResources = []">clear all</button>
 
   <canvas ref="dustCanvas" class="absolute inset-0 w-full h-full pointer-events-none" />
 </template>
