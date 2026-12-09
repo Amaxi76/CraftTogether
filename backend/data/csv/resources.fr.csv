@@ -5,19 +5,19 @@ emoji,name,type
 ⏰,réveil,discovery
 ⚗️,alchimiste,discovery
 🥃,alcool,discovery
-🟢,algue,discovery
+🌿,algue,discovery
 👽,alien,discovery
 🤧,allergie,discovery
 🐊,alligator,discovery
 🦙,alpaga,discovery
 🚑,ambulance,discovery
 😇,ange,discovery
-🎣,pêcheur,discovery
+👨‍🦱🎣,pêcheur,discovery
 🐾,animal,discovery
 🐜,fourmi,discovery
-🔎,élevage de fourmis,discovery
-🐧,antarctique,discovery
-🐜,fourmilière,discovery
+🔎🐜,élevage de fourmis,discovery
+🐧🧊,antarctique,discovery
+🐜🐜,fourmilière,discovery
 🥼,tablier,discovery
 🐠,aquarium,discovery
 🏺,archéologue,discovery
@@ -30,7 +30,7 @@ emoji,name,type
 🧑‍🚀,astronaute,discovery
 🔭,astronome,discovery
 🌍,atmosphère,discovery
-💣,bombe atomique,discovery
+💣⚛️,bombe atomique,discovery
 🌌,aurore polaire,discovery
 🏔️,avalanche,discovery
 🦜,volière,discovery
@@ -58,11 +58,11 @@ emoji,name,type
 🍺,bière,discovery
 🔔,cloche,discovery
 🚲,vélo,discovery
-⬆️,grand,discovery
+↕️,grand,discovery
 🔍,jumelles,discovery
 🐦,oiseau,discovery
-🐤,cage à oiseaux,discovery
-🏡,nichoir,discovery
+🐤📦,cage à oiseaux,discovery
+🏡🪹,nichoir,discovery
 🕳️,trou noir,discovery
 🔪,lame,discovery
 🍹,mixeur,discovery
@@ -83,19 +83,19 @@ emoji,name,type
 🌉,pont,discovery
 🧹,balai,discovery
 🪣,seau,discovery
-🎯,balle,discovery
+🥎,balle,discovery
 🦺,gilet pare-balles,discovery
 🚌,bus,discovery
-🔪,boucher,discovery
+🔪🧑,boucher,discovery
 🧈,beurre,discovery
 🦋,papillon,discovery
-🦋,filet à papillons,discovery
+🦋🥍,filet à papillons,discovery
 🚡,téléphérique,discovery
 🌵,cactus,discovery
 ⛓️,cage,discovery
 🎂,gâteau,discovery
 🐪,chameau,discovery
-🏕️,feu de camp,basic
+🏕️,feu de camp,discovery
 🕯️,bougie,discovery
 🍭,canne de bonbon,discovery
 💥,canon,discovery
@@ -224,7 +224,7 @@ emoji,name,type
 🐐,faune,discovery
 🚧,clôture,discovery
 🌾,champ,discovery
-🔥,feu,discovery
+🔥,feu,basic
 🧯,extincteur,discovery
 🧑‍🚒,pompier,discovery
 🔥,foyer,discovery
