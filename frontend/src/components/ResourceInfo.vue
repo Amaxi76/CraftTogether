@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import ResourceEmoji from './ResourceEmoji.vue';
 
 const emit = defineEmits(['close'])
 
@@ -89,9 +90,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
               <!-- Fiche de la ressource -->
               <div class="flex flex-col items-center gap-2 text-center">
-                <div class="flex size-28 items-center justify-center rounded-full border-2 border-dashed border-white/70 bg-white/10">
-                  <span class="text-6xl">{{ resource.emoji }}</span>
-                </div>
+                <ResourceEmoji :emoji="resource.emoji" class="border rounded-full border-dashed bg-white/10 overflow-hidden"/>
                 <h2 class="text-3xl font-bold uppercase tracking-widest">{{ resource.name }}</h2>
                 <span class="border border-white/60 px-3 py-0.5 text-xs uppercase tracking-widest">
                   {{ typeLabel }}

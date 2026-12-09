@@ -9,6 +9,7 @@ import {
   ApiError,
 } from '@/repositories/CraftingRepository.js'
 import Resource from '@/viewmodels/Resource.js'
+import ResourceEmoji from './ResourceEmoji.vue';
 
 const props = defineProps({
   resource1: { type: Object, required: true },
@@ -166,9 +167,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           <!-- Recette : A + B -->
           <div class="mb-6 flex items-center justify-center gap-2 border border-dashed border-white/60 bg-blue-950/25 py-4">
             <div class="flex w-32 flex-col items-center gap-3 text-center">
-              <div class="flex size-20 items-center justify-center rounded-full border border-dashed border-white/60 bg-white/10">
-                <span class="text-5xl">{{ resource1.emoji }}</span>
-              </div>
+              <ResourceEmoji :emoji="resource1.emoji" class="border rounded-full border-dashed bg-white/10 overflow-hidden" />
               <span class="text-sm">{{ resource1.name }}</span>
             </div>
 
@@ -178,9 +177,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
             </svg>
 
             <div class="flex w-32 flex-col items-center gap-3 text-center">
-              <div class="flex size-20 items-center justify-center rounded-full border border-dashed border-white/60 bg-white/10">
-                <span class="text-5xl">{{ resource2.emoji }}</span>
-              </div>
+              <ResourceEmoji :emoji="resource2.emoji" class="border rounded-full border-dashed bg-white/10 overflow-hidden" />
               <span class="text-sm">{{ resource2.name }}</span>
             </div>
           </div>
