@@ -9,7 +9,7 @@ import {
   ApiError,
 } from '@/repositories/CraftingRepository.js'
 import Resource from '@/viewmodels/Resource.js'
-import ResourceEmoji from './ResourceEmoji.vue';
+import ResourceEmoji from './ResourceEmoji.vue'
 
 const props = defineProps({
   resource1: { type: Object, required: true },
@@ -117,6 +117,16 @@ function removeLastEmoji() {
   emoji.value = splitEmojis(emoji.value).slice(0, -1).join('')
 }
 
+function shiftEmoji() {
+  const emojiArray = emoji.value.match(emojiRegex)
+  
+  if (!emojiArray || emojiArray.length <= 1) {
+    return
+  }
+  emojiArray.push(emojiArray.shift())
+  emoji.value = emojiArray.join("")
+}
+
 async function togglePicker() {
   showPicker.value = !showPicker.value
   if (!showPicker.value) return
@@ -139,7 +149,10 @@ watch(mode, () => {
   showPicker.value = false
 })
 
-onMounted(() => window.addEventListener('keydown', onKeydown))
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  togglePicker()
+})
 onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
@@ -204,36 +217,15 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
           <!-- Nouvel élément -->
           <div v-if="mode === 'new'">
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-4 my-1">
               <div class="flex shrink-0 flex-col items-center gap-2">
-                <input
-                  :value="emoji"
-                  @input="handleEmojiInputChange"
-                  aria-label="Emoji"
-                  placeholder="✨"
-                  class="size-24 shrink-0 rounded-full border border-dashed border-white/70 bg-white/10 text-center placeholder:text-white/30 focus:border-amber-200 focus:outline-none"
-                  :class="[{'text-5xl': nbEmoji < 2,'text-4xl': nbEmoji === 2,'text-3xl':nbEmoji > 2}]"
-                />
-                <div class="flex gap-1 text-xs uppercase tracking-wider">
-                  <button
-                    type="button"
-                    class="cursor-pointer border border-white/60 px-2 py-1 transition-colors duration-150 hover:bg-white/10"
-                    :class="showPicker ? 'bg-white/25 text-amber-200' : ''"
-                    :aria-expanded="showPicker"
-                    @click="togglePicker"
-                  >
-                    Choisir {{ nbEmoji }}/{{ MAX_EMOJIS }}
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Effacer le dernier emoji"
-                    class="cursor-pointer border border-white/60 px-2 py-1 transition-colors duration-150 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
-                    :disabled="!emoji"
-                    @click="removeLastEmoji"
-                  >
-                    <svg width="1.5em" height="1.5em" viewBox="0 -5 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns" aria-hidden="true" focusable="false"><defs /><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage"><g sketch:type="MSLayerGroup" transform="translate(-516.000000, -1144.000000)" fill="#ffffff"><path d="M538.708,1151.28 C538.314,1150.89 537.676,1150.89 537.281,1151.28 L534.981,1153.58 L532.742,1151.34 C532.352,1150.95 531.718,1150.95 531.327,1151.34 C530.936,1151.73 530.936,1152.37 531.327,1152.76 L533.566,1154.99 L531.298,1157.26 C530.904,1157.65 530.904,1158.29 531.298,1158.69 C531.692,1159.08 532.331,1159.08 532.725,1158.69 L534.993,1156.42 L537.232,1158.66 C537.623,1159.05 538.257,1159.05 538.647,1158.66 C539.039,1158.27 539.039,1157.63 538.647,1157.24 L536.408,1155.01 L538.708,1152.71 C539.103,1152.31 539.103,1151.68 538.708,1151.28 L538.708,1151.28 Z M545.998,1162 C545.998,1163.1 545.102,1164 543.996,1164 L526.467,1164 L518.316,1154.98 L526.438,1146 L543.996,1146 C545.102,1146 545.998,1146.9 545.998,1148 L545.998,1162 L545.998,1162 Z M543.996,1144 L526.051,1144 C525.771,1143.98 525.485,1144.07 525.271,1144.28 L516.285,1154.22 C516.074,1154.43 515.983,1154.71 515.998,1154.98 C515.983,1155.26 516.074,1155.54 516.285,1155.75 L525.271,1165.69 C525.467,1165.88 525.723,1165.98 525.979,1165.98 L525.979,1166 L543.996,1166 C546.207,1166 548,1164.21 548,1162 L548,1148 C548,1145.79 546.207,1144 543.996,1144 L543.996,1144 Z" sketch:type="MSShapeGroup" /></g></g></svg>
-                  </button>
-                </div>
+                
+                <ResourceEmoji
+                  :emoji="emoji" 
+                  class="rounded-full border border-dashed border-white/70 bg-white/10 text-center cursor-pointer hover:bg-white/20 overflow-hidden"
+                  :aria-expanded="showPicker"
+                  @click="shiftEmoji" />
+                
               </div>
               <input
                 v-model="name"
@@ -243,8 +235,29 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
                 class="min-w-0 flex-1 border-b border-white/70 bg-transparent p-2 text-lg placeholder:text-white/40 focus:border-amber-200 focus:outline-none"
               />
             </div>
+            <div class="flex gap-1 text-xs uppercase tracking-wider justify-end my-1">
+              <button
+                type="button"
+                class="cursor-pointer border border-white/60 px-2 py-1 transition-colors duration-150 hover:bg-white/10"
+                :class="showPicker ? 'bg-white/25 text-amber-200' : ''"
+                :aria-expanded="showPicker"
+                @click="togglePicker"
+              >
+                Emoji {{ nbEmoji }}/{{ MAX_EMOJIS }}
+              </button>
+              <button
+                type="button"
+                aria-label="Effacer le dernier emoji"
+                class="cursor-pointer border border-white/60 px-2 py-1 transition-colors duration-150 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                :disabled="!emoji"
+                @click="removeLastEmoji"
+              >
+                
+                    <svg width="1.5em" height="1.5em" viewBox="0 -5 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns" aria-hidden="true" focusable="false"><defs /><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage"><g sketch:type="MSLayerGroup" transform="translate(-516.000000, -1144.000000)" fill="#ffffff"><path d="M538.708,1151.28 C538.314,1150.89 537.676,1150.89 537.281,1151.28 L534.981,1153.58 L532.742,1151.34 C532.352,1150.95 531.718,1150.95 531.327,1151.34 C530.936,1151.73 530.936,1152.37 531.327,1152.76 L533.566,1154.99 L531.298,1157.26 C530.904,1157.65 530.904,1158.29 531.298,1158.69 C531.692,1159.08 532.331,1159.08 532.725,1158.69 L534.993,1156.42 L537.232,1158.66 C537.623,1159.05 538.257,1159.05 538.647,1158.66 C539.039,1158.27 539.039,1157.63 538.647,1157.24 L536.408,1155.01 L538.708,1152.71 C539.103,1152.31 539.103,1151.68 538.708,1151.28 L538.708,1151.28 Z M545.998,1162 C545.998,1163.1 545.102,1164 543.996,1164 L526.467,1164 L518.316,1154.98 L526.438,1146 L543.996,1146 C545.102,1146 545.998,1146.9 545.998,1148 L545.998,1162 L545.998,1162 Z M543.996,1144 L526.051,1144 C525.771,1143.98 525.485,1144.07 525.271,1144.28 L516.285,1154.22 C516.074,1154.43 515.983,1154.71 515.998,1154.98 C515.983,1155.26 516.074,1155.54 516.285,1155.75 L525.271,1165.69 C525.467,1165.88 525.723,1165.98 525.979,1165.98 L525.979,1166 L543.996,1166 C546.207,1166 548,1164.21 548,1162 L548,1148 C548,1145.79 546.207,1144 543.996,1144 L543.996,1144 Z" sketch:type="MSShapeGroup" /></g></g></svg>
+              </button>
+            </div>
 
-            <div v-show="showPicker" ref="pickerHost" class="mt-4" />
+            <div v-show="showPicker" ref="pickerHost" class="my-1"></div>
           </div>
 
           <!-- Élément existant -->
