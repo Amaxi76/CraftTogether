@@ -16,7 +16,6 @@ import ResourceInfo from '@/components/ResourceInfo.vue'
 import NewCombinaisonPrompt from '@/components/NewCombinaisonPrompt.vue'
 import ResourceList from '@/components/ResourceList.vue'
 import gsap from 'gsap'
-import { walkIdentifiers } from 'vue/compiler-sfc'
 const hour = new Date().getHours()
 const isDay = ref(hour >= 7 && hour <= 18)
 
@@ -226,7 +225,12 @@ async function fuseResources(source, target) {
     await applyCombinaison(source, target, combinaison)
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
-      askNewCombinaison(source, target)
+      if (toViewModel(source.id)?.crafter?.id !== 2 && toViewModel(target.id)?.crafter?.id !== 2){
+        askNewCombinaison(source, target)
+      } else {
+        source.pending = false
+        target.pending = false
+      }
     } else {
       failFusion(source, target, error)
     }
@@ -274,7 +278,7 @@ async function applyCombinaison(source, target, combinaison) {
   const a = detach(source)
   const b = detach(target)
 
-  await fuse(a, b, (x, y) => createResource(result.id, x, y), PRESETS[result.effect] ?? PRESETS.default)
+  await fuse(a, b, (x, y) => {createResource(result.id, x, y);physics.explosion(x,y, 20,200)}, PRESETS[result.effect] ?? PRESETS.default)
 }
 
 function failFusion(source, target, error) {

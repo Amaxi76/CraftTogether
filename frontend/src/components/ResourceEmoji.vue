@@ -2,7 +2,12 @@
 import { computed } from 'vue';
 
 const props = defineProps({ emoji: String })
-const emojies = computed(() => props.emoji?.match(/\p{Emoji}/ug) ?? ["❓"])
+
+const segmenter = new Intl.Segmenter('fr', { granularity: 'grapheme' })
+
+const splitEmojis = (str) => [...segmenter.segment(str)].map((s) => s.segment)
+
+const emojies = computed(() => splitEmojis(props.emoji) ?? ["❓"])
 </script>
 <template>
     <div class="relative size-15 text-center">
