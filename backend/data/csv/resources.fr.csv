@@ -95,7 +95,7 @@ emoji,name,type
 ⛓️,cage,discovery
 🎂,gâteau,discovery
 🐪,chameau,discovery
-🏕️,feu de camp,basic
+🏕️,feu de camp,discovery
 🕯️,bougie,discovery
 🍭,canne de bonbon,discovery
 💥,canon,discovery
@@ -224,7 +224,7 @@ emoji,name,type
 🐐,faune,discovery
 🚧,clôture,discovery
 🌾,champ,discovery
-🔥,feu,discovery
+🔥,feu,basic
 🧯,extincteur,discovery
 🧑‍🚒,pompier,discovery
 🔥,foyer,discovery
