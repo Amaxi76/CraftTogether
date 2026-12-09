@@ -1,8 +1,12 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
+import { Picker } from 'emoji-picker-element'
+import frI18n from 'emoji-picker-element/i18n/fr'
+import frDataSource from 'emoji-picker-element-data/fr/emojibase/data.json?url'
 import {
   addCombinaisonExistingResult,
   addCombinaisonCustomResult,
+  ApiError,
 } from '@/repositories/CraftingRepository.js'
 import Resource from '@/viewmodels/Resource.js'
 
@@ -14,6 +18,8 @@ const props = defineProps({
 
 const emit = defineEmits(['created', 'cancel'])
 
+const MAX_EMOJIS = 3
+
 const mode = ref('new') // 'new' | 'existing'
 const name = ref('')
 const emoji = ref('')
@@ -21,6 +27,8 @@ const selectedId = ref(null)
 const search = ref('')
 const saving = ref(false)
 const error = ref('')
+const showPicker = ref(false)
+const pickerHost = ref(null)
 
 const filteredResources = computed(() =>
   Object.entries(props.resources).filter(([, r]) =>
@@ -59,8 +67,9 @@ async function submit() {
 
     emit('created', combinaison)
   } catch (e) {
-    console.error(e)
-    error.value = "L'enregistrement a échoué : " + e.message
+    if (e instanceof ApiError && e.status === 400) {
+      error.value = "L'enregistrement a échoué : " + e.message
+    }
   } finally {
     saving.value = false
   }
@@ -71,23 +80,62 @@ function cancel() {
 }
 
 function onKeydown(event) {
-  if (event.key === 'Escape') cancel()
+  if (event.key !== 'Escape') return
+  // Échap ferme d'abord le sélecteur, puis la fenêtre
+  if (showPicker.value) showPicker.value = false
+  else cancel()
 }
 
 
+// ---- emojis ----------------------------------------------------------------
+
 const emojiRegex = /[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\u{1F9B0}-\u{1F9B3}\u{200D}\u{FE0F}]/gu
-function handleEmojiInputChange(event){
+const segmenter = new Intl.Segmenter('fr', { granularity: 'grapheme' })
+
+const splitEmojis = (str) => [...segmenter.segment(str)].map((s) => s.segment)
+// MAX_EMOJIS emojis au maximum (un emoji composé compte pour un seul)
+const limitEmojis = (str) => splitEmojis(str).slice(0, MAX_EMOJIS).join('')
+
+function handleEmojiInputChange(event) {
   const saisie = event.target.value
   const matches = saisie.match(emojiRegex)
-  let nettoye = matches ? matches.join('') : ''
+  const nettoye = limitEmojis(matches ? matches.join('') : '')
 
   emoji.value = nettoye
   event.target.value = nettoye
 }
-const segmenter = new Intl.Segmenter('fr', { granularity: 'grapheme' })
-const nbEmoji = computed(()=>{
-  if (!emoji.value) return 0
-  return [...segmenter.segment(emoji.value)].length
+
+const nbEmoji = computed(() => (emoji.value ? splitEmojis(emoji.value).length : 0))
+
+function addEmoji(unicode) {
+  emoji.value = limitEmojis(emoji.value + unicode)
+  if (nbEmoji.value >= MAX_EMOJIS) showPicker.value = false
+}
+
+function removeLastEmoji() {
+  emoji.value = splitEmojis(emoji.value).slice(0, -1).join('')
+}
+
+async function togglePicker() {
+  showPicker.value = !showPicker.value
+  if (!showPicker.value) return
+
+  await nextTick()
+  const host = pickerHost.value
+  if (!host || host.childElementCount) return // déjà créé
+
+  const picker = new Picker({ locale: 'fr', i18n: frI18n, dataSource: frDataSource })
+  picker.classList.add('dark')
+  picker.style.width = '100%'
+  picker.style.height = '20rem'
+  picker.style.setProperty('--background', 'rgb(3 89 142 / 0.9)')
+  picker.style.setProperty('--border-color', 'rgb(255 255 255 / 0.4)')
+  picker.addEventListener('emoji-click', (event) => addEmoji(event.detail.unicode))
+  host.appendChild(picker)
+}
+
+watch(mode, () => {
+  showPicker.value = false
 })
 
 onMounted(() => window.addEventListener('keydown', onKeydown))
@@ -158,22 +206,48 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           </div>
 
           <!-- Nouvel élément -->
-          <div v-if="mode === 'new'" class="flex items-center gap-4">
-            <input
-              :value="emoji"
-              @input="handleEmojiInputChange"
-              aria-label="Emoji"
-              placeholder="✨"
-              class="size-24 shrink-0 rounded-full border border-dashed border-white/70 bg-white/10 text-center placeholder:text-white/30 focus:border-amber-200 focus:outline-none"
-              :class="[{'text-5xl': nbEmoji < 2,'text-4xl': nbEmoji === 2,'text-3xl':nbEmoji > 2}]"
-            />
-            <input
-              v-model="name"
-              aria-label="Nom"
-              placeholder="Nom de l'élément"
-              maxlength="50"
-              class="min-w-0 flex-1 border-b border-white/70 bg-transparent p-2 text-lg placeholder:text-white/40 focus:border-amber-200 focus:outline-none"
-            />
+          <div v-if="mode === 'new'">
+            <div class="flex items-center gap-4">
+              <div class="flex shrink-0 flex-col items-center gap-2">
+                <input
+                  :value="emoji"
+                  @input="handleEmojiInputChange"
+                  aria-label="Emoji"
+                  placeholder="✨"
+                  class="size-24 shrink-0 rounded-full border border-dashed border-white/70 bg-white/10 text-center placeholder:text-white/30 focus:border-amber-200 focus:outline-none"
+                  :class="[{'text-5xl': nbEmoji < 2,'text-4xl': nbEmoji === 2,'text-3xl':nbEmoji > 2}]"
+                />
+                <div class="flex gap-1 text-xs uppercase tracking-wider">
+                  <button
+                    type="button"
+                    class="cursor-pointer border border-white/60 px-2 py-1 transition-colors duration-150 hover:bg-white/10"
+                    :class="showPicker ? 'bg-white/25 text-amber-200' : ''"
+                    :aria-expanded="showPicker"
+                    @click="togglePicker"
+                  >
+                    Choisir {{ nbEmoji }}/{{ MAX_EMOJIS }}
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Effacer le dernier emoji"
+                    class="cursor-pointer border border-white/60 px-2 py-1 transition-colors duration-150 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                    :disabled="!emoji"
+                    @click="removeLastEmoji"
+                  >
+                    ⌫
+                  </button>
+                </div>
+              </div>
+              <input
+                v-model="name"
+                aria-label="Nom"
+                placeholder="Nom de l'élément"
+                maxlength="50"
+                class="min-w-0 flex-1 border-b border-white/70 bg-transparent p-2 text-lg placeholder:text-white/40 focus:border-amber-200 focus:outline-none"
+              />
+            </div>
+
+            <div v-show="showPicker" ref="pickerHost" class="mt-4" />
           </div>
 
           <!-- Élément existant -->
