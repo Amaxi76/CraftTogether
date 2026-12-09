@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import { initLightFlicker } from '../assets/workbench_effects/light_manager.js'
 
 import dayOnly from '../assets/day/day_onlylight3.png'
@@ -15,7 +15,6 @@ import ResourceInfo from '@/components/ResourceInfo.vue'
 import NewCombinaisonPrompt from '@/components/NewCombinaisonPrompt.vue'
 import ResourceList from '@/components/ResourceList.vue'
 import gsap from 'gsap'
-
 const hour = new Date().getHours()
 const isDay = ref(hour >= 7 && hour <= 18)
 
@@ -72,6 +71,8 @@ const showModal = ref(false)
 let offset = { x: 0, y: 0 }
 const resourceLookedUp = ref(null)
 
+let cachedRects = new Map()
+
 function grabResource(instance, event) {
   if (event.button !== 0 || instance.pending) return
   offset = {
@@ -85,53 +86,55 @@ let currentOverlay = undefined
 
 function moveResource(event) {
   if (!grabbed.value) return
-  grabbed.value.position.x = event.clientX - offset.x
-  grabbed.value.position.y = event.clientY - offset.y
-  grabbed.value.danger = isInSidebar(getElement(grabbed.value))
-
-  for (const instance of visibleResources.value) {
-    instance.overlay = false
-  }
-
-  visibleResources.value.sort((e1,e2) => e1.position.y - e2.position.y)
-
   const source = grabbed.value
-  const target = findOverlapping(getElement(source))
-  if (target){
-    target.overlay = true
-    currentOverlay = target.value
-  }
+  source.position.x = event.clientX - offset.x
+  source.position.y = event.clientY - offset.y
 
+  const rect = getElement(source).getBoundingClientRect()
+  source.danger = isInSidebar(rect)
+
+  for (const instance of visibleResources.value) instance.overlay = false
+  const target = findOverlapping(source, rect)
+  if (target) target.overlay = true
 }
 
-function isInSidebar(el) {
-  return el.getBoundingClientRect().left > window.innerWidth - 400
+watch(grabbed, (instance) => {
+  cachedRects.clear()
+  if (!instance) return
+  for (const r of visibleResources.value) {
+    const el = getElement(r)
+    if (el) cachedRects.set(r.uid, el.getBoundingClientRect())
+  }
+}, { flush: 'post' })
+
+function isInSidebar(rect) {
+  return rect.left > window.innerWidth - 400
 }
 
 function releaseResource() {
   if (!grabbed.value) return
   const source = grabbed.value
-  const target = findOverlapping(getElement(source))
+  const rect = getElement(source).getBoundingClientRect()
+  const target = findOverlapping(source, rect)
+  visibleResources.value.sort((e1, e2) => e1.position.y - e2.position.y)
   grabbed.value = null
   if (target) {
     fuseResources(source, target)
-  } else {
-    if (isInSidebar(getElement(source))) {
-      visibleResources.value = visibleResources.value.filter(e => e !== source)
-    }
+  } else if (isInSidebar(rect)) {
+    visibleResources.value = visibleResources.value.filter((e) => e !== source)
   }
 }
 
-function findOverlapping(element) {
-  const other = Array.from(document.querySelectorAll('.resource'))
-    .find((e) => e !== element && isOverlapping(element, e))
-  if (!other) return null
-  return visibleResources.value.find((r) => r.uid === Number(other.dataset.uid) && !r.pending)
+function findOverlapping(source, rect) {
+  for (const resource of visibleResources.value) {
+    if (resource === source || resource.pending) continue
+    const other = cachedRects.get(resource.uid)
+    if (other && rectsOverlap(rect, other)) return resource
+  }
+  return null
 }
 
-function isOverlapping(el1, el2) {
-  const a = el1.getBoundingClientRect()
-  const b = el2.getBoundingClientRect()
+function rectsOverlap(a, b) {
   return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom)
 }
 
@@ -340,13 +343,11 @@ onUnmounted(() => {
   </div>
 
   <div class="fixed inset-0 w-screen h-screen isolate">
-    <img ref="onlyLightEl" :src="onlyLightSrc" class="layer-img mix-blend-screen">
+    <img ref="onlyLightEl" :src="onlyLightSrc" class="layer-img mix-blend-screen" style="will-change:opacity" >
     <img :src="noLightSrc" class="layer-img -z-10">
   </div>
 
-  <ResourceList :resources="resources" @spawn="spawnResource" @open-info="openResourceInfo">
-
-  </ResourceList>
+  <ResourceList :resources="resources" @spawn="spawnResource" @open-info="openResourceInfo"/>
 
   <Transition name="pop">
     <NewCombinaisonPrompt v-if="unknownPair && !showModal" :key="`${unknownPair.source.uid}-${unknownPair.target.uid}`"
