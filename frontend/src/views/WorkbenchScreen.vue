@@ -25,6 +25,8 @@ const resources = ref({})
 
 const combinaisons = ref({})
 
+const nouveauUid = ref(null)
+
 
 async function refreshResources() {
   resources.value = {}
@@ -108,13 +110,17 @@ function onPhysicsFrame(instance, held) {
   if (target) target.overlay = true
 }
 
+let releasedUid = null
+
 // obj a l'arret, on check la fusion
 function onPhysicsSettle(instance) {
   const element = getElement(instance)
   if (!element || instance.pending) return
+  const droppedByUser = instance.uid === releasedUid
+  if (droppedByUser) releasedUid = null
   snapshotRects()
   const target = findOverlapping(instance, element.getBoundingClientRect())
-  if (target) fuseResources(instance, target)
+  if (target) fuseResources(instance, target, droppedByUser)
 }
 
 function grabResource(instance, event) {
@@ -144,6 +150,7 @@ function releaseResource() {
   for (const r of visibleResources.value) r.overlay = false
 
   visibleResources.value.sort((e1, e2) => e1.position.y - e2.position.y)
+  releasedUid = source.uid
   physics.release(source)
 }
 
@@ -175,6 +182,8 @@ function detach(instance) {
     'perspective-dramatic', 'transform-3d', 'will-change-transform',
   )
   clone.removeAttribute('data-uid')
+
+  clone.querySelector(':scope > img.animate-spin')?.remove()
 
   const inner = clone.firstElementChild
   inner?.classList.remove(
@@ -215,7 +224,7 @@ function registerCombinaison(combinaison) {
   })
 }
 
-async function fuseResources(source, target) {
+async function fuseResources(source, target, askIfNotExist = true) {
   source.pending = true
   target.pending = true
   errorMessage.value = ''
@@ -225,7 +234,7 @@ async function fuseResources(source, target) {
     await applyCombinaison(source, target, combinaison)
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
-      if (toViewModel(source.id)?.crafter?.id !== 2 && toViewModel(target.id)?.crafter?.id !== 2){
+      if (toViewModel(source.id)?.crafter?.id !== 2 && toViewModel(target.id)?.crafter?.id !== 2 && askIfNotExist){
         askNewCombinaison(source, target)
       } else {
         source.pending = false
@@ -264,6 +273,8 @@ async function applyCombinaison(source, target, combinaison) {
     throw new Error('Résultat de combinaison incomplet')
   }
 
+  const isNewDiscovery = !resources.value[result.id] 
+
   resources.value[result.id] = {
     type: result.type,
     name: result.name,
@@ -274,11 +285,13 @@ async function applyCombinaison(source, target, combinaison) {
     effect: result.effect ?? '',
   }
   registerCombinaison(combinaison)
-  console.log(result.effect)
   const a = detach(source)
   const b = detach(target)
 
-  await fuse(a, b, (x, y) => {createResource(result.id, x, y);physics.explosion(x,y, 20,200)}, PRESETS[result.effect] ?? PRESETS.default)
+  await fuse(a, b, (x, y) => {
+    physics.explosion(x, y, 20, 200)
+    return createResource(result.id, x, y, isNewDiscovery)
+  }, PRESETS[result.effect] ?? PRESETS.default)
 }
 
 function failFusion(source, target, error) {
@@ -320,8 +333,14 @@ function addResource(id, x, y) {
 
 
 
-async function createResource(id, x, y) {
+async function createResource(id, x, y, isNew = false) {
   const instance = addResource(id, x, y)
+  if (isNew) {
+    nouveauUid.value = instance.uid
+    setTimeout(() => {
+      if (nouveauUid.value === instance.uid) nouveauUid.value = null
+    }, 3000)
+  }
   await nextTick()
   const element = getElement(instance)
   const inner = element.firstElementChild
@@ -342,6 +361,11 @@ let flicker
 
 function openResourceInfo(resourceId) {
   resourceLookedUp.value = Number(resourceId)
+}
+
+function duplicateResource(instance) {
+  if (instance.pending) return
+  addResource(instance.id, instance.position.x + 30, instance.position.y + 30)
 }
 
 onMounted(() => {
@@ -368,8 +392,8 @@ onUnmounted(() => {
 <template>
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
     <ResourceOnTable :ref="(component) => setElement(instance.uid, component)" v-for="instance in visibleResources"
-      :key="instance.uid" :data-uid="instance.uid" :grabbed="grabbed" :instance="instance" :resources="resources"
-      @grab="grabResource">
+      :key="instance.uid" :data-uid="instance.uid" :grabbed="grabbed" :instance="instance" :resources="resources" :nouveau-uid="nouveauUid"
+      @grab="grabResource" @duplicate="duplicateResource">
     </ResourceOnTable>
   </div>
 
