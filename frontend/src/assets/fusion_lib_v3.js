@@ -808,13 +808,13 @@ const DEFAULT = {
 };
 
 const PRESETS = {
-  "magic_star": MAGIC_STAR,
-  "water": WATER,
-  "spiral": SPIRAL,
+  "STARS": MAGIC_STAR,
+  "AQUA": WATER,
+  "SPIRAL": SPIRAL,
   "vortex": VORTEX,
-  "electric": ELECTRIC,
+  "ELECTRICITY": ELECTRIC,
   "confetti": CONFETTI,
-  "blob": BLOB,
+  "BLOB": BLOB,
   "default": DEFAULT,
 };
 

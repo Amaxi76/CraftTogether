@@ -37,13 +37,17 @@ export default class Resource extends Model {
      * @param {string} data.type
      * @param {string} data.name
      * @param {string} data.emoji
+     * @param {number} data.weight
+     * @param {string} data.effect
      * @param {Crafter | null} [data.crafter]
      */
-    constructor({ id, type, name, emoji, crafter }) {
+    constructor({ id, type, name, emoji, weight, effect, crafter }) {
         super({ id })
         this.type = type
         this.name = name
         this.emoji = emoji
+        this.weight = weight
+        this.effect = effect
         this.crafter = crafter
     }
 
@@ -67,6 +71,8 @@ export default class Resource extends Model {
             type: this.type,
             name: this.name,
             emoji: this.emoji,
+            weight: this.weight,
+            effect: this.effect,
             crafter: this.crafter?.clone() || null
         })
     }

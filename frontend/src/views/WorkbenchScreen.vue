@@ -7,7 +7,7 @@ import dayOnly from '../assets/day/day_onlylight3.png'
 import dayNo from '../assets/day/day_nolight3.png'
 import nightOnly from '../assets/night/night_onlylight3.png'
 import nightNo from '../assets/night/night_nolight3.png'
-import { getInventory, getCombinaison } from '@/repositories/CraftingRepository.js'
+import { getInventory, getCombinaison, ApiError } from '@/repositories/CraftingRepository.js'
 import Resource from '@/viewmodels/Resource.js'
 import ResourceOnTable from '@/components/ResourceOnTable.vue'
 import NewCombinaisonModal from '@/components/NewCombinaisonModal.vue'
@@ -223,7 +223,7 @@ async function fuseResources(source, target) {
     const combinaison = await getCombinaison(toViewModel(source.id), toViewModel(target.id))
     await applyCombinaison(source, target, combinaison)
   } catch (error) {
-    if (error.message.includes('404')) {
+    if (error instanceof ApiError && error.status === 404) {
       askNewCombinaison(source, target)
     } else {
       failFusion(source, target, error)
@@ -265,12 +265,14 @@ async function applyCombinaison(source, target, combinaison) {
     crafter: result.crafter,
     discoveredAt: resources.value[result.id]?.discoveredAt ?? new Date().toISOString(),
     weight: result.weight ?? 1,
+    effect: result.effect ?? '',
   }
   registerCombinaison(combinaison)
-
+  console.log(result.effect)
   const a = detach(source)
   const b = detach(target)
-  await fuse(a, b, (x, y) => createResource(result.id, x, y), PRESETS.default)
+
+  await fuse(a, b, (x, y) => createResource(result.id, x, y), PRESETS[result.effect] ?? PRESETS.default)
 }
 
 function failFusion(source, target, error) {

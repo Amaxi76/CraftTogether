@@ -32,18 +32,67 @@ const CRAFTER_ID = 2
  * @property {Resource[]} resources
  * @property {Record<number, CombinaisonEntry[]>} combinaisons
  */
+export class ApiError extends Error {
+  /**
+   * @param {number} status
+   * @param {string} message
+   * @param {any} [body]
+   */
+  constructor(status, message, body) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status
+    this.body = body
+  }
+}
 
 /**
- * @param {string} path
- * @param {RequestInit} [options]
- * @returns {Promise<any>}
+ * @param {Response} response 
+ * @returns 
  */
-async function request(path, options) {
-  const response = await fetch(`${BACKEND_URL}${path}`, options)
-  if (!response.ok) {
-    throw new Error(`Response status: ${response.status}`)
+async function readBody(response) {
+  const text = await response.text()
+  if (!text) return null
+  try {
+    return JSON.parse(text)
+  } catch {
+    return text
   }
-  return response.json()
+}
+
+/**
+ * @param {*} body 
+ * @returns 
+ */
+function extractMessage(body) {
+  if (typeof body === 'string' && body) return body
+  if (typeof body?.message === 'string') return body.message
+  if (typeof body?.error === 'string') return body.error
+  return null
+}
+
+/**
+ * @param {string} path 
+ * @param {*} options 
+ * @returns 
+ */
+async function request(path, options = {}) {
+  let response
+  try {
+    response = await fetch(`${BACKEND_URL}${path}`, options)
+  } catch {
+    throw new ApiError(0, 'Serveur injoignable')
+  }
+
+  const body = await readBody(response)
+  if (!response.ok) {
+    throw new ApiError(
+      response.status,
+      extractMessage(body) ?? (response.statusText || `Erreur ${response.status}`),
+      body,
+    )
+  }
+  return body
 }
 
 /**

@@ -8,11 +8,11 @@ const COLUMNS = [
     "advancement_id", "advancement_discovered_at",
     "crafter_id", "crafter_role", "crafter_nickname",
     "combinaison_id", "json",
-    "resource1_id", "resource1_type", "resource1_name", "resource1_emoji",
+    "resource1_id", "resource1_type", "resource1_name", "resource1_emoji", "resource1_weight", "resource1_effect",
     "resource1_crafter_id", "resource1_crafter_role", "resource1_crafter_nickname",
-    "resource2_id", "resource2_type", "resource2_name", "resource2_emoji",
+    "resource2_id", "resource2_type", "resource2_name", "resource2_emoji", "resource2_weight", "resource2_effect",
     "resource2_crafter_id", "resource2_crafter_role", "resource2_crafter_nickname",
-    "result_id", "result_type", "result_name", "result_emoji",
+    "result_id", "result_type", "result_name", "result_emoji", "result_weight", "result_effect",
     "result_crafter_id", "result_crafter_role", "result_crafter_nickname",
 ]
 
@@ -29,6 +29,8 @@ const COLUMNS = [
  * @param {string} data.resource1_type
  * @param {string} data.resource1_name
  * @param {string} data.resource1_emoji
+ * @param {number} data.resource1_weight
+ * @param {string} data.resource1_effect
  * @param {number} data.resource1_crafter_id
  * @param {string} data.resource1_crafter_role
  * @param {string} data.resource1_crafter_nickname
@@ -36,6 +38,8 @@ const COLUMNS = [
  * @param {string} data.resource2_type
  * @param {string} data.resource2_name
  * @param {string} data.resource2_emoji
+ * @param {number} data.resource2_weight
+ * @param {string} data.resource2_effect
  * @param {number} data.resource2_crafter_id
  * @param {string} data.resource2_crafter_role
  * @param {string} data.resource2_crafter_nickname
@@ -43,6 +47,8 @@ const COLUMNS = [
  * @param {string} data.result_type
  * @param {string} data.result_name
  * @param {string} data.result_emoji
+ * @param {number} data.result_weight
+ * @param {string} data.result_effect
  * @param {number} data.result_crafter_id
  * @param {string} data.result_crafter_role
  * @param {string} data.result_crafter_nickname

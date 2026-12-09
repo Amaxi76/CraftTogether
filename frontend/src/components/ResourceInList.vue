@@ -42,7 +42,7 @@ const resourceType = {
         type="div"
         class="flex-none p-1 m-1 rounded cursor-pointer hover:bg-white/20"
         aria-label="Informations"
-        @click="emit('openInfo', resourceId)"
+        @mousedown.left.stop="emit('openInfo', resourceId)"
       >
         <svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z" />
