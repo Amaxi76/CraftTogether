@@ -74,7 +74,7 @@ const CSS_EASES = {
   "ease-in-out": cubic_bezier(0.42, 0, 0.58, 1),
   linear: "none",
 };
-const BURST_EASE = cubic_bezier(0.1, 0.5, 0.3, 1); // easing historique de burst()
+const BURST_EASE = cubic_bezier(0.2, 0.4, 0.6, .8); // easing historique de burst()
 
 function css_ease(name) {
   return typeof name === "string" && name in CSS_EASES ? CSS_EASES[name] : name;
@@ -673,7 +673,7 @@ const MAGIC_STAR = {
 
 const WATER = {
   approach_duration: 250,
-  post_fusion_duration: 500,
+  post_fusion_duration: 750,
   join_to_center: true,
   elementA: [
     shake(0, 0, 10, [0.2, 0.8, 1.0, 1.0, 1.0], 5.0),
@@ -694,6 +694,58 @@ const WATER = {
   fx_post_fusion: [
     burst(28, 540, 8, 16, ["#b0e6ff", "#66abff", "#616df4", "#ffffff"], 1.0, trajectory_gravity(500, 1500)),
     shockwave(80, 3.0, 500, ["#b0dfff", "#66ebff", "#61c1f4", "#ffffff"], 1.0),
+  ],
+};
+
+const FIRE = {
+  approach_duration: 250,
+  post_fusion_duration: 500,
+  join_to_center: true,
+  elementA: [
+    shake(0, 0, 10, [0.2, 0.8, 1.0, 1.0, 1.0], 5.0),
+    scale_effect(1.0, 0.0),
+    brighten(1.0, 3.0),
+  ],
+  elementB: [
+    shake(0, 0, 10, [0.2, 1.0, 1.0, 1.0, 1.0], 5.0),
+    scale_effect(1.0, 0.0),
+    brighten(1.0, 3.0),
+  ],
+  result: [
+    shake(0, 0, 10, [1.0, 1.0, 0.8, 0.0], 5.0),
+    scale_effect(0.0, 1.0),
+    brighten(3.0, 1.0),
+  ],
+  fx_pre_fusion: [],
+  fx_post_fusion: [
+    burst(28, 200, 2, 8, ["#ffb0b0", "#ff6666", "#f58362", "#ffffff"], 1.0, trajectory_gravity(500, -1500)),
+    shockwave(80, 3.0, 500, ["#ffc9b0", "#ffd466", "#f59262", "#ffffff"], 1.0),
+  ],
+};
+
+const STONE = {
+  approach_duration: 250,
+  post_fusion_duration: 500,
+  join_to_center: true,
+  elementA: [
+    shake(0, 0, 10, [0.2, 0.8, 1.0, 1.0, 1.0], 5.0),
+    scale_effect(1.0, 0.0),
+    brighten(1.0, 3.0),
+  ],
+  elementB: [
+    shake(0, 0, 10, [0.2, 1.0, 1.0, 1.0, 1.0], 5.0),
+    scale_effect(1.0, 0.0),
+    brighten(1.0, 3.0),
+  ],
+  result: [
+    shake(0, 0, 10, [1.0, 1.0, 0.8, 0.0], 5.0),
+    scale_effect(0.0, 1.0),
+    brighten(3.0, 1.0),
+  ],
+  fx_pre_fusion: [],
+  fx_post_fusion: [
+    burst(28, 200, 8, 10, ["#b0b0b0", "#666666", "#828282", "#ffffff"], 1.0),
+    shockwave(80, 3.0, 500, ["#c7c7c7", "#d1d1d1", "#929262", "#ffffff"], 1.0),
   ],
 };
 
@@ -810,11 +862,17 @@ const DEFAULT = {
 const PRESETS = {
   "STARS": MAGIC_STAR,
   "AQUA": WATER,
+  "FIRE": FIRE,
   "SPIRAL": SPIRAL,
-  "vortex": VORTEX,
   "ELECTRICITY": ELECTRIC,
-  "confetti": CONFETTI,
   "BLOB": BLOB,
+  "DEFAULT": DEFAULT,
+
+  "STONE": STONE,
+  
+  "vortex": VORTEX,
+  "confetti": CONFETTI,
+
   "default": DEFAULT,
 };
 
