@@ -3,7 +3,7 @@ import Combinaison from "../models/Combinaison.js"
 import Crafter from "../models/Crafter.js"
 import Resource from "../models/Resource.js"
 
-const EMOJI_REGEX = /^\p{Emoji}{1,3}$/u
+const EMOJI_REGEX = /^((?:(?:\p{Regional_Indicator}){2}|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u20E3)?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*)){1,3}$/u;
 const ID_REGEX = /^\d+$/
 
 /**
