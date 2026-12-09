@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import { initLightFlicker } from '../assets/workbench_effects/light_manager.js'
+import { createResourcePhysics } from '@/assets/workbench_effects/resource_physics.js'
 
 import dayOnly from '../assets/day/day_onlylight3.png'
 import dayNo from '../assets/day/day_nolight3.png'
@@ -18,6 +19,8 @@ import gsap from 'gsap'
 const hour = new Date().getHours()
 const isDay = ref(hour >= 7 && hour <= 18)
 
+const SIDEBAR_WIDTH = 400
+
 const resources = ref({})
 
 const combinaisons = ref({})
@@ -34,6 +37,7 @@ async function refreshResources() {
       emoji: resource.emoji,
       crafter: resource.crafter,
       type: resource.type,
+      weight: resource.weight ?? 1,
     }
   }
   for (const [id, list] of Object.entries(result.combinaisons)) {
@@ -59,7 +63,7 @@ function setElement(uid, component) {
 
 let nextUid = 0
 function createInstance(id, x, y) {
-  return { uid: ++nextUid, id: Number(id), position: { x, y }, pending: false, overlay:false }
+  return { uid: ++nextUid, id: Number(id), position: { x, y }, pending: false, overlay: false }
 }
 
 const visibleResources = ref([])
@@ -68,61 +72,78 @@ const errorMessage = ref('')
 
 const unknownPair = ref(null)
 const showModal = ref(false)
-let offset = { x: 0, y: 0 }
 const resourceLookedUp = ref(null)
 
 let cachedRects = new Map()
 
-function grabResource(instance, event) {
-  if (event.button !== 0 || instance.pending) return
-  offset = {
-    x: event.clientX - instance.position.x,
-    y: event.clientY - instance.position.y,
-  }
-  grabbed.value = instance
-}
-
-let currentOverlay = undefined
-
-function moveResource(event) {
-  if (!grabbed.value) return
-  const source = grabbed.value
-  source.position.x = event.clientX - offset.x
-  source.position.y = event.clientY - offset.y
-
-  const rect = getElement(source).getBoundingClientRect()
-  source.danger = isInSidebar(rect)
-
-  for (const instance of visibleResources.value) instance.overlay = false
-  const target = findOverlapping(source, rect)
-  if (target) target.overlay = true
-}
-
-watch(grabbed, (instance) => {
+function snapshotRects() {
   cachedRects.clear()
-  if (!instance) return
   for (const r of visibleResources.value) {
     const el = getElement(r)
     if (el) cachedRects.set(r.uid, el.getBoundingClientRect())
   }
+}
+
+const physics = createResourcePhysics({
+  getElement,
+  getWeight:(instance) => resources.value[instance.id]?.weight ?? 1,
+  isInSidebar: (x) => isInSidebar({ left: x }),
+  onFrame: onPhysicsFrame,
+  onSettle: onPhysicsSettle,
+  onDiscard: (instance) => {
+    visibleResources.value = visibleResources.value.filter((r) => r !== instance)
+  },
+})
+
+function onPhysicsFrame(instance, held) {
+  if (!held) return
+  const element = getElement(instance)
+  if (!element) return
+  const rect = element.getBoundingClientRect()
+  instance.danger = isInSidebar(rect)
+
+  for (const r of visibleResources.value) r.overlay = false
+  const target = findOverlapping(instance, rect)
+  if (target) target.overlay = true
+}
+
+// obj a l'arret, on check la fusion
+function onPhysicsSettle(instance) {
+  const element = getElement(instance)
+  if (!element || instance.pending) return
+  snapshotRects()
+  const target = findOverlapping(instance, element.getBoundingClientRect())
+  if (target) fuseResources(instance, target)
+}
+
+function grabResource(instance, event) {
+  if (event.button !== 0 || instance.pending) return
+  grabbed.value = instance
+  physics.grab(instance, event.clientX, event.clientY)
+}
+
+function moveResource(event) {
+  if (!grabbed.value) return
+  physics.move(grabbed.value, event)
+}
+
+watch(grabbed, (instance) => {
+  if (instance) snapshotRects()
 }, { flush: 'post' })
 
 function isInSidebar(rect) {
-  return rect.left > window.innerWidth - 400
+  return rect.left > window.innerWidth - SIDEBAR_WIDTH
 }
 
 function releaseResource() {
   if (!grabbed.value) return
   const source = grabbed.value
-  const rect = getElement(source).getBoundingClientRect()
-  const target = findOverlapping(source, rect)
-  visibleResources.value.sort((e1, e2) => e1.position.y - e2.position.y)
   grabbed.value = null
-  if (target) {
-    fuseResources(source, target)
-  } else if (isInSidebar(rect)) {
-    visibleResources.value = visibleResources.value.filter((e) => e !== source)
-  }
+  source.danger = false
+  for (const r of visibleResources.value) r.overlay = false
+
+  visibleResources.value.sort((e1, e2) => e1.position.y - e2.position.y)
+  physics.release(source)
 }
 
 function findOverlapping(source, rect) {
@@ -143,6 +164,7 @@ function toViewModel(id) {
 }
 
 function detach(instance) {
+  physics.forget(instance)
   const element = getElement(instance)
   const rect = element.getBoundingClientRect()
   const clone = element.cloneNode(true)
@@ -201,7 +223,6 @@ async function fuseResources(source, target) {
     const combinaison = await getCombinaison(toViewModel(source.id), toViewModel(target.id))
     await applyCombinaison(source, target, combinaison)
   } catch (error) {
-    // 404 = la combinaison n'existe pas encore dans la base
     if (error.message.includes('404')) {
       askNewCombinaison(source, target)
     } else {
@@ -211,13 +232,11 @@ async function fuseResources(source, target) {
 }
 
 function askNewCombinaison(source, target) {
-  // Si la modale est déjà ouverte, on libère simplement la nouvelle paire
   if (showModal.value) {
     source.pending = false
     target.pending = false
     return
   }
-  // Une ancienne bulle est remplacée par la nouvelle
   if (unknownPair.value) cancelCombinaison()
 
   const a = getElement(source).getBoundingClientRect()
@@ -228,7 +247,6 @@ function askNewCombinaison(source, target) {
   unknownPair.value = {
     source,
     target,
-    // on évite que la bulle sorte de l'écran
     x: Math.min(Math.max(x, 180), window.innerWidth - 180),
     y: Math.min(Math.max(y, 80), window.innerHeight - 80),
   }
@@ -246,6 +264,7 @@ async function applyCombinaison(source, target, combinaison) {
     emoji: result.emoji,
     crafter: result.crafter,
     discoveredAt: resources.value[result.id]?.discoveredAt ?? new Date().toISOString(),
+    weight: result.weight ?? 1,
   }
   registerCombinaison(combinaison)
 
@@ -280,11 +299,10 @@ function cancelCombinaison() {
   showModal.value = false
 }
 
-
-// Clic dans le panneau : pose un nouvel exemplaire sur l'établi
 function spawnResource(id, event) {
-  offset = { x: 40, y: 20 }
-  grabbed.value = addResource(id, event.clientX - offset.x, event.clientY - offset.y)
+  const instance = addResource(id, event.clientX - 40, event.clientY - 20)
+  grabbed.value = instance
+  physics.grab(instance, event.clientX, event.clientY)
 }
 
 function addResource(id, x, y) {
@@ -329,6 +347,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   flicker?.stop()
+  physics.dispose()
   window.removeEventListener('mousemove', moveResource)
   window.removeEventListener('mouseup', releaseResource)
 })
@@ -343,11 +362,11 @@ onUnmounted(() => {
   </div>
 
   <div class="fixed inset-0 w-screen h-screen isolate">
-    <img ref="onlyLightEl" :src="onlyLightSrc" class="layer-img mix-blend-screen" style="will-change:opacity" >
+    <img ref="onlyLightEl" :src="onlyLightSrc" class="layer-img mix-blend-screen" style="will-change:opacity">
     <img :src="noLightSrc" class="layer-img -z-10">
   </div>
 
-  <ResourceList :resources="resources" @spawn="spawnResource" @open-info="openResourceInfo"/>
+  <ResourceList :resources="resources" @spawn="spawnResource" @open-info="openResourceInfo" />
 
   <Transition name="pop">
     <NewCombinaisonPrompt v-if="unknownPair && !showModal" :key="`${unknownPair.source.uid}-${unknownPair.target.uid}`"
