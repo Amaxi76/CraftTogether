@@ -9,7 +9,8 @@ import {
   ApiError,
 } from '@/repositories/CraftingRepository.js'
 import Resource from '@/viewmodels/Resource.js'
-import ResourceEmoji from './ResourceEmoji.vue';
+import ResourceEmoji from './ResourceEmoji.vue'
+import NavTabs from './NavTabs.vue'
 
 const props = defineProps({
   resource1: { type: Object, required: true },
@@ -117,6 +118,16 @@ function removeLastEmoji() {
   emoji.value = splitEmojis(emoji.value).slice(0, -1).join('')
 }
 
+function shiftEmoji() {
+  const emojiArray = emoji.value.match(emojiRegex)
+  
+  if (!emojiArray || emojiArray.length <= 1) {
+    return
+  }
+  emojiArray.push(emojiArray.shift())
+  emoji.value = emojiArray.join("")
+}
+
 async function togglePicker() {
   showPicker.value = !showPicker.value
   if (!showPicker.value) return
@@ -139,7 +150,10 @@ watch(mode, () => {
   showPicker.value = false
 })
 
-onMounted(() => window.addEventListener('keydown', onKeydown))
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  togglePicker()
+})
 onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
@@ -204,36 +218,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
           <!-- Nouvel élément -->
           <div v-if="mode === 'new'">
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-4 my-1">
               <div class="flex shrink-0 flex-col items-center gap-2">
-                <input
-                  :value="emoji"
-                  @input="handleEmojiInputChange"
-                  aria-label="Emoji"
-                  placeholder="✨"
-                  class="size-24 shrink-0 rounded-full border border-dashed border-white/70 bg-white/10 text-center placeholder:text-white/30 focus:border-amber-200 focus:outline-none"
-                  :class="[{'text-5xl': nbEmoji < 2,'text-4xl': nbEmoji === 2,'text-3xl':nbEmoji > 2}]"
-                />
-                <div class="flex gap-1 text-xs uppercase tracking-wider">
-                  <button
-                    type="button"
-                    class="cursor-pointer border border-white/60 px-2 py-1 transition-colors duration-150 hover:bg-white/10"
-                    :class="showPicker ? 'bg-white/25 text-amber-200' : ''"
-                    :aria-expanded="showPicker"
-                    @click="togglePicker"
-                  >
-                    Choisir {{ nbEmoji }}/{{ MAX_EMOJIS }}
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Effacer le dernier emoji"
-                    class="cursor-pointer border border-white/60 px-2 py-1 transition-colors duration-150 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
-                    :disabled="!emoji"
-                    @click="removeLastEmoji"
-                  >
-                    ⌫
-                  </button>
-                </div>
+                <ResourceEmoji
+                  :emoji="emoji" 
+                  class="rounded-full border border-dashed border-white/70 bg-white/10 text-center cursor-pointer hover:bg-white/20 overflow-hidden"
+                  :aria-expanded="showPicker"
+                  @click="shiftEmoji" />
               </div>
               <input
                 v-model="name"
@@ -243,8 +234,28 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
                 class="min-w-0 flex-1 border-b border-white/70 bg-transparent p-2 text-lg placeholder:text-white/40 focus:border-amber-200 focus:outline-none"
               />
             </div>
+            <div class="flex gap-1 text-xs uppercase tracking-wider justify-end my-1">
+              <button
+                type="button"
+                class="cursor-pointer border border-white/60 px-2 py-1 transition-colors duration-150 hover:bg-white/10"
+                :class="showPicker ? 'bg-white/25 text-amber-200' : ''"
+                :aria-expanded="showPicker"
+                @click="togglePicker"
+              >
+                Emoji {{ nbEmoji }}/{{ MAX_EMOJIS }}
+              </button>
+              <button
+                type="button"
+                aria-label="Effacer le dernier emoji"
+                class="cursor-pointer border border-white/60 px-2 py-1 transition-colors duration-150 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                :disabled="!emoji"
+                @click="removeLastEmoji"
+              >
+                ⌫
+              </button>
+            </div>
 
-            <div v-show="showPicker" ref="pickerHost" class="mt-4" />
+            <div v-show="showPicker" ref="pickerHost" class="my-1"></div>
           </div>
 
           <!-- Élément existant -->

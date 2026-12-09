@@ -1,11 +1,18 @@
 <script setup>
-import { computed } from 'vue';
+import { computed } from 'vue'
+const props = defineProps({
+    emoji: String,
+    placeholder: { type: String, default: "❓" },
+})
+const EMOJI_REGEX = /[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\u{1F9B0}-\u{1F9B3}\u{200D}\u{FE0F}]/gu
+const emojies = computed(() => props.emoji?.match(EMOJI_REGEX) ?? [])
 
-const props = defineProps({ emoji: String })
-const emojies = computed(() => props.emoji?.match(/\p{Emoji}/ug) ?? ["❓"])
 </script>
 <template>
-    <div class="relative size-15 text-center">
+    <div class="relative size-15 text-center select-none">
+        <template v-if="emojies.length === 0">
+            <span class="text-4xl text-white/30 absolute top-1/2 left-1/2 -translate-1/2">{{ placeholder }}</span>
+        </template>
         <template v-if="emojies.length === 1">
             <span class="text-4xl absolute top-1/2 left-1/2 -translate-1/2">{{ emojies[0] }}</span>
         </template>
