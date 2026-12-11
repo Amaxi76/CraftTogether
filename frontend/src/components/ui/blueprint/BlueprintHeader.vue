@@ -1,6 +1,7 @@
 <script setup>
 import { Xmark } from "reicon-vue";
 import SecondaryButton from "../SecondaryButton.vue";
+import Button from "../Button.vue";
 
 defineProps({
 	figure: { type: String, default: "" },
@@ -23,7 +24,7 @@ const emit = defineEmits(["close"]);
 				<span class="block">Lat. 45.7826</span>
 				<span class="block">Lon. 4.8730</span>
 			</p>
-			<SecondaryButton :icon="Xmark" @click="emit('close')" />
+			<Button variant="secondary" :icon="Xmark" @click="emit('close')" />
 		</div>
 	</header>
 </template>
