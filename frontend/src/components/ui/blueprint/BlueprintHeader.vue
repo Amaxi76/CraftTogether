@@ -1,6 +1,5 @@
 <script setup>
 import { Xmark } from "reicon-vue";
-import SecondaryButton from "../SecondaryButton.vue";
 import Button from "../Button.vue";
 
 defineProps({
