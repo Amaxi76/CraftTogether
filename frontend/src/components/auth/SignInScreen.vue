@@ -2,7 +2,7 @@
 import { computed, onMounted, reactive, ref, watch } from "vue";
 import { useAuth } from "@/composables/auth.js";
 import BlueprintPopup from "../ui/blueprint/BlueprintPopUp.vue";
-import BrandLogo from "../BrandLogo.vue";
+import CraftTogetherLogo from "../CraftTogetherLogo.vue";
 import FormField from "../ui/FormField.vue";
 import Button from "../ui/Button.vue";
 
@@ -60,7 +60,7 @@ onMounted(() => firstField.value?.focus());
 			@submit.prevent="onSubmit"
 		>
 			<div class="flex flex-col gap-[clamp(0.5rem,1.5vh,1.5rem)]">
-				<BrandLogo tone="light" />
+				<CraftTogetherLogo tone="light" />
 				<div class="flex flex-col gap-1">
 					<h1 class="font-serif text-[clamp(1.75rem,4.8vh,3.5rem)] leading-[1.08] tracking-[-0.01em]">
 						Me connecter
