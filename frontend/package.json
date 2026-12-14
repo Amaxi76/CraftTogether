@@ -14,6 +14,9 @@
 	},
 	"dependencies": {
 		"@tailwindcss/vite": "^4.3.5",
+		"canvas-confetti": "^1.9.4",
+		"dotenv": "^18.0.10",
+		"gsap": "^3.15.1",
 		"reicon-vue": "^1.2.0",
 		"tailwindcss": "^4.3.5",
 		"vue": "^3.5.42",
@@ -34,30 +37,4 @@
 	"engines": {
 		"node": "^22.18.0 || >=24.12.0"
 	}
-  "name": "craft-together-frontend",
-  "version": "0.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "canvas-confetti": "^1.9.4",
-    "dotenv": "^18.0.10",
-    "gsap": "^3.15.1",
-    "tailwindcss": "^4.3.5",
-    "vue": "^3.5.42",
-    "vue-router": "^5.3.1"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.8",
-    "vite": "^8.2.2",
-    "vite-plugin-vue-devtools": "^8.2.1"
-  },
-  "engines": {
-    "node": "^22.18.0 || >=24.12.0"
-  }
 }

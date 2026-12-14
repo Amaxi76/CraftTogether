@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-	--background-image-side-effect: url("./side_effect2.png");
+  --background-image-side-effect: url("./side_effect2.png");
+  --background-image-popup-window: url("./popup_window_notear.png");
 
 	--color-paper-50: #fbf8f3;
 	--color-paper-100: #f5efe6;
@@ -55,10 +56,6 @@
 	line-height: 14px;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
-}
-
-  --background-image-side-effect: url("./side_effect2.png");
-  --background-image-popup-window: url("./popup_window_notear.png");
 }
 
 .danger {

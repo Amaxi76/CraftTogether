@@ -1,10 +1,9 @@
 import { createRouter, createWebHistory } from "vue-router";
 import { useAuth } from "@/composables/auth.js";
 import { onUnauthorized } from "@/repositories/http";
+import WorkbenchScreen from '../views/WorkbenchScreen.vue'
 
 const auth = useAuth();
-import { createRouter, createWebHistory } from 'vue-router'
-import WorkbenchScreen from '../views/WorkbenchScreen.vue'
 
 const router = createRouter({
 	history: createWebHistory(import.meta.env.BASE_URL),
