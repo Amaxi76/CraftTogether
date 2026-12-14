@@ -2,4 +2,57 @@
 
 @theme {
 	--background-image-side-effect: url("./side_effect2.png");
+
+	--color-paper-50: #fbf8f3;
+	--color-paper-100: #f5efe6;
+	--color-paper-200: #ece3d6;
+
+	/* Ink */
+	--color-ink-400: #8c8279;
+	--color-ink-600: #5e554d;
+	--color-ink-900: #1c1815;
+
+	/* Line */
+	--color-line-300: #d8ccbc;
+	--color-line-500: #8f8170;
+
+	/* Terracotta */
+	--color-terracotta-500: #b04a22;
+	--color-terracotta-600: #933b19;
+	--color-terracotta-700: #75300f;
+
+	/* Blueprint */
+	--color-blueprint-500: #2d63a8;
+	--color-blueprint-700: #1b4a87;
+	--color-blueprint-800: #163c70;
+	--color-blueprint-line: #e3ecf7;
+
+	/* State */
+	--color-state-error: #b3261e;
+	--color-state-disabled: #e4dcd1;
+	--color-state-error-on-blueprint: #ffb4a2;
+}
+
+@utility text-mono-key {
+	font-family: var(--font-mono);
+	font-size: 11px;
+	line-height: 16px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+@utility text-mono-s {
+	font-family: var(--font-mono);
+	font-size: 11px;
+	line-height: 16px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+@utility text-mono-xs {
+	font-family: var(--font-mono);
+	font-size: 10px;
+	line-height: 14px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
 }
