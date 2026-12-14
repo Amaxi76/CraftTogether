@@ -10,6 +10,7 @@ const router = createRouter({
 	routes: [
 		{
 			path: '/',
+			alias: '/reset-password', // lien envoyé par mail, le popup lit ?token=
 			name: 'workbench',
 			component: WorkbenchScreen,
 		},
@@ -32,11 +33,8 @@ onUnauthorized(() => {
 	if (!auth.isAuthenticated.value) {
 		return;
 	}
+	// les plans de connexion réapparaissent sur la table
 	auth.clear();
-	void router.replace({
-		name: "signin",
-		query: { redirect: router.currentRoute.value.fullPath, expired: "1" },
-	});
 });
 
 export default router;

@@ -1,12 +1,7 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
-import { initLightFlicker } from '../assets/workbench_effects/light_manager.js'
+import { ref, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import { createResourcePhysics } from '@/assets/workbench_effects/resource_physics.js'
 
-import dayOnly from '../assets/day/day_onlylight4.png'
-import dayNo from '../assets/day/day_nolight4.png'
-import nightOnly from '../assets/night/night_onlylight4.png'
-import nightNo from '../assets/night/night_nolight4.png'
 import { getInventory, getCombinaison, ApiError } from '@/repositories/CraftingRepository.js'
 import Resource from '@/viewmodels/Resource.js'
 import ResourceOnTable from '@/components/ResourceOnTable.vue'
@@ -15,11 +10,25 @@ import { fuse, PRESETS } from '@/assets/fusion_lib_v3.js'
 import ResourceInfo from '@/components/ResourceInfo.vue'
 import NewCombinaisonPrompt from '@/components/NewCombinaisonPrompt.vue'
 import ResourceList from '@/components/ResourceList.vue'
+import WorkbenchBackdrop from '@/components/WorkbenchBackdrop.vue'
+import AuthPopups from '@/components/auth/AuthPopups.vue'
+import { useAuth } from '@/composables/auth.js'
 import gsap from 'gsap'
 const hour = new Date().getHours()
 const isDay = ref(hour >= 7 && hour <= 18)
 
 const SIDEBAR_WIDTH = 400
+
+// x : part de la largeur libre, y : px dans l'image de fond, yaw : degrés
+const AUTH_PLANS = [
+  { id: 'signin', label: 'CONNEXION', x: 0.3, y: 557, yaw: 12 },
+  { id: 'signup', label: 'INSCRIPTION', x: 0.71, y: 557, yaw: -7 },
+]
+
+const { crafter, isAuthenticated, signout } = useAuth()
+const backdrop = ref(null)
+const authPopups = ref(null)
+const isReadingPlan = ref(false)
 
 const resources = ref({})
 
@@ -352,12 +361,7 @@ async function createResource(id, x, y, isNew = false) {
   return inner
 }
 
-const onlyLightSrc = computed(() => (isDay.value ? dayOnly : nightOnly))
-const noLightSrc = computed(() => (isDay.value ? dayNo : nightNo))
-
-const onlyLightEl = ref(null)
 const dustCanvas = ref(null)
-let flicker
 
 function openResourceInfo(resourceId) {
   resourceLookedUp.value = Number(resourceId)
@@ -369,10 +373,6 @@ function duplicateResource(instance) {
 }
 
 onMounted(() => {
-  flicker = initLightFlicker((v) => {
-    onlyLightEl.value.style.opacity = v
-  })
-
   window.addEventListener('mousemove', moveResource)
   window.addEventListener('mouseup', releaseResource)
   window.addEventListener('contextmenu', (event)=>{
@@ -382,7 +382,6 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  flicker?.stop()
   physics.dispose()
   window.removeEventListener('mousemove', moveResource)
   window.removeEventListener('mouseup', releaseResource)
@@ -390,19 +389,18 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
+  <div class="on-table absolute top-0 left-0 w-full h-full overflow-hidden" :class="{ 'on-table--hidden': isReadingPlan }"
+    :inert="isReadingPlan">
     <ResourceOnTable :ref="(component) => setElement(instance.uid, component)" v-for="instance in visibleResources"
       :key="instance.uid" :data-uid="instance.uid" :grabbed="grabbed" :instance="instance" :resources="resources" :nouveau-uid="nouveauUid"
       @grab="grabResource" @duplicate="duplicateResource">
     </ResourceOnTable>
   </div>
 
-  <div class="fixed inset-0 w-screen h-screen isolate">
-    <img ref="onlyLightEl" :src="onlyLightSrc" class="layer-img mix-blend-screen" style="will-change:opacity">
-    <img :src="noLightSrc" class="layer-img -z-10">
-  </div>
+  <WorkbenchBackdrop ref="backdrop" :is-day="isDay" :plans="AUTH_PLANS" :plans-visible="!isAuthenticated || isReadingPlan"
+    :reserved-right="SIDEBAR_WIDTH" @select="(id) => authPopups.open(id)" />
 
-  <ResourceList :resources="resources" @spawn="spawnResource" @open-info="openResourceInfo" />
+  <ResourceList class="sidebar" :class="{ 'sidebar--dimmed': isReadingPlan }" :inert="isReadingPlan" :resources="resources" @spawn="spawnResource" @open-info="openResourceInfo" />
 
   <Transition name="pop">
     <NewCombinaisonPrompt v-if="unknownPair && !showModal" :key="`${unknownPair.source.uid}-${unknownPair.target.uid}`"
@@ -422,7 +420,8 @@ onUnmounted(() => {
     {{ errorMessage }}
   </p>
 
-  <button class="absolute bottom-0 left-0 p-5 text-white flex cursor-pointer" @click="visibleResources = []">
+  <button class="on-table absolute bottom-0 left-0 p-5 text-white flex cursor-pointer" :class="{ 'on-table--hidden': isReadingPlan }"
+    :inert="isReadingPlan" @click="visibleResources = []">
     <svg fill="#ffffff" width="2em" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" stroke="#ffffff" color="rgb(255, 255, 255)">
       <g stroke-linecap="round" stroke-linejoin="round" stroke-width="0">
         <path d="M17.0029,20a4.8952,4.8952,0,0,0-2.4044-4.1729L22,3,20.2691,2,12.6933,15.126A5.6988,5.6988,0,0,0,7.45,16.6289C3.7064,20.24,3.9963,28.6821,4.01,29.04a1,1,0,0,0,1,.96H20.0012a1,1,0,0,0,.6-1.8C17.0615,25.5439,17.0029,20.0537,17.0029,20ZM11.93,16.9971A3.11,3.11,0,0,1,15.0041,20c0,.0381.0019.208.0168.4688L9.1215,17.8452A3.8,3.8,0,0,1,11.93,16.9971ZM15.4494,28A5.2,5.2,0,0,1,14,25H12a6.4993,6.4993,0,0,0,.9684,3H10.7451A16.6166,16.6166,0,0,1,10,24H8a17.3424,17.3424,0,0,0,.6652,4H6c.031-1.8364.29-5.8921,1.8027-8.5527l7.533,3.35A13.0253,13.0253,0,0,0,17.5968,28Z"></path> 
@@ -432,13 +431,32 @@ onUnmounted(() => {
   
   </button>
 
+  <p v-if="isAuthenticated && !isReadingPlan" class="absolute top-0 left-0 flex gap-3 p-5 text-white">
+    {{ crafter.nickname }}
+    <button type="button" class="cursor-pointer underline underline-offset-2" @click="signout">Se déconnecter</button>
+  </p>
+
+  <AuthPopups ref="authPopups" v-model:focused="isReadingPlan" :backdrop="backdrop" />
+
   <canvas ref="dustCanvas" class="absolute inset-0 w-full h-full pointer-events-none" />
 </template>
 
 <style scoped>
-@reference "tailwindcss";
+/* Pendant la lecture d'un plan, la caméra quitte la table : l'interface s'efface puis revient avec elle */
+.on-table {
+  transition: opacity 0.3s ease-out 0.7s;
+}
 
-.layer-img {
-  @apply absolute inset-0 w-full h-full object-cover select-none pointer-events-none;
+.on-table--hidden {
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+.sidebar {
+  transition: filter 0.5s ease-out;
+}
+
+.sidebar--dimmed {
+  filter: brightness(0.38) blur(4px);
 }
 </style>

@@ -34,6 +34,9 @@ class AuthService {
 			return await this.crafterRepository.insert(newCrafter);
 		} catch (error) {
 			if (error.code === "SQLITE_CONSTRAINT") {
+				if (error.message.includes("crafter.nickname")) {
+					throw new CraftTogetherError(409, "Ce pseudo est déjà utilisé.");
+				}
 				throw new CraftTogetherError(409, "Cet email est déjà utilisé.");
 			}
 			throw error;

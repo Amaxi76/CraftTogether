@@ -10,8 +10,8 @@ describe("resource", () => {
 
         assert.equal(response.status, 200)
         assert.deepEqual(response.body, [
-            { id: 6, type: "discovery", name: "Vague", emoji: "🌊", crafter: null },
-            { id: 10, type: "discovery", name: "Vapeur", emoji: "💨", crafter: null },
+            { id: 6, type: "discovery", name: "Vague", emoji: "🌊", crafter: null, weight: null, effect: null },
+            { id: 10, type: "discovery", name: "Vapeur", emoji: "💨", crafter: null, weight: null, effect: null },
         ])
     })
     test("GET /resource/{id}", async () => {
@@ -25,6 +25,8 @@ describe("resource", () => {
             name: "Air",
             emoji: "🌬️",
             crafter: null,
+            weight: null,
+            effect: null,
         })
     })
     test("GET /resource/{id} - with invalid ID", async () => {

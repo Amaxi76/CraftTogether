@@ -1,6 +1,7 @@
 // @ts-check
 import "dotenv/config"
 import sqlite3 from "sqlite3"
+import argon2 from "argon2"
 import fs from "fs/promises"
 import { logger } from "../logger.js"
 import Resource from "../models/Resource.js"
@@ -66,20 +67,21 @@ export default class Database {
      * Insère un administrateur dans la base de données avec les identifiants spécifiés.
      * @param {string} email - l'email de l'administrateur
      * @param {string} nickname - le nom de l'administrateur
-     * @param {string} password_hash - le mot de passe de l'administrateur
+     * @param {string} password - le mot de passe de l'administrateur, en clair
      * @returns {Promise<Crafter>}
      */
-    async insertAdmin(email, nickname, password_hash) {
+    async insertAdmin(email, nickname, password) {
         const role = "admin"
+        const passwordHash = await argon2.hash(password, { type: argon2.argon2id })
         return new Promise((resolve, reject) => {
             this.getConnection().run(`
                 INSERT INTO crafter (email, role, nickname, password_hash)
                 VALUES (?, ?, ?, ?)
-            `, [email, role, nickname, password_hash], function (err) {
+            `, [email, role, nickname, passwordHash], function (err) {
                 if (err) {
                     return reject(err)
                 }
-                resolve(new Crafter({ id: this.lastID, email, nickname, passwordHash: password_hash, role }))
+                resolve(new Crafter({ id: this.lastID, email, nickname, passwordHash, role }))
             })
         })
     }
