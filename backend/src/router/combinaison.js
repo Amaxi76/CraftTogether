@@ -1,20 +1,18 @@
 import express from "express"
 import CraftingController from "../controllers/crafting.controller.js"
+import createRequireAuth, { createOptionalAuth } from "../middlewares/auth.middleware.js"
 
 export function createCombinaisonRouter(connection) {
     const controller = new CraftingController(connection)
     const router = express.Router()
+    const requireAuth = createRequireAuth(connection)
+
     /**
      * @openapi
-     * /combinaison/{crafterId}:
+     * /combinaison:
      *   get:
      *     summary: Essaie une combinaison de ressource
      *     parameters:
-     *       - in: path
-     *         name: crafterId
-     *         required: true
-     *         schema:
-     *           type: integer
      *       - in: query
      *         name: resource1Id
      *         required: true
@@ -35,7 +33,7 @@ export function createCombinaisonRouter(connection) {
      *       404:
      *         description: Aucune combinaison pour ces ressources
      */
-    router.get("/:crafterId", controller.tryCombinaison)
+    router.get("/", createOptionalAuth(connection), controller.tryCombinaison)
 
     /**
      * @openapi
@@ -49,9 +47,6 @@ export function createCombinaisonRouter(connection) {
      *           schema:
      *             type: object
      *             properties:
-     *               crafterId:
-     *                 type: number
-     *                 example: 2
      *               resource1Id:
      *                 type: number
      *                 example: 1
@@ -70,11 +65,12 @@ export function createCombinaisonRouter(connection) {
      *       400:
      *         description: |
      *           - Au moins une des ressources n'existe pas
-     *           - Le crafter n'existe pas
      *           - La combinaison existe déjà
      *           - La combinaison ne peut pas être façonné par le même crafter qui a façonné les ingrédients
+     *       401:
+     *         description: Il faut être connecté
      */
-    router.post("/new", controller.addCombinaisonWithNewResult)
+    router.post("/new", requireAuth, controller.addCombinaisonWithNewResult)
 
     /**
      * @openapi
@@ -88,9 +84,6 @@ export function createCombinaisonRouter(connection) {
      *           schema:
      *             type: object
      *             properties:
-     *               crafterId:
-     *                 type: number
-     *                 example: 2
      *               resource1Id:
      *                 type: number
      *                 example: 1
@@ -110,10 +103,11 @@ export function createCombinaisonRouter(connection) {
      *       400:
      *         description: |
      *           - Au moins une des ressources n'existe pas
-     *           - Le crafter n'existe pas
      *           - La combinaison existe déjà
      *           - La combinaison ne peut pas être façonné par le même crafter qui a façonné les ingrédients
+     *       401:
+     *         description: Il faut être connecté
      */
-    router.post("/existing", controller.addCombinaisonWithExistingResult)
+    router.post("/existing", requireAuth, controller.addCombinaisonWithExistingResult)
     return router
 }

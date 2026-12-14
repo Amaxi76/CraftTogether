@@ -4,6 +4,7 @@ import { ref, onMounted, onBeforeUnmount } from 'vue'
 defineProps({
   x: { type: Number, required: true },
   y: { type: Number, required: true },
+  message: { type: String, required: true },
 })
 
 const emit = defineEmits(['confirm', 'cancel'])
@@ -35,7 +36,7 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onPointerDownOut
     <!-- Cadre du texte -->
     <div class="wood relative flex px-5 py-3 items-center justify-center rounded-2xl">
         
-      <p class="relative text-lg text-white">Aucune combinaison, en créer une ?</p>
+      <p class="relative text-lg text-white">{{ message }}</p>
     </div>
 
     <div class="flex gap-6">
@@ -48,7 +49,7 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onPointerDownOut
         </svg>
       </button>
 
-      <button type="button" aria-label="Créer la combinaison" class="doodle text-green-400" @click="emit('confirm')">
+      <button type="button" aria-label="Confirmer" class="doodle text-green-400" @click="emit('confirm')">
         <svg viewBox="0 0 64 64" class="size-16 overflow-visible" aria-hidden="true">
           <path class="fill" d="M32 6 C50 5 60 19 58 34 C57 50 44 59 30 58 C15 57 5 45 6 31 C7 16 17 7 32 6 Z" />
           <path class="stroke" pathLength="1" style="--delay: 0.5s" d="M28 7 C45 3 59 17 58 33 C57 49 44 60 29 58 C13 55 3 41 7 26 C11 13 21 6 36 6" />

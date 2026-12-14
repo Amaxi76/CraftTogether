@@ -1,23 +1,18 @@
-import { assert, describe, expect, test } from "vitest"
-import { createApp } from "../../server.js"
+import { describe, expect, test } from "vitest"
 import request from "supertest"
+import { signInAsMorgan } from "./signIn.js"
 
 describe("inventory", () => {
-    test("GET /inventory/{crafterId} - with invalid ID", async () => {
-        const response = await request(global.app)
-            .get("/inventory/morgan")
+    test("GET /inventory - visiteur", async () => {
+        const response = await request(global.app).get("/inventory")
 
-        expect(response.status).toBe(400)
+        expect(response.status).toBe(200)
+        expect(response.body.basics.length).toBe(4)
+        expect(response.body.advancements).toEqual([])
     })
-    test("GET /inventory/{crafterId} - with non-existing ID", async () => {
-        const response = await request(global.app)
-            .get("/inventory/200")
-
-        expect(response.status).toBe(400)
-    })
-    test("GET /inventory/{crafterId}", async () => {
-        const response = await request(global.app)
-            .get("/inventory/2")
+    test("GET /inventory - connecté", async () => {
+        const morgan = await signInAsMorgan(global.app)
+        const response = await morgan.get("/inventory")
 
         expect(response.status).toBe(200)
         expect(response.body.basics.length).toBe(4)

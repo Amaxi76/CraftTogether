@@ -5,7 +5,6 @@ import Crafter from '@/viewmodels/Crafter'
 import Resource from '@/viewmodels/Resource.js'
 
 const BACKEND_URL = '/api'
-const CRAFTER_ID = 2
 
 /**
  * @typedef {ConstructorParameters<typeof Resource>[0]} ResourceData
@@ -121,7 +120,7 @@ export async function getCombinaison(a, b) {
     resource1Id: String(first),
     resource2Id: String(second),
   })
-  const response = await request(`/combinaison/${CRAFTER_ID}?${params}`);
+  const response = await request(`/combinaison?${params}`);
 
   return new Combinaison({...response.combinaison, discoveredAt:response.discoveredAt} )
 }
@@ -136,12 +135,12 @@ export async function getResource(resourceId) {
 }
 
 /**
- * @param {number} crafterId
+ * Inventaire du joueur connecté, ou ressources de base pour un visiteur.
  * @returns {Promise<Inventory>}
  */
-export async function getInventory(crafterId) {
+export async function getInventory() {
   /** @type {InventoryResponse} */
-  const { basics, advancements } = await request(`/inventory/${crafterId}`)
+  const { basics, advancements } = await request('/inventory')
 
   const resources = [
     ...basics.map((data) => new Resource(data)),
@@ -173,7 +172,6 @@ export async function getInventory(crafterId) {
  */
 export async function addCombinaisonExistingResult(resource1Id, resource2Id, resultId) {
   const data = await post('/combinaison/existing', {
-    crafterId: CRAFTER_ID,
     resource1Id,
     resource2Id,
     resultId,
@@ -189,7 +187,6 @@ export async function addCombinaisonExistingResult(resource1Id, resource2Id, res
  */
 export async function addCombinaisonCustomResult(resource1Id, resource2Id, result) {
   const data = await post('/combinaison/new', {
-    crafterId: CRAFTER_ID,
     resource1Id,
     resource2Id,
     result,

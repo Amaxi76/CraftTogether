@@ -46,8 +46,6 @@ describe("AdvancementDao", () => {
             combinaison: new Combinaison({ id: 6 })
         }))
 
-        console.log(actual)
-
         expect(actual.id).toBe(16)
         expect(actual.crafter?.id).toBe(2)
         expect(actual.combinaison?.id).toBe(6)

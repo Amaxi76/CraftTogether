@@ -35,12 +35,23 @@ const resources = ref({})
 const combinaisons = ref({})
 
 const nouveauUid = ref(null)
+const errorMessage = ref('')
 
+
+let lastRefresh = 0
 
 async function refreshResources() {
-  resources.value = {}
+  const refresh = ++lastRefresh
+  let result
+  try {
+    result = await getInventory()
+  } catch (error) {
+    if (refresh === lastRefresh) errorMessage.value = "Impossible de charger l'inventaire : " + error.message
+    return
+  }
+  if (refresh !== lastRefresh) return // le joueur a changé entre-temps
 
-  const result = await getInventory(2)
+  resources.value = {}
   combinaisons.value = result.combinaisons
   for (const resource of result.resources) {
     resources.value[resource.id] = {
@@ -58,8 +69,6 @@ async function refreshResources() {
     }
   }
 }
-
-refreshResources()
 
 const elements = new Map()
 
@@ -79,7 +88,6 @@ function createInstance(id, x, y) {
 
 const visibleResources = ref([])
 const grabbed = ref(null)
-const errorMessage = ref('')
 
 const unknownPair = ref(null)
 const showModal = ref(false)
@@ -243,7 +251,9 @@ async function fuseResources(source, target, askIfNotExist = true) {
     await applyCombinaison(source, target, combinaison)
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
-      if (toViewModel(source.id)?.crafter?.id !== 2 && toViewModel(target.id)?.crafter?.id !== 2 && askIfNotExist){
+      // on ne peut pas combiner une ressource que l'on a créée soi-même
+      const isOwn = (id) => isAuthenticated.value && toViewModel(id).crafter?.id === crafter.value.id
+      if (!isOwn(source.id) && !isOwn(target.id) && askIfNotExist) {
         askNewCombinaison(source, target)
       } else {
         source.pending = false
@@ -321,6 +331,15 @@ async function onCombinaisonCreated(combinaison) {
   }
 }
 
+function confirmCombinaison() {
+  if (isAuthenticated.value) {
+    showModal.value = true
+    return
+  }
+  cancelCombinaison()
+  authPopups.value.open('signin')
+}
+
 function cancelCombinaison() {
   if (!unknownPair.value) return
   unknownPair.value.source.pending = false
@@ -372,6 +391,17 @@ function duplicateResource(instance) {
   addResource(instance.id, instance.position.x + 30, instance.position.y + 30)
 }
 
+refreshResources()
+
+// Connexion ou déconnexion : on repart d'une table vide avec l'inventaire du nouveau joueur
+watch(() => crafter.value?.id, () => {
+  cancelCombinaison()
+  visibleResources.value = []
+  resourceLookedUp.value = null
+  errorMessage.value = ''
+  refreshResources()
+})
+
 onMounted(() => {
   window.addEventListener('mousemove', moveResource)
   window.addEventListener('mouseup', releaseResource)
@@ -404,7 +434,9 @@ onUnmounted(() => {
 
   <Transition name="pop">
     <NewCombinaisonPrompt v-if="unknownPair && !showModal" :key="`${unknownPair.source.uid}-${unknownPair.target.uid}`"
-      :x="unknownPair.x" :y="unknownPair.y" @confirm="showModal = true" @cancel="cancelCombinaison" />
+      :x="unknownPair.x" :y="unknownPair.y"
+      :message="isAuthenticated ? 'Aucune combinaison, en créer une ?' : 'Aucune combinaison, te connecter pour en créer une ?'"
+      @confirm="confirmCombinaison" @cancel="cancelCombinaison" />
   </Transition>
 
   <NewCombinaisonModal v-if="unknownPair && showModal" :resource1="toViewModel(unknownPair.source.id)"

@@ -6,10 +6,10 @@ import {
     validateResourceId,
     validateResourceName,
     validateNewCombinaisonWithNewResult,
-    validateExistingCombinaison,
-    validateCrafterId
+    validateExistingCombinaison
 } from "../validators/crafting.validator.js"
 import Combinaison from "../models/Combinaison.js"
+import Advancement from "../models/Advancement.js"
 
 class CraftingController extends Controller {
 
@@ -39,37 +39,37 @@ class CraftingController extends Controller {
     }
 
     async tryCombinaison(req, res, next) {
-        let crafter = validateCrafterId(req.params.crafterId)
-        crafter = await this.checkExistingCrafter(crafter)
-
         let combinaison = validateExistingCombinaison(req.query)
         combinaison = await this.checkExistingCombinaison(combinaison)
 
-        const advancement = await this.service.addAdvancement(crafter, combinaison)
+        // la progression d'un visiteur n'est pas enregistrée
+        const advancement = req.crafter
+            ? await this.service.addAdvancement(req.crafter, combinaison)
+            : new Advancement({ combinaison })
         res.send(advancement)
     }
 
     async addCombinaisonWithNewResult(req, res, next) {
-        let combinaison = validateNewCombinaisonWithNewResult(req.body)
+        let combinaison = validateNewCombinaisonWithNewResult({ ...req.body, crafterId: req.crafter.id })
         combinaison = await this.checkNewCombinaison(combinaison)
         combinaison = await this.checkCombinaisonWithNewResource(combinaison)
         combinaison = await this.service.addCombinaisonResult(combinaison)
         combinaison = await this.service.addCombinaison(combinaison)
-        return res.send(await this.service.addAdvancement(combinaison.crafter, combinaison))
+        return res.send(await this.service.addAdvancement(req.crafter, combinaison))
     }
 
     async addCombinaisonWithExistingResult(req, res, next) {
-        let combinaison = validateNewCombinaisonWithExistingResult(req.body)
+        let combinaison = validateNewCombinaisonWithExistingResult({ ...req.body, crafterId: req.crafter.id })
         combinaison = await this.checkNewCombinaison(combinaison)
         combinaison = await this.checkCombinaisonWithExistingResource(combinaison)
         combinaison = await this.service.addCombinaison(combinaison)
-        return res.send(await this.service.addAdvancement(combinaison.crafter, combinaison))
+        return res.send(await this.service.addAdvancement(req.crafter, combinaison))
     }
 
     async getInventory(req, res, next) {
-        let crafter = validateCrafterId(req.params.crafterId)
-        crafter = await this.checkExistingCrafter(crafter)
-        res.send(await this.service.getInventory(crafter))
+        res.send(req.crafter
+            ? await this.service.getInventory(req.crafter)
+            : await this.service.getAllBasics())
     }
 
     async checkExistingCombinaison(data) {

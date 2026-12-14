@@ -118,4 +118,14 @@ export default class CraftingService {
             advancements: await this.advancementDao.findAllByCrafterId(crafter.id)
         }
     }
+
+    /**
+     * @returns {Promise<{basics: Resource[], advancements: []}>}
+     */
+    async getAllBasics() {
+        return {
+            basics: await this.resourceDao.findAllBasics(),
+            advancements: []
+        }
+    }
 }

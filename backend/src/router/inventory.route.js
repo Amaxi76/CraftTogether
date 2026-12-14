@@ -1,5 +1,6 @@
 import express from "express"
 import CraftingController from "../controllers/crafting.controller.js"
+import { createOptionalAuth } from "../middlewares/auth.middleware.js"
 
 export function createInventoryRouter(connection) {
     const controller = new CraftingController(connection)
@@ -7,15 +8,9 @@ export function createInventoryRouter(connection) {
     
     /**
      * @openapi
-     * /inventory/{crafterId}:
+     * /inventory:
      *   get:
-     *     summary: Rechercher l'inventaire d'un crafter
-     *     parameters:
-     *       - in: path
-     *         name: crafterId
-     *         required: true
-     *         schema:
-     *           type: number
+     *     summary: Renvoyer l'inventaire du crafter connecté, ou les ressources de base pour un visiteur
      *     responses:
      *       200:
      *         description: Les ressources de base et les progressions du crafter
@@ -34,9 +29,7 @@ export function createInventoryRouter(connection) {
      *                  description: Les progrssions du crafter
      *                  items:
      *                      $ref: '#/components/schemas/Advancement'
-     *       400:
-     *         description: ID de crafter invalide
      */
-    router.get("/:crafterId", controller.getInventory)
+    router.get("/", createOptionalAuth(connection), controller.getInventory)
     return router
 }

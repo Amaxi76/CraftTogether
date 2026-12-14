@@ -6,7 +6,6 @@ import frDataSource from 'emoji-picker-element-data/fr/emojibase/data.json?url'
 import {
   addCombinaisonExistingResult,
   addCombinaisonCustomResult,
-  ApiError,
 } from '@/repositories/CraftingRepository.js'
 import Resource from '@/viewmodels/Resource.js'
 import ResourceEmoji from './ResourceEmoji.vue'
@@ -61,16 +60,13 @@ async function submit() {
               name: name.value.trim(),
               emoji: emoji.value.trim(),
               type: 'custom',
-              crafter: 2,
             }),
           )
         : await addCombinaisonExistingResult(id1, id2, Number(selectedId.value))
 
     emit('created', combinaison)
   } catch (e) {
-    if (e instanceof ApiError && e.status === 400) {
-      error.value = "L'enregistrement a échoué : " + e.message
-    }
+    error.value = "L'enregistrement a échoué : " + e.message
   } finally {
     saving.value = false
   }
