@@ -1,5 +1,5 @@
 import { ref, computed, readonly } from "vue";
-import * as authRepository from "@/repositories/auth.repository";
+import * as authRepository from "@/repositories/auth.repository.js";
 
 const crafter = ref(null);
 const isReady = ref(false);
@@ -43,6 +43,14 @@ export function useAuth() {
 		}
 	}
 
+	async function forgotPassword(email) {
+		return await authRepository.forgotPassword(email);
+	}
+
+	async function resetPassword(token, password) {
+		return await authRepository.resetPassword(token, password)
+	}
+
 	function clear() {
 		crafter.value = null;
 	}
@@ -55,6 +63,8 @@ export function useAuth() {
 		signin,
 		signup,
 		signout,
+		forgotPassword,
+		resetPassword,
 		clear,
 	};
 }
