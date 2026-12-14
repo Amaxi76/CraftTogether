@@ -15,13 +15,15 @@ export default class Database {
     /**
      * @param {object} options - les options de la base de données
      * @param {string} options.name - le nom de la base de données
+     * @param {string} options.adminEmail - l'email de l'administrateur
      * @param {string} options.adminNickname - le nom de l'administrateur
      * @param {string} options.adminPassword - le mot de passe de l'administrateur
      * @param {BufferEncoding} [options.encoding=utf-8] - l'encodage de la base de données
      */
-    constructor({ name, adminNickname, adminPassword, encoding = "utf-8" }) {
+    constructor({ name, adminNickname, adminEmail, adminPassword, encoding = "utf-8" }) {
         this.name = name
         this.pathname = `./data/${name}.sqlite`
+        this.adminEmail = adminEmail
         this.adminNickname = adminNickname
         this.adminPassword = adminPassword
         this.encoding = encoding
@@ -44,7 +46,7 @@ export default class Database {
             await this.executeFile("./data/sql/tables.sql")
             await this.executeFile("./data/sql/views.sql")
             await this.executeFile("./data/sql/triggers.sql")
-            await this.insertAdmin(this.adminNickname, this.adminPassword)
+            await this.insertAdmin(this.adminEmail, this.adminNickname, this.adminPassword)
             await this.executeFile("./data/sql/tuples.sql")
 
             if (test) {
@@ -62,21 +64,22 @@ export default class Database {
 
     /**
      * Insère un administrateur dans la base de données avec les identifiants spécifiés.
+     * @param {string} email - l'email de l'administrateur
      * @param {string} nickname - le nom de l'administrateur
-     * @param {string} password - le mot de passe de l'administrateur
+     * @param {string} password_hash - le mot de passe de l'administrateur
      * @returns {Promise<Crafter>}
      */
-    async insertAdmin(nickname, password) {
+    async insertAdmin(email, nickname, password_hash) {
         const role = "admin"
         return new Promise((resolve, reject) => {
             this.getConnection().run(`
-                INSERT INTO crafter (role, nickname, password)
-                VALUES (?, ?, ?)
-            `, [role, nickname, password], function (err) {
+                INSERT INTO crafter (email, role, nickname, password_hash)
+                VALUES (?, ?, ?, ?)
+            `, [email, role, nickname, password_hash], function (err) {
                 if (err) {
                     return reject(err)
                 }
-                resolve(new Crafter({ id: this.lastID, nickname, password, role }))
+                resolve(new Crafter({ id: this.lastID, email, nickname, passwordHash: password_hash, role }))
             })
         })
     }

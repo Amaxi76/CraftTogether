@@ -47,27 +47,29 @@ export default class Resource extends Model {
         this.crafter = crafter
     }
 
-    /**
-     * @param {any} other 
-     * @returns {boolean}
-     */
-    equals(other) {
-        return super.equals(other)
-            && this.type === other.type
-            && this.name === other.name
-            && this.emoji === other.emoji
-    }
+	/**
+	 * @param {any} other
+	 * @returns {boolean}
+	 */
+	equals(other) {
+		return (
+			super.equals(other) &&
+			this.type === other.type &&
+			this.name === other.name &&
+			this.emoji === other.emoji
+		);
+	}
 
-    /**
-     * @returns {Resource}
-     */
-    clone() {
-        return new Resource({
-            id: this.id,
-            type: this.type,
-            name: this.name,
-            emoji: this.emoji,
-            crafter: this.crafter?.clone() || null
-        })
-    }
+	/**
+	 * @returns {Resource}
+	 */
+	clone() {
+		return new Resource({
+			id: this.id,
+			type: this.type,
+			name: this.name,
+			emoji: this.emoji,
+			crafter: this.crafter?.clone() || null,
+		});
+	}
 }

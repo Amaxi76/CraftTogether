@@ -1,3 +1,4 @@
-INSERT INTO crafter (id, nickname, password) VALUES (2, "morgan", "1234");
-INSERT INTO crafter (id, nickname, password) VALUES (3, "max", "1234");
-INSERT INTO crafter (id, nickname, password) VALUES (4, "tom", "1234");
+INSERT INTO crafter (email, role, nickname, password_hash) VALUES
+	('morgan@crafttogether.fr', 'user', 'morgan', '$argon2id$v=19$m=65536,t=3,p=4$X5FjISyKJdoXOzQBQ/ORPQ$ZCCd/NXYQjSiCLZiihImj2ZkdcQtzCczHglw6pVxpCo'),
+	('max@crafttogether.fr', 'user', 'max', '$argon2id$v=19$m=65536,t=3,p=4$X5FjISyKJdoXOzQBQ/ORPQ$ZCCd/NXYQjSiCLZiihImj2ZkdcQtzCczHglw6pVxpCo'),
+	('tom@crafttogether.fr', 'user', 'tom', '$argon2id$v=19$m=65536,t=3,p=4$X5FjISyKJdoXOzQBQ/ORPQ$ZCCd/NXYQjSiCLZiihImj2ZkdcQtzCczHglw6pVxpCo');

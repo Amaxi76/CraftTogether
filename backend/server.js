@@ -4,11 +4,14 @@ import { createRouter } from "./src/router/index.js"
 import Database from "./src/database/Database.js"
 import { logger } from "./src/logger.js"
 import { pinoHttp } from "pino-http"
+import errorHandler from "./src/middlewares/error.middleware.js"
+import { createSessionMiddleware } from "./src/config/session.js"
 
 const SERVER_HOSTNAME = process.env.SERVER_HOSTNAME
 const SERVER_PORT = process.env.SERVER_PORT
 
 const DB_NAME = process.env.DB_NAMEs
+const DB_ADMIN_EMAIL = process.env.DB_ADMIN_EMAIL
 const DB_ADMIN_NICKNAME = process.env.DB_ADMIN_NICKNAME
 const DB_ADMIN_PASSWORD = process.env.DB_ADMIN_PASSWORD
 const DB_ENCODING = process.env.DB_ENCODING
@@ -58,17 +61,21 @@ export const createApp = (connection) => {
         .use(express.json())
         .use(pinoHttp({ logger, autoLogging: false }))
         .use("/", createRouter(connection))
+		.use(createSessionMiddleware())
+		.use(errorHandler)
 }
 
 if (import.meta.main) {
     const database = new Database({
         name: DB_NAME,
+		adminEmail : DB_ADMIN_EMAIL,
         adminNickname: DB_ADMIN_NICKNAME,
         adminPassword: DB_ADMIN_PASSWORD,
         encoding: DB_ENCODING,
     })
 
-    database.init({ regen: DB_REGEN, lang: DB_LANG })
+
+	database.init({ regen: DB_REGEN, lang: DB_LANG })
         .then((connection) => startServer(connection))
         .then((server) => process.on("SIGINT", () => stopServer(server, database)))
         .catch((err) => logger.fatal(err))

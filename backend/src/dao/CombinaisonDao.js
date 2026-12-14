@@ -1,7 +1,7 @@
 import Dao from "./Dao.js"
 import Combinaison from "../models/Combinaison.js"
 import Resource from "../models/Resource.js"
-import { toCrafter } from "./CrafterDao.js"
+import { toCrafter } from "../repositories/crafter.repository.js"
 import Crafter from "../models/Crafter.js"
 
 const COLUMNS = [

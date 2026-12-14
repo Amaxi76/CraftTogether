@@ -2,7 +2,7 @@
 import Dao from "./Dao.js"
 import Advancement from "../models/Advancement.js"
 import { toCombinaison } from "./CombinaisonDao.js"
-import { toCrafter } from "./CrafterDao.js"
+import { toCrafter } from "../repositories/crafter.repository.js"
 
 const COLUMNS = [
     "advancement_id", "advancement_discovered_at",

@@ -1,6 +1,6 @@
 import sqlite3 from "sqlite3";
 import CombinaisonDao from "../dao/CombinaisonDao.js";
-import CrafterDao from "../dao/CrafterDao.js";
+import CrafterRepository from "../repositories/crafter.repository.js";
 import AdvancementDao from "../dao/AdvancementDao.js";
 import ResourceDao from "../dao/ResourceDao.js";
 import Combinaison from "../models/Combinaison.js";
@@ -14,7 +14,7 @@ export default class CraftingService {
      * @param {sqlite3.Database} connection
      */
     constructor(connection) {
-        this.crafterDao = new CrafterDao(connection)
+        this.crafterDao = new CrafterRepository(connection)
         this.resourceDao = new ResourceDao(connection)
         this.combinaisonDao = new CombinaisonDao(connection)
         this.advancementDao = new AdvancementDao(connection)

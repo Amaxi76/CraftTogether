@@ -22,40 +22,79 @@ import Model from "./Model.js"
 *           example: "morgan"
 */
 export default class Crafter extends Model {
+	/**
+	 * @param {object} data
+	 * @param {number | null} [data.id=null]
+	 * @param {string} data.email
+	 * @param {string | null} [data.passwordHash=null]
+	 * @param {"user" | "admin"} [data.role="user"]
+	 * @param {string} data.nickname
+	 * @param {string | null} [data.createdAt=null]
+	 * @param {string | null} [data.updatedAt=null]
+	 * @param {number | null} [data.sessionVersion=null]
+	 */
+	constructor({
+		id = null,
+		email,
+		passwordHash = null,
+		role = "user",
+		nickname,
+		createdAt = null,
+		updatedAt = null,
+		sessionVersion = 0,
+	}) {
+		super({ id });
+		this.email = email;
+		this.passwordHash = passwordHash;
+		this.role = role;
+		this.nickname = nickname;
+		this.createdAt = createdAt;
+		this.updatedAt = updatedAt;
+		this.sessionVersion = sessionVersion;
+	}
 
-    /**
-     * @param {object} data
-     * @param {number} data.id
-     * @param {string} data.role
-     * @param {string} data.nickname
-     * @param {string} [data.password]
-     */
-    constructor({ id, role, nickname, password }) {
-        super({ id })
-        this.role = role
-        this.nickname = nickname
-        this.password = password
-    }
+	/**
+	 * @param {any} other
+	 * @returns {boolean}
+	 */
+	equals(other) {
+		return super.equals(other) && this.role === other.role && this.nickname === other.nickname;
+	}
 
-    /**
-     * @param {any} other
-     * @returns {boolean}
-     */
-    equals(other) {
-        return super.equals(other)
-            && this.role === other.role
-            && this.nickname === other.nickname
-    }
+	/**
+	 * @returns {Crafter}
+	 */
+	clone() {
+		return new Crafter({
+			id: this.id,
+			email: this.email,
+			passwordHash: this.passwordHash,
+			role: this.role,
+			nickname: this.nickname,
+			createdAt: this.createdAt,
+			updatedAt: this.updatedAt,
+			sessionVersion: this.sessionVersion,
+		});
+	}
 
-    /**
-     * @returns {Crafter}
-     */
-    clone() {
-        return new Crafter({
-            id: this.id, 
-            role: this.role, 
-            nickname: this.nickname,
-            password: this.password,
-        })
-    }
+	/**
+	 * @returns {{
+	 *   id: number | null,
+	 *   email: string,
+	 *   role: 'user' | 'admin',
+	 *   nickname: string,
+	 *   createdAt: string | null,
+	 *   updatedAt: string | null
+	 * }}
+	 */
+	toJSON() {
+		return {
+			id: this.id,
+			email: this.email,
+			role: this.role,
+			nickname: this.nickname,
+			createdAt: this.createdAt,
+			updatedAt: this.updatedAt,
+		};
+	}
 }
