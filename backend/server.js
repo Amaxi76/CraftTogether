@@ -10,7 +10,7 @@ import { createSessionMiddleware } from "./src/config/session.js"
 const SERVER_HOSTNAME = process.env.SERVER_HOSTNAME
 const SERVER_PORT = process.env.SERVER_PORT
 
-const DB_NAME = process.env.DB_NAMEs
+const DB_NAME = process.env.DB_NAME
 const DB_ADMIN_EMAIL = process.env.DB_ADMIN_EMAIL
 const DB_ADMIN_NICKNAME = process.env.DB_ADMIN_NICKNAME
 const DB_ADMIN_PASSWORD = process.env.DB_ADMIN_PASSWORD

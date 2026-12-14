@@ -1,10 +1,15 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
+import { Picker } from 'emoji-picker-element'
+import frI18n from 'emoji-picker-element/i18n/fr'
+import frDataSource from 'emoji-picker-element-data/fr/emojibase/data.json?url'
 import {
   addCombinaisonExistingResult,
   addCombinaisonCustomResult,
+  ApiError,
 } from '@/repositories/CraftingRepository.js'
 import Resource from '@/viewmodels/Resource.js'
+import ResourceEmoji from './ResourceEmoji.vue'
 
 const props = defineProps({
   resource1: { type: Object, required: true },
@@ -14,6 +19,8 @@ const props = defineProps({
 
 const emit = defineEmits(['created', 'cancel'])
 
+const MAX_EMOJIS = 3
+
 const mode = ref('new') // 'new' | 'existing'
 const name = ref('')
 const emoji = ref('')
@@ -21,6 +28,8 @@ const selectedId = ref(null)
 const search = ref('')
 const saving = ref(false)
 const error = ref('')
+const showPicker = ref(false)
+const pickerHost = ref(null)
 
 const filteredResources = computed(() =>
   Object.entries(props.resources).filter(([, r]) =>
@@ -59,8 +68,9 @@ async function submit() {
 
     emit('created', combinaison)
   } catch (e) {
-    console.error(e)
-    error.value = "L'enregistrement a échoué : " + e.message
+    if (e instanceof ApiError && e.status === 400) {
+      error.value = "L'enregistrement a échoué : " + e.message
+    }
   } finally {
     saving.value = false
   }
@@ -71,10 +81,78 @@ function cancel() {
 }
 
 function onKeydown(event) {
-  if (event.key === 'Escape') cancel()
+  if (event.key !== 'Escape') return
+  // Échap ferme d'abord le sélecteur, puis la fenêtre
+  if (showPicker.value) showPicker.value = false
+  else cancel()
 }
 
-onMounted(() => window.addEventListener('keydown', onKeydown))
+
+// ---- emojis ----------------------------------------------------------------
+
+const emojiRegex = /^(?:(?:\p{Regional_Indicator}){2}|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u20E3)?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*){1,3}$/u;
+const segmenter = new Intl.Segmenter('fr', { granularity: 'grapheme' })
+
+const splitEmojis = (str) => [...segmenter.segment(str)].map((s) => s.segment)
+// MAX_EMOJIS emojis au maximum (un emoji composé compte pour un seul)
+const limitEmojis = (str) => splitEmojis(str).slice(0, MAX_EMOJIS).join('')
+
+function handleEmojiInputChange(event) {
+  const saisie = event.target.value
+  const matches = saisie.match(emojiRegex)
+  const nettoye = limitEmojis(matches ? matches.join('') : '')
+
+  emoji.value = nettoye
+  event.target.value = nettoye
+}
+
+const nbEmoji = computed(() => (emoji.value ? splitEmojis(emoji.value).length : 0))
+
+function addEmoji(unicode) {
+  emoji.value = limitEmojis(emoji.value + unicode)
+  if (nbEmoji.value >= MAX_EMOJIS) showPicker.value = false
+}
+
+function removeLastEmoji() {
+  emoji.value = splitEmojis(emoji.value).slice(0, -1).join('')
+}
+
+function shiftEmoji() {
+  const emojiArray = emoji.value.match(emojiRegex)
+  
+  if (!emojiArray || emojiArray.length <= 1) {
+    return
+  }
+  emojiArray.push(emojiArray.shift())
+  emoji.value = emojiArray.join("")
+}
+
+async function togglePicker() {
+  showPicker.value = !showPicker.value
+  if (!showPicker.value) return
+
+  await nextTick()
+  const host = pickerHost.value
+  if (!host || host.childElementCount) return // déjà créé
+
+  const picker = new Picker({ locale: 'fr', i18n: frI18n, dataSource: frDataSource })
+  picker.classList.add('dark')
+  picker.style.width = '100%'
+  picker.style.height = '20rem'
+  picker.style.setProperty('--background', 'rgb(3 89 142 / 0.9)')
+  picker.style.setProperty('--border-color', 'rgb(255 255 255 / 0.4)')
+  picker.addEventListener('emoji-click', (event) => addEmoji(event.detail.unicode))
+  host.appendChild(picker)
+}
+
+watch(mode, () => {
+  showPicker.value = false
+})
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  togglePicker()
+})
 onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
@@ -102,9 +180,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           <!-- Recette : A + B -->
           <div class="mb-6 flex items-center justify-center gap-2 border border-dashed border-white/60 bg-blue-950/25 py-4">
             <div class="flex w-32 flex-col items-center gap-3 text-center">
-              <div class="flex size-20 items-center justify-center rounded-full border border-dashed border-white/60 bg-white/10">
-                <span class="text-5xl">{{ resource1.emoji }}</span>
-              </div>
+              <ResourceEmoji :emoji="resource1.emoji" class="border rounded-full border-dashed bg-white/10 overflow-hidden" />
               <span class="text-sm">{{ resource1.name }}</span>
             </div>
 
@@ -114,9 +190,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
             </svg>
 
             <div class="flex w-32 flex-col items-center gap-3 text-center">
-              <div class="flex size-20 items-center justify-center rounded-full border border-dashed border-white/60 bg-white/10">
-                <span class="text-5xl">{{ resource2.emoji }}</span>
-              </div>
+              <ResourceEmoji :emoji="resource2.emoji" class="border rounded-full border-dashed bg-white/10 overflow-hidden" />
               <span class="text-sm">{{ resource2.name }}</span>
             </div>
           </div>
@@ -142,21 +216,48 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           </div>
 
           <!-- Nouvel élément -->
-          <div v-if="mode === 'new'" class="flex items-center gap-4">
-            <input
-              v-model="emoji"
-              aria-label="Emoji"
-              placeholder="✨"
-              maxlength="4"
-              class="size-24 shrink-0 rounded-full border border-dashed border-white/70 bg-white/10 text-center text-5xl placeholder:text-white/30 focus:border-amber-200 focus:outline-none"
-            />
-            <input
-              v-model="name"
-              aria-label="Nom"
-              placeholder="Nom de l'élément"
-              maxlength="50"
-              class="min-w-0 flex-1 border-b border-white/70 bg-transparent p-2 text-lg placeholder:text-white/40 focus:border-amber-200 focus:outline-none"
-            />
+          <div v-if="mode === 'new'">
+            <div class="flex items-center gap-4 my-1">
+              <div class="flex shrink-0 flex-col items-center gap-2">
+                
+                <ResourceEmoji
+                  :emoji="emoji" 
+                  class="rounded-full border border-dashed border-white/70 bg-white/10 text-center cursor-pointer hover:bg-white/20 overflow-hidden"
+                  :aria-expanded="showPicker"
+                  @click="shiftEmoji" />
+                
+              </div>
+              <input
+                v-model="name"
+                aria-label="Nom"
+                placeholder="Nom de l'élément"
+                maxlength="50"
+                class="min-w-0 flex-1 border-b border-white/70 bg-transparent p-2 text-lg placeholder:text-white/40 focus:border-amber-200 focus:outline-none"
+              />
+            </div>
+            <div class="flex gap-1 text-xs uppercase tracking-wider justify-end my-1">
+              <button
+                type="button"
+                class="cursor-pointer border border-white/60 px-2 py-1 transition-colors duration-150 hover:bg-white/10"
+                :class="showPicker ? 'bg-white/25 text-amber-200' : ''"
+                :aria-expanded="showPicker"
+                @click="togglePicker"
+              >
+                Emoji {{ nbEmoji }}/{{ MAX_EMOJIS }}
+              </button>
+              <button
+                type="button"
+                aria-label="Effacer le dernier emoji"
+                class="cursor-pointer border border-white/60 px-2 py-1 transition-colors duration-150 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                :disabled="!emoji"
+                @click="removeLastEmoji"
+              >
+                
+                    <svg width="1.5em" height="1.5em" viewBox="0 -5 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns" aria-hidden="true" focusable="false"><defs /><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage"><g sketch:type="MSLayerGroup" transform="translate(-516.000000, -1144.000000)" fill="#ffffff"><path d="M538.708,1151.28 C538.314,1150.89 537.676,1150.89 537.281,1151.28 L534.981,1153.58 L532.742,1151.34 C532.352,1150.95 531.718,1150.95 531.327,1151.34 C530.936,1151.73 530.936,1152.37 531.327,1152.76 L533.566,1154.99 L531.298,1157.26 C530.904,1157.65 530.904,1158.29 531.298,1158.69 C531.692,1159.08 532.331,1159.08 532.725,1158.69 L534.993,1156.42 L537.232,1158.66 C537.623,1159.05 538.257,1159.05 538.647,1158.66 C539.039,1158.27 539.039,1157.63 538.647,1157.24 L536.408,1155.01 L538.708,1152.71 C539.103,1152.31 539.103,1151.68 538.708,1151.28 L538.708,1151.28 Z M545.998,1162 C545.998,1163.1 545.102,1164 543.996,1164 L526.467,1164 L518.316,1154.98 L526.438,1146 L543.996,1146 C545.102,1146 545.998,1146.9 545.998,1148 L545.998,1162 L545.998,1162 Z M543.996,1144 L526.051,1144 C525.771,1143.98 525.485,1144.07 525.271,1144.28 L516.285,1154.22 C516.074,1154.43 515.983,1154.71 515.998,1154.98 C515.983,1155.26 516.074,1155.54 516.285,1155.75 L525.271,1165.69 C525.467,1165.88 525.723,1165.98 525.979,1165.98 L525.979,1166 L543.996,1166 C546.207,1166 548,1164.21 548,1162 L548,1148 C548,1145.79 546.207,1144 543.996,1144 L543.996,1144 Z" sketch:type="MSShapeGroup" /></g></g></svg>
+              </button>
+            </div>
+
+            <div v-show="showPicker" ref="pickerHost" class="my-1"></div>
           </div>
 
           <!-- Élément existant -->

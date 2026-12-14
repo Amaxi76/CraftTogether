@@ -27,6 +27,8 @@ CREATE TABLE resource (
     type TEXT NOT NULL DEFAULT 'custom' CHECK (type in ('basic', 'discovery', 'custom')),
     name TEXT UNIQUE NOT NULL,
     emoji TEXT NOT NULL,
+    weight REAL,
+    effect TEXT,
     crafter_id INTEGER REFERENCES crafter (id)
 );
 

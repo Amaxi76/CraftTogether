@@ -93,21 +93,21 @@ export default class Database {
         const lines = await this.readCsv(path)
         const resources = []
         const statement = this.getConnection().prepare(`
-            INSERT INTO resource (emoji, name, type)
-            VALUES (?, ?, ?)
+            INSERT INTO resource (emoji, name, type, weight, effect)
+            VALUES (?, ?, ?, ?, ?)
         `)
         await this.exec("BEGIN")
 
         try {
             for (const params of lines) {
-                const [emoji, name, type] = params
+                const [emoji, name, type, weight, effect] = params
 
                 resources.push(await new Promise((resolve, reject) => {
                     statement.run(params, function (err) {
                         if (err) {
                             return reject(err)
                         }
-                        resolve(new Resource({ id: this.lastID, emoji, name, type }))
+                        resolve(new Resource({ id: this.lastID, emoji, name, type, weight:parseFloat(weight), effect }))
                     })
                 }))
             }

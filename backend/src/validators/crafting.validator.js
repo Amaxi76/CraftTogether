@@ -3,7 +3,7 @@ import Combinaison from "../models/Combinaison.js"
 import Crafter from "../models/Crafter.js"
 import Resource from "../models/Resource.js"
 
-const EMOJI_REGEX = /^\p{Emoji}+$/u
+const EMOJI_REGEX = /^((?:(?:\p{Regional_Indicator}){2}|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u20E3)?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*)){1,3}$/u;
 const ID_REGEX = /^\d+$/
 
 /**
@@ -96,6 +96,9 @@ const validateResourceName = (name) => {
 
     if (trimmedName.length === 0) {
         throw createError(400, "Un nom de ressource ne peut pas être un chaîne vide")
+    }
+    if (trimmedName.length > 32) {
+        throw createError(400, "Un nom de ressource ne doit pas dépasser 32 caractères")
     }
     return trimmedName
 }

@@ -9,7 +9,7 @@ const props = defineProps({
 const emit = defineEmits(['spawn', 'open-info'])
 
 const resourceSearch = ref('')
-const sortType = ref('name') // 'name' | 'discover'
+const sortType = ref('discover') // 'name' | 'discover'
 const reversed = ref(false)
 const openedSort = ref(false)
 const sortRoot = ref(null)
@@ -19,11 +19,23 @@ const sortOptions = [
   { value: 'discover', label: 'Découverte', icon: '🕐' },
 ]
 
+const filterOptions = [
+  {value: 'basics', label:'Basiques', color: 'border-white text-white bg-white/20'},
+  {value: 'discoveries', label:'Découvertes', color: 'border-orange-300 text-orange-300 bg-orange-300/20'},
+  {value: 'customs', label:'Personalisés', color: 'border-pink-300 text-pink-300 bg-pink-300/20'},
+]
+
+const filters = ref({basics:true, discoveries:true, customs:true})
+
 const resourceVisibleSearch = computed(() => {
   const query = resourceSearch.value.trim().toLowerCase()
-  const ids = Object.keys(props.resources).filter((id) =>
+  let ids = Object.keys(props.resources).filter((id) =>
     props.resources[id].name.toLowerCase().includes(query),
   )
+
+  ids = ids.filter((e) => ((props.resources[e].type === "basic") && filters.value.basics) || 
+                          ((props.resources[e].type === "discovery") && filters.value.discoveries) || 
+                          ((props.resources[e].type === "custom") && filters.value.customs))
 
   if (sortType.value === 'name') {
     ids.sort((a, b) => props.resources[a].name.localeCompare(props.resources[b].name))
@@ -95,6 +107,23 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onPointerDownOut
             v-if="openedSort"
             class="prompt absolute bottom-full right-0 mb-3 w-64 origin-bottom-right border border-dashed border-white/70 bg-[rgb(2_89_158)] p-3 text-white shadow-2xl backdrop-blur-md"
           >
+            <p class="mb-2 text-xs uppercase tracking-widest text-white/60">Trier par</p>
+            <div class="flex flex-col gap-1">
+            <button
+              v-for="option in filterOptions"
+              :key="option.value"
+              type="button"
+              class="flex cursor-pointer items-center gap-3 border px-3 py-2 text-left transition-colors duration-150"
+              :class="
+                filters[option.value]
+                  ? option.color
+                  : 'border-transparent hover:bg-white/10'
+              "
+              @click="filters[option.value] = !filters[option.value]"
+            >
+            <span>{{ option.label }}</span>
+            </button>
+            </div>
             <p class="mb-2 text-xs uppercase tracking-widest text-white/60">Trier par</p>
 
             <div class="flex flex-col gap-1">

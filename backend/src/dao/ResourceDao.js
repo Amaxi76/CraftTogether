@@ -8,6 +8,8 @@ const COLUMNS = [
     "resource_type",
     "resource_name",
     "resource_emoji",
+    "resource_weight",
+    "resource_effect",
     "crafter_id",
     "crafter_role",
     "crafter_nickname"
@@ -19,6 +21,8 @@ const COLUMNS = [
  * @param {string} data.resource_type
  * @param {string} data.resource_name
  * @param {string} data.resource_emoji
+ * @param {number} data.resource_weight
+ * @param {string} data.resource_effect
  * @param {number} data.crafter_id
  * @param {"user" | "admin"} data.crafter_role
  * @param {string} data.crafter_nickname
@@ -30,6 +34,8 @@ function toResource(data) {
         type: data.resource_type,
         name: data.resource_name,
         emoji: data.resource_emoji,
+        weight: data.resource_weight,
+        effect: data.resource_effect,
         crafter: data.crafter_id === null ? null : new Crafter({
             id: data.crafter_id, 
             role: data.crafter_role, 
