@@ -60,8 +60,8 @@ export const createApp = (connection) => {
         .set("view engine", "ejs")
         .use(express.json())
         .use(pinoHttp({ logger, autoLogging: false }))
-        .use("/", createRouter(connection))
 		.use(createSessionMiddleware())
+        .use("/", createRouter(connection))
 		.use(errorHandler)
 }
 
