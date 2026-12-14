@@ -148,7 +148,6 @@ data/*.sqlite
 data/*.sqlite-journal
 data/*.sqlite-wal
 data/*.sqlite-shm
-data/sessions.db*
 
 # CSV
 data/csv/*.backup.csv

@@ -22,7 +22,7 @@ function createSessionMiddleware() {
 
 	return session({
 		store: new SQLiteStore({
-			db: process.env.NODE_ENV === "test" ? ":memory:" : "sessions.db",
+			db: process.env.NODE_ENV === "test" ? ":memory:" : "sessions.sqlite",
 			dir: "./data",
 		}),
 		name: SESSION_COOKIE_NAME,
