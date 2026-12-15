@@ -1,4 +1,5 @@
 import "dotenv/config"
+import { existsSync } from "node:fs"
 import express from "express"
 import { createRouter } from "./src/router/index.js"
 import Database from "./src/database/Database.js"
@@ -58,6 +59,8 @@ const stopServer = async (server, database) => {
 export const createApp = (connection) => {
     return express()
         .set("view engine", "ejs")
+        // derrière le proxy HTTPS (Caddy) : nécessaire pour que le cookie de session `secure` soit envoyé
+        .set("trust proxy", 1)
         .use(express.json())
         .use(pinoHttp({ logger, autoLogging: false }))
         .use(createSessionMiddleware())
@@ -75,7 +78,8 @@ if (import.meta.main) {
     })
 
 
-	database.init({ regen: DB_REGEN, lang: DB_LANG })
+    // base absente (premier lancement) : elle est créée même si DB_REGEN=false
+    database.init({ regen: DB_REGEN || !existsSync(database.pathname), lang: DB_LANG })
         .then((connection) => startServer(connection))
         .then((server) => process.on("SIGINT", () => stopServer(server, database)))
         .catch((err) => logger.fatal(err))
