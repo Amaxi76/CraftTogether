@@ -31,7 +31,6 @@ const variantClasses = {
 	secondary:
 		"border border-blueprint-line bg-blueprint-800 text-blueprint-line hover:bg-paper-50 hover:text-blueprint-800 active:bg-paper-200",
 };
-
 </script>
 
 <template>
@@ -39,10 +38,7 @@ const variantClasses = {
 		:type="type"
 		:disabled="disabled"
 		class="group inline-flex cursor-pointer items-center justify-center gap-2.5 font-sans text-[15px]/5 font-semibold tracking-[0.01em] transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60"
-		:class="[
-			variantClasses[variant],
-			isIconOnly ? 'size-11 shrink-0 p-0' : 'h-13 w-full px-6',
-		]"
+		:class="[variantClasses[variant], isIconOnly ? 'size-11 shrink-0 p-0' : 'py-2 w-full px-4']"
 	>
 		<component
 			:is="icon"

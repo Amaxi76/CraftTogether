@@ -23,7 +23,9 @@ const showMismatch = computed(
 	() => mismatch.value && (attempted.value || form.confirm.length >= form.password.length),
 );
 
-const hasError = computed(() => showMismatch.value || showRuleError.value || Boolean(serverError.value));
+const hasError = computed(
+	() => showMismatch.value || showRuleError.value || Boolean(serverError.value),
+);
 
 const helperMessage = computed(() => {
 	if (serverError.value) return serverError.value;
@@ -47,11 +49,7 @@ async function onSubmit(e) {
 
 	loading.value = true;
 	try {
-		const crafter = await signup(
-			form.email.trim(),
-			form.nickname.trim(),
-			form.password,
-		);
+		const crafter = await signup(form.email.trim(), form.nickname.trim(), form.password);
 		emit("success", crafter);
 		emit("close");
 	} catch (err) {

@@ -62,7 +62,9 @@ onMounted(() => firstField.value?.focus());
 			<div class="flex flex-col gap-[clamp(0.5rem,1.5vh,1.5rem)]">
 				<CraftTogetherLogo tone="light" />
 				<div class="flex flex-col gap-1">
-					<h1 class="font-serif text-[clamp(1.75rem,4.8vh,3.5rem)] leading-[1.08] tracking-[-0.01em]">
+					<h1
+						class="font-serif text-[clamp(1.75rem,4.8vh,3.5rem)] leading-[1.08] tracking-[-0.01em]"
+					>
 						Me connecter
 					</h1>
 					<p
@@ -99,7 +101,11 @@ onMounted(() => firstField.value?.focus());
 				</div>
 
 				<div class="flex items-center justify-end text-xs/4 md:text-sm/5">
-					<button type="button" class="underline underline-offset-2" @click="emit('forgot')">
+					<button
+						type="button"
+						class="underline underline-offset-2"
+						@click="emit('forgot')"
+					>
 						Mot de passe oublié ?
 					</button>
 				</div>

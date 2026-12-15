@@ -95,13 +95,19 @@ describe("auth", () => {
 		const { agent, email } = await createCrafter();
 		await signin(agent, email);
 
-		const log = vi.spyOn(console, "log").mockImplementation(() => {});
-		const unknown = await agent.post("/auth/forgot-password").send({ email: "inconnu@test.fr" });
+		const unknown = await agent
+			.post("/auth/forgot-password")
+			.send({ email: "inconnu@test.fr" });
 		expect(unknown.status).toBe(200);
-		expect(log).not.toHaveBeenCalled();
+		expect(global.sendMail).not.toHaveBeenCalled();
 
 		expect((await agent.post("/auth/forgot-password").send({ email })).status).toBe(200);
-		const [, token] = log.mock.calls[0][0].match(/token=([a-f0-9]{64})/);
+		expect(global.sendMail).toHaveBeenCalledOnce();
+		const [mail] = global.sendMail.mock.calls[0];
+		expect(mail.to).toBe(email);
+		const [, token] = mail.text.match(
+			/http:\/\/front\.test\/reset-password\?token=([a-f0-9]{64})/,
+		);
 
 		const reset = () =>
 			agent.post("/auth/reset-password").send({ token, password: "nouveaumotdepasse1" });

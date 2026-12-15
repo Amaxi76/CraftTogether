@@ -9,6 +9,7 @@ export function createResourceRouter(connection) {
      * @openapi
      * /resource:
      *   get:
+     *     tags: [Ressources]
      *     summary: Rechercher les ressources correspondantes à un nom
      *     parameters:
      *       - in: query
@@ -18,7 +19,7 @@ export function createResourceRouter(connection) {
      *           type: string
      *     responses:
      *       200:
-     *         description: La ressource trouvée
+     *         description: Les ressources trouvées
      *         content:
      *           application/json:
      *             schema:
@@ -26,7 +27,11 @@ export function createResourceRouter(connection) {
      *               items:
      *                  $ref: '#/components/schemas/Resource'
      *       400:
-     *         description: Un nom de ressource foit être fourni
+     *         description: Un nom de ressource doit être fourni
+     *         content:
+     *           application/json:
+     *             schema:
+     *               $ref: '#/components/schemas/Error'
      */
     router.get("/", controller.getResourcesByName)
 
@@ -34,6 +39,7 @@ export function createResourceRouter(connection) {
      * @openapi
      * /resource/{id}:
      *   get:
+     *     tags: [Ressources]
      *     summary: Rechercher une ressource par son id
      *     parameters:
      *       - in: path
@@ -48,8 +54,12 @@ export function createResourceRouter(connection) {
      *           application/json:
      *             schema:
      *               $ref: '#/components/schemas/Resource'
-     *       404:
-     *         description: Aucune resource trouvée
+     *       400:
+     *         description: L'id est invalide ou la ressource n'existe pas
+     *         content:
+     *           application/json:
+     *             schema:
+     *               $ref: '#/components/schemas/Error'
      */
     router.get("/:id", controller.getResourceById)
     return router

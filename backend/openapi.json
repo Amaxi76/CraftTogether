@@ -7,18 +7,52 @@
   },
   "servers": [
     {
-      "url": "http://127.0.0.1:8080"
+      "url": "http://localhost:3000"
     }
   ],
+  "security": [],
   "components": {
     "securitySchemes": {
-      "bearerAuth": {
-        "type": "http",
-        "scheme": "bearer",
-        "bearerFormat": "JWT"
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "craft.sid",
+        "description": "Cookie de session déposé par `POST /auth/signin`"
       }
     },
     "schemas": {
+      "Error": {
+        "type": "object",
+        "description": "Format de toutes les erreurs de l'API",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Données invalides."
+          },
+          "detail": {
+            "type": "object",
+            "description": "Message d'erreur de chaque champ invalide",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "example": {
+              "email": "Adresse email invalide."
+            }
+          }
+        }
+      },
+      "Message": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Déconnecté."
+          }
+        }
+      },
       "Resource": {
         "type": "object",
         "properties": {
@@ -29,7 +63,12 @@
           },
           "type": {
             "type": "string",
-            "description": "Le role de la ressource",
+            "description": "Le type de la ressource",
+            "enum": [
+              "basic",
+              "discovery",
+              "custom"
+            ],
             "example": "basic"
           },
           "name": {
@@ -39,8 +78,18 @@
           },
           "emoji": {
             "type": "string",
-            "description": "Le nom de la ressource",
+            "description": "Les emojis de la ressource",
             "example": "🌬️"
+          },
+          "weight": {
+            "type": "number",
+            "description": "Le poids de la ressource, qui ralentit son déplacement",
+            "example": 1
+          },
+          "effect": {
+            "type": "string",
+            "description": "L'effet visuel joué à la fabrication",
+            "example": "DEFAULT"
           },
           "crafter": {
             "$ref": "#/components/schemas/Crafter",
@@ -65,13 +114,34 @@
             "type": "string",
             "description": "Le pseudo du crafter",
             "example": "morgan"
-          },
-          "password": {
-            "type": "string",
-            "description": "Le mot de passe du crafter",
-            "example": "1234"
           }
         }
+      },
+      "Account": {
+        "description": "Le compte du crafter connecté",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Crafter"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string",
+                "format": "email",
+                "example": "joueur@crafttogether.com"
+              },
+              "createdAt": {
+                "type": "string",
+                "nullable": true
+              },
+              "updatedAt": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        ]
       },
       "Combinaison": {
         "type": "object",
@@ -108,15 +178,16 @@
         "properties": {
           "id": {
             "type": "number",
-            "description": "L'identifiant de la progression"
+            "description": "L'identifiant de la progression",
+            "default": 1
           },
           "crafter": {
             "$ref": "#/components/schemas/Crafter",
             "description": "Le crafter de la progression"
           },
-          "resource": {
-            "$ref": "#/components/schemas/Resource",
-            "description": "La ressource de la progression"
+          "combinaison": {
+            "$ref": "#/components/schemas/Combinaison",
+            "description": "La combinaison de ressource de la progression"
           },
           "discoveredAt": {
             "type": "string",
@@ -127,9 +198,151 @@
     }
   },
   "paths": {
+    "/resource": {
+      "get": {
+        "tags": [
+          "Ressources"
+        ],
+        "summary": "Rechercher les ressources correspondantes à un nom",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Les ressources trouvées",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Resource"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Un nom de ressource doit être fourni",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/{id}": {
+      "get": {
+        "tags": [
+          "Ressources"
+        ],
+        "summary": "Rechercher une ressource par son id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "La ressource trouvée",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "L'id est invalide ou la ressource n'existe pas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/network": {
+      "get": {
+        "tags": [
+          "Ressources"
+        ],
+        "summary": "Afficher le graphe des ressources et de leurs combinaisons",
+        "responses": {
+          "200": {
+            "description": "Une page HTML",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventory": {
+      "get": {
+        "tags": [
+          "Fabrication"
+        ],
+        "summary": "Renvoyer l'inventaire du crafter connecté, ou les ressources de base pour un visiteur",
+        "responses": {
+          "200": {
+            "description": "Les ressources de base et les progressions du crafter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "basics": {
+                      "type": "array",
+                      "description": "Les ressources de bases",
+                      "items": {
+                        "$ref": "#/components/schemas/Resource"
+                      }
+                    },
+                    "advancements": {
+                      "type": "array",
+                      "description": "Les progressions du crafter",
+                      "items": {
+                        "$ref": "#/components/schemas/Advancement"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/combinaison": {
       "get": {
-        "summary": "Rechercher une combinaison de ressource",
+        "tags": [
+          "Fabrication"
+        ],
+        "summary": "Essaie une combinaison de ressource",
         "parameters": [
           {
             "in": "query",
@@ -150,46 +363,159 @@
         ],
         "responses": {
           "200": {
-            "description": "La combinaison trouvée",
+            "description": "La progression trouvée",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Combinaison"
+                  "$ref": "#/components/schemas/Advancement"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Un id est invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
           },
           "404": {
-            "description": "Aucune combinaison pour ces ressources"
+            "description": "Aucune combinaison pour ces ressources",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
-      },
+      }
+    },
+    "/combinaison/new": {
       "post": {
-        "summary": "Ajouter une nouvelle combinaison de ressource",
+        "tags": [
+          "Fabrication"
+        ],
+        "summary": "Ajouter une nouvelle combinaison de ressource avec une nouvelle ressource",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
+                "required": [
+                  "resource1Id",
+                  "resource2Id",
+                  "result"
+                ],
                 "properties": {
-                  "crafterId": {
-                    "type": "number",
-                    "example": 2
-                  },
                   "resource1Id": {
-                    "type": "number",
+                    "type": "integer",
                     "example": 1
                   },
                   "resource2Id": {
-                    "type": "number",
-                    "example": 1
+                    "type": "integer",
+                    "example": 2
                   },
                   "result": {
-                    "$ref": "#/components/schemas/Resource"
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "emoji"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "example": "Boue"
+                      },
+                      "emoji": {
+                        "type": "string",
+                        "description": "De 1 à 3 emojis",
+                        "example": "🟤"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "La progression trouvée",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Advancement"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "- Au moins une des ressources n'existe pas\n- La combinaison existe déjà\n- La combinaison ne peut pas être façonné par le même crafter qui a façonné les ingrédients\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Il faut être connecté",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/combinaison/existing": {
+      "post": {
+        "tags": [
+          "Fabrication"
+        ],
+        "summary": "Ajouter une nouvelle combinaison de ressource avec une ressource existante",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "resource1Id",
+                  "resource2Id",
+                  "resultId"
+                ],
+                "properties": {
+                  "resource1Id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "resource2Id": {
+                    "type": "integer",
+                    "example": 2
                   },
                   "resultId": {
-                    "type": "number",
+                    "type": "integer",
                     "example": 1
                   }
                 }
@@ -199,17 +525,437 @@
         },
         "responses": {
           "200": {
-            "description": "La combinaison trouvée",
+            "description": "La progression trouvée",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Combinaison"
+                  "$ref": "#/components/schemas/Advancement"
                 }
               }
             }
           },
           "400": {
-            "description": "- Au moins une des ressources n'existe pas\n- Le crafter n'existe pas\n- La combinaison existe déjà\n- La combinaison ne peut pas être façonné par le même crafter qui a façonné les ingrédients\n"
+            "description": "- Au moins une des ressources n'existe pas\n- La combinaison existe déjà\n- La combinaison ne peut pas être façonné par le même crafter qui a façonné les ingrédients\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Il faut être connecté",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Renvoyer le crafter connecté",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Le crafter connecté",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "crafter": {
+                      "$ref": "#/components/schemas/Account"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Il faut être connecté",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/signup": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Créer un compte",
+        "description": "Ne connecte pas le crafter, il faut ensuite appeler `/auth/signin`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "nickname",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "example": "joueur@crafttogether.com"
+                  },
+                  "nickname": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 32,
+                    "example": "morgan"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "minLength": 12,
+                    "maxLength": 128,
+                    "example": "motdepasse123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Le compte créé",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "crafter": {
+                      "$ref": "#/components/schemas/Account"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Données invalides (le détail par champ est dans `detail`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "L'email ou le pseudo est déjà utilisé",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/signin": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Se connecter",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "example": "joueur@crafttogether.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "example": "motdepasse123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Le crafter connecté",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Cookie de session `craft.sid`, valable 7 jours",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "crafter": {
+                      "$ref": "#/components/schemas/Account"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Données invalides (le détail par champ est dans `detail`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Identifiants incorrects",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/signout": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Se déconnecter",
+        "responses": {
+          "200": {
+            "description": "La session est détruite",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/forgot-password": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Demander un lien de réinitialisation du mot de passe",
+        "description": "Le lien est envoyé par mail et reste valable 15 minutes. La réponse est la même que le compte existe ou non.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "example": "joueur@crafttogether.com"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "La demande est prise en compte",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Données invalides (le détail par champ est dans `detail`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/reset-password": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Choisir un nouveau mot de passe avec le lien reçu par mail",
+        "description": "Le lien ne sert qu'une fois et toutes les sessions ouvertes sont révoquées.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "token",
+                  "password"
+                ],
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$",
+                    "example": "a3f1c9d2e4b5a6978877665544332211a3f1c9d2e4b5a6978877665544332211"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "minLength": 12,
+                    "maxLength": 128,
+                    "example": "motdepasse123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Le mot de passe est réinitialisé",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Données invalides, ou lien invalide ou expiré",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/change-password": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Changer son mot de passe",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "oldPassword",
+                  "newPassword"
+                ],
+                "properties": {
+                  "oldPassword": {
+                    "type": "string",
+                    "format": "password",
+                    "example": "motdepasse123"
+                  },
+                  "newPassword": {
+                    "type": "string",
+                    "format": "password",
+                    "minLength": 12,
+                    "maxLength": 128,
+                    "example": "motdepasse123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Le mot de passe est modifié",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Données invalides ou mot de passe actuel incorrect",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Il faut être connecté",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }

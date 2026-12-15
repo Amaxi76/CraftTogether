@@ -48,7 +48,7 @@ export function useAuth() {
 	}
 
 	async function resetPassword(token, password) {
-		return await authRepository.resetPassword(token, password)
+		return await authRepository.resetPassword(token, password);
 	}
 
 	function clear() {

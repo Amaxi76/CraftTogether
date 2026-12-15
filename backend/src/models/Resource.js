@@ -15,7 +15,8 @@ import Model from "./Model.js"
 *           example: 1
 *         type:
 *           type: string
-*           description: Le role de la ressource
+*           description: Le type de la ressource
+*           enum: [basic, discovery, custom]
 *           example: "basic"
 *         name:
 *           type: string
@@ -23,8 +24,16 @@ import Model from "./Model.js"
 *           example: "Air"
 *         emoji:
 *           type: string
-*           description: Le nom de la ressource
+*           description: Les emojis de la ressource
 *           example: "🌬️"
+*         weight:
+*           type: number
+*           description: Le poids de la ressource, qui ralentit son déplacement
+*           example: 1
+*         effect:
+*           type: string
+*           description: L'effet visuel joué à la fabrication
+*           example: "DEFAULT"
 *         crafter:
 *           $ref: '#/components/schemas/Crafter'
 *           description: Le crafter de la ressource

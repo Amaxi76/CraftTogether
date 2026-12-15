@@ -6,6 +6,7 @@ import dayBase from "@/assets/day/day_nolight4.png";
 import nightLight from "@/assets/night/night_onlylight4.png";
 import nightBase from "@/assets/night/night_nolight4.png";
 import paper from "@/assets/popup_window_notear.png";
+import Button from "@/components/ui/Button.vue";
 
 const props = defineProps({
 	isDay: { type: Boolean, default: true },
@@ -135,16 +136,13 @@ defineExpose({
 
 		<!-- Les rouleaux sont dessinés dans le canvas : équivalent clavier, et seul accès sans WebGL -->
 		<div v-if="plansVisible" class="absolute top-5 left-5 flex gap-3">
-			<button
+			<div
 				v-for="plan in plans"
 				:key="plan.id"
-				type="button"
-				class="cursor-pointer border border-blueprint-line bg-blueprint-800 px-4 py-2 font-mono text-sm text-blueprint-line"
-				:class="{ 'sr-only focus:not-sr-only focus:px-4 focus:py-2': isActive }"
-				@click="emit('select', plan.id)"
+				:class="{ 'sr-only focus-within:not-sr-only': isActive }"
 			>
-				{{ plan.label }}
-			</button>
+				<Button variant="secondary" :label="plan.label" @click="emit('select', plan.id)" />
+			</div>
 		</div>
 	</div>
 </template>

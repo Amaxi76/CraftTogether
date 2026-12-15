@@ -20,6 +20,22 @@ import Model from "./Model.js"
 *           type: string
 *           description: Le pseudo du crafter
 *           example: "morgan"
+*     Account:
+*       description: Le compte du crafter connecté
+*       allOf:
+*         - $ref: '#/components/schemas/Crafter'
+*         - type: object
+*           properties:
+*             email:
+*               type: string
+*               format: email
+*               example: "joueur@crafttogether.com"
+*             createdAt:
+*               type: string
+*               nullable: true
+*             updatedAt:
+*               type: string
+*               nullable: true
 */
 export default class Crafter extends Model {
 	/**

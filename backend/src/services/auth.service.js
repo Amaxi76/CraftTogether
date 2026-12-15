@@ -6,6 +6,10 @@ import PasswordResetToken from "../models/PasswordResetToken.js";
 import CrafterRepository from "../repositories/crafter.repository.js";
 import PasswordResetTokenRepository from "../repositories/passwordResetToken.repository.js";
 import CraftTogetherError from "../errors/CraftTogetherError.js";
+import { logger } from "../logger.js";
+import { sendPasswordResetMail } from "./mail.service.js";
+
+const RESET_TOKEN_MINUTES = 15;
 
 const normalizeEmail = (email) => email.trim().toLowerCase();
 const hashPassword = (password) => argon2.hash(password, { type: argon2.argon2id });
@@ -70,12 +74,14 @@ class AuthService {
 			new PasswordResetToken({
 				crafterId: crafter.id,
 				tokenHash: sha256(rawToken),
-				expireAt: Date.now() + 15 * 60 * 1000,
+				expireAt: Date.now() + RESET_TOKEN_MINUTES * 60 * 1000,
 			}),
 		);
 
-		// TODO: envoyer le lien par mail
-		console.log(`Reset link: http://localhost:5173/reset-password?token=${rawToken}`);
+		// Pas d'await : attendre l'envoi révélerait, par le temps de réponse, que le compte existe
+		sendPasswordResetMail(crafter.email, rawToken, RESET_TOKEN_MINUTES).catch((error) =>
+			logger.error(error, "Échec de l'envoi du mail de réinitialisation"),
+		);
 	};
 
 	resetPassword = async (token, password) => {

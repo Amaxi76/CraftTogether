@@ -27,7 +27,9 @@ const showMismatch = computed(
 	() => mismatch.value && (attempted.value || form.confirm.length >= form.password.length),
 );
 
-const hasError = computed(() => showMismatch.value || showRuleError.value || Boolean(serverError.value));
+const hasError = computed(
+	() => showMismatch.value || showRuleError.value || Boolean(serverError.value),
+);
 
 const helperMessage = computed(() => {
 	if (serverError.value) return serverError.value;
@@ -79,10 +81,14 @@ onMounted(() => firstField.value?.focus());
 			<div class="flex flex-col gap-[clamp(0.5rem,1.5vh,1.5rem)]">
 				<CraftTogetherLogo tone="light" />
 				<div class="flex flex-col gap-1">
-					<h1 class="font-serif text-[clamp(1.75rem,4.8vh,3.5rem)] leading-[1.08] tracking-[-0.01em]">
+					<h1
+						class="font-serif text-[clamp(1.75rem,4.8vh,3.5rem)] leading-[1.08] tracking-[-0.01em]"
+					>
 						Nouveau mot de passe
 					</h1>
-					<p class="font-sans text-[clamp(0.875rem,1.8vh,1.0625rem)] leading-snug opacity-85">
+					<p
+						class="font-sans text-[clamp(0.875rem,1.8vh,1.0625rem)] leading-snug opacity-85"
+					>
 						Choisis un nouveau mot de passe pour sécuriser ton compte.
 					</p>
 				</div>

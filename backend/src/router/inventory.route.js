@@ -10,6 +10,7 @@ export function createInventoryRouter(connection) {
      * @openapi
      * /inventory:
      *   get:
+     *     tags: [Fabrication]
      *     summary: Renvoyer l'inventaire du crafter connecté, ou les ressources de base pour un visiteur
      *     responses:
      *       200:
@@ -26,7 +27,7 @@ export function createInventoryRouter(connection) {
      *                      $ref: '#/components/schemas/Resource'
      *                 advancements:
      *                  type: array
-     *                  description: Les progrssions du crafter
+     *                  description: Les progressions du crafter
      *                  items:
      *                      $ref: '#/components/schemas/Advancement'
      */

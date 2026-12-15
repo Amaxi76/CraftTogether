@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 import { useAuth } from "@/composables/auth.js";
 import { onUnauthorized } from "@/repositories/http";
-import WorkbenchScreen from '../views/WorkbenchScreen.vue'
+import WorkbenchScreen from "../views/WorkbenchScreen.vue";
 
 const auth = useAuth();
 
@@ -9,9 +9,9 @@ const router = createRouter({
 	history: createWebHistory(import.meta.env.BASE_URL),
 	routes: [
 		{
-			path: '/',
-			alias: '/reset-password', // lien envoyé par mail, le popup lit ?token=
-			name: 'workbench',
+			path: "/",
+			alias: "/reset-password", // lien envoyé par mail, le popup lit ?token=
+			name: "workbench",
 			component: WorkbenchScreen,
 		},
 	],

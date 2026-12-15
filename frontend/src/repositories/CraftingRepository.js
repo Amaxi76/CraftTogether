@@ -1,10 +1,10 @@
 // @ts-check
 
-import Combinaison from '@/viewmodels/Combinaison.js'
-import Crafter from '@/viewmodels/Crafter'
-import Resource from '@/viewmodels/Resource.js'
+import Combinaison from "@/viewmodels/Combinaison.js";
+import Crafter from "@/viewmodels/Crafter";
+import Resource from "@/viewmodels/Resource.js";
 
-const BACKEND_URL = '/api'
+const BACKEND_URL = "/api";
 
 /**
  * @typedef {ConstructorParameters<typeof Resource>[0]} ResourceData
@@ -32,66 +32,66 @@ const BACKEND_URL = '/api'
  * @property {Record<number, CombinaisonEntry[]>} combinaisons
  */
 export class ApiError extends Error {
-  /**
-   * @param {number} status
-   * @param {string} message
-   * @param {any} [body]
-   */
-  constructor(status, message, body) {
-    super(message)
-    this.name = 'ApiError'
-    this.status = status
-    this.body = body
-  }
+	/**
+	 * @param {number} status
+	 * @param {string} message
+	 * @param {any} [body]
+	 */
+	constructor(status, message, body) {
+		super(message);
+		this.name = "ApiError";
+		this.status = status;
+		this.body = body;
+	}
 }
 
 /**
- * @param {Response} response 
- * @returns 
+ * @param {Response} response
+ * @returns
  */
 async function readBody(response) {
-  const text = await response.text()
-  if (!text) return null
-  try {
-    return JSON.parse(text)
-  } catch {
-    return text
-  }
+	const text = await response.text();
+	if (!text) return null;
+	try {
+		return JSON.parse(text);
+	} catch {
+		return text;
+	}
 }
 
 /**
- * @param {*} body 
- * @returns 
+ * @param {*} body
+ * @returns
  */
 function extractMessage(body) {
-  if (typeof body === 'string' && body) return body
-  if (typeof body?.message === 'string') return body.message
-  if (typeof body?.error === 'string') return body.error
-  return null
+	if (typeof body === "string" && body) return body;
+	if (typeof body?.message === "string") return body.message;
+	if (typeof body?.error === "string") return body.error;
+	return null;
 }
 
 /**
- * @param {string} path 
- * @param {*} options 
- * @returns 
+ * @param {string} path
+ * @param {*} options
+ * @returns
  */
 async function request(path, options = {}) {
-  let response
-  try {
-    response = await fetch(`${BACKEND_URL}${path}`, options)
-  } catch {
-    throw new ApiError(0, 'Serveur injoignable')
-  }
+	let response;
+	try {
+		response = await fetch(`${BACKEND_URL}${path}`, options);
+	} catch {
+		throw new ApiError(0, "Serveur injoignable");
+	}
 
-  const body = await readBody(response)
-  if (!response.ok) {
-    throw new ApiError(
-      response.status,
-      extractMessage(body) ?? (response.statusText || `Erreur ${response.status}`),
-      body,
-    )
-  }
-  return body
+	const body = await readBody(response);
+	if (!response.ok) {
+		throw new ApiError(
+			response.status,
+			extractMessage(body) ?? (response.statusText || `Erreur ${response.status}`),
+			body,
+		);
+	}
+	return body;
 }
 
 /**
@@ -100,11 +100,11 @@ async function request(path, options = {}) {
  * @returns {Promise<any>}
  */
 function post(path, body) {
-  return request(path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  })
+	return request(path, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(body),
+	});
 }
 
 /**
@@ -113,16 +113,16 @@ function post(path, body) {
  * @returns {Promise<Combinaison>}
  */
 export async function getCombinaison(a, b) {
-  // Plus petit id en premier
-  const [first, second] = [Number(a.id), Number(b.id)].sort((x, y) => x - y)
+	// Plus petit id en premier
+	const [first, second] = [Number(a.id), Number(b.id)].sort((x, y) => x - y);
 
-  const params = new URLSearchParams({
-    resource1Id: String(first),
-    resource2Id: String(second),
-  })
-  const response = await request(`/combinaison?${params}`);
+	const params = new URLSearchParams({
+		resource1Id: String(first),
+		resource2Id: String(second),
+	});
+	const response = await request(`/combinaison?${params}`);
 
-  return new Combinaison({...response.combinaison, discoveredAt:response.discoveredAt} )
+	return new Combinaison({ ...response.combinaison, discoveredAt: response.discoveredAt });
 }
 
 /**
@@ -130,8 +130,8 @@ export async function getCombinaison(a, b) {
  * @returns {Promise<Resource>}
  */
 export async function getResource(resourceId) {
-  const params = new URLSearchParams({ resource_id: String(resourceId) })
-  return new Resource(await request(`/resource?${params}`))
+	const params = new URLSearchParams({ resource_id: String(resourceId) });
+	return new Resource(await request(`/resource?${params}`));
 }
 
 /**
@@ -139,29 +139,29 @@ export async function getResource(resourceId) {
  * @returns {Promise<Inventory>}
  */
 export async function getInventory() {
-  /** @type {InventoryResponse} */
-  const { basics, advancements } = await request('/inventory')
+	/** @type {InventoryResponse} */
+	const { basics, advancements } = await request("/inventory");
 
-  const resources = [
-    ...basics.map((data) => new Resource(data)),
-    ...advancements.map((a) => new Resource(a.combinaison.result)),
-  ]
+	const resources = [
+		...basics.map((data) => new Resource(data)),
+		...advancements.map((a) => new Resource(a.combinaison.result)),
+	];
 
-  /** @type {Record<number, CombinaisonEntry[]>} */
-  const combinaisons = {}
+	/** @type {Record<number, CombinaisonEntry[]>} */
+	const combinaisons = {};
 
-  for (const { combinaison, discoveredAt } of advancements) {
-    const resultId = combinaison.result.id
-    combinaisons[resultId] ??= []
-    combinaisons[resultId].push({
-      resource1Id: combinaison.resource1.id,
-      resource2Id: combinaison.resource2.id,
-      crafter: combinaison.crafter,
-      discoveredAt,
-    })
-  }
+	for (const { combinaison, discoveredAt } of advancements) {
+		const resultId = combinaison.result.id;
+		combinaisons[resultId] ??= [];
+		combinaisons[resultId].push({
+			resource1Id: combinaison.resource1.id,
+			resource2Id: combinaison.resource2.id,
+			crafter: combinaison.crafter,
+			discoveredAt,
+		});
+	}
 
-  return { resources, combinaisons }
+	return { resources, combinaisons };
 }
 
 /**
@@ -171,12 +171,12 @@ export async function getInventory() {
  * @returns {Promise<Combinaison>}
  */
 export async function addCombinaisonExistingResult(resource1Id, resource2Id, resultId) {
-  const data = await post('/combinaison/existing', {
-    resource1Id,
-    resource2Id,
-    resultId,
-  })
-  return new Combinaison(data.combinaison)
+	const data = await post("/combinaison/existing", {
+		resource1Id,
+		resource2Id,
+		resultId,
+	});
+	return new Combinaison(data.combinaison);
 }
 
 /**
@@ -186,10 +186,10 @@ export async function addCombinaisonExistingResult(resource1Id, resource2Id, res
  * @returns {Promise<Combinaison>}
  */
 export async function addCombinaisonCustomResult(resource1Id, resource2Id, result) {
-  const data = await post('/combinaison/new', {
-    resource1Id,
-    resource2Id,
-    result,
-  })
-  return new Combinaison(data.combinaison)
+	const data = await post("/combinaison/new", {
+		resource1Id,
+		resource2Id,
+		result,
+	});
+	return new Combinaison(data.combinaison);
 }
